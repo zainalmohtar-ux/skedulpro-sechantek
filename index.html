@@ -799,9 +799,9 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Bilangan sesi</label>
-                        <select id="setting-session-count" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-600 focus:outline-none">
+                        <select id="setting-session-count" onchange="toggleAfternoonSessionPanel()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-600 focus:outline-none">
                             <option value="1" selected>1 sesi (pagi sahaja)</option>
-                            <option value="2">2 sesi (pagi & petang)</option>
+                            <option value="2">2 sesi (pagi & petang — bermula 1:00 tgh)</option>
                         </select>
                     </div>
                     <div>
@@ -814,256 +814,225 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-50 border-l-4 border-teal-700 rounded-r-xl px-4 py-3 text-xs text-slate-700">
-                    Tahun persekolahan <strong id="banner-year-text">2027</strong>. Peringkat pelaksanaan KP2027: <strong>Tahun 1</strong> menggunakan KP2027; selebihnya KSSR.
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="generateSuggestedBlocks()" class="inline-flex items-center gap-2 bg-[#115e67] hover:bg-[#0d4a52] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
-                        <i data-lucide="settings" class="w-4 h-4"></i>
-                        <span>Jana kumpulan murid & jadual blok cadangan</span>
-                    </button>
-                    <span class="text-xs text-slate-500">Menggantikan kumpulan & jadual sedia ada mengikut tetapan di atas.</span>
-                </div>
-            </div>
-
-            <!-- Tetapan Minggu Akademik -->
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                <div>
-                    <h2 class="text-lg font-extrabold text-slate-900">Tetapan Minggu Akademik</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">
-                        Berdasarkan Kalender Akademik dan senarai cuti umum negeri. Nilai lalai daripada Takwim 2027 Johor.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                <!-- Tetapan Waktu Rehat Tahap 1 & Tahap 2 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                     <div>
-                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">Bil. hari akademik kalendar</label>
-                        <input type="number" id="acad-cal-days" value="220" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-teal-600 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">(−) Cuti umum / ganti / tambahan</label>
-                        <input type="number" id="acad-public-holidays" value="17" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-teal-600 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">(−) Cuti peristiwa</label>
-                        <input type="number" id="acad-event-holidays" value="2" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-teal-600 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">(−) Hari peperiksaan / pentaksiran</label>
-                        <input type="number" id="acad-exam-days" value="9" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-teal-600 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">Pembundaran minggu</label>
-                        <select id="acad-rounding" onchange="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-teal-600 outline-none">
-                            <option value="floor" selected>Bundar ke bawah (disyorkan)</option>
-                            <option value="round">Bundar terdekat</option>
-                            <option value="ceil">Bundar ke atas</option>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tempoh Rehat Tahap 1</label>
+                        <select id="setting-recess-dur-t1" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800">
+                            <option value="20" selected>20 minit</option>
+                            <option value="30">30 minit</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">Tetapkan minggu secara manual (pilihan)</label>
-                        <input type="number" id="acad-manual-weeks" placeholder="kosong = ikut kiraan" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:ring-2 focus:ring-teal-600 outline-none">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kedudukan Rehat Tahap 1</label>
+                        <select id="setting-recess-slot-t1" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800">
+                            <option value="4">Selepas Masa 4</option>
+                            <option value="5" selected>Selepas Masa 5 (10:00 pagi)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tempoh Rehat Tahap 2</label>
+                        <select id="setting-recess-dur-t2" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800">
+                            <option value="20" selected>20 minit</option>
+                            <option value="30">30 minit</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kedudukan Rehat Tahap 2</label>
+                        <select id="setting-recess-slot-t2" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800">
+                            <option value="5" selected>Selepas Masa 5 (10:00 pagi)</option>
+                            <option value="6">Selepas Masa 6 (10:30 pagi)</option>
+                        </select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                        <div id="stat-school-days" class="text-2xl font-extrabold text-[#115e67]">203</div>
-                        <div class="text-xs text-slate-500 mt-1">Hari persekolahan (min. 190)</div>
+                <!-- Kalkulator Minggu Akademik -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Pengiraan Minggu Akademik Persekolahan</h3>
+                        <span class="text-xs font-bold text-slate-600">Minggu Efektif: <strong id="acad-effective-weeks-display" class="text-teal-800 font-extrabold">38 minggu</strong></span>
                     </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                        <div id="stat-remaining-days" class="text-2xl font-extrabold text-[#115e67]">192</div>
-                        <div class="text-xs text-slate-500 mt-1">Baki hari akademik</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">Hari Takwim</label>
+                            <input type="number" id="acad-cal-days" value="220" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">Cuti Am</label>
+                            <input type="number" id="acad-public-holidays" value="17" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">Cuti Peristiwa</label>
+                            <input type="number" id="acad-event-holidays" value="2" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">Hari Peperiksaan</label>
+                            <input type="number" id="acad-exam-days" value="9" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">Pembundaran</label>
+                            <select id="acad-rounding" onchange="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 font-bold">
+                                <option value="floor" selected>Ke Bawah (Floor)</option>
+                                <option value="ceil">Ke Atas (Ceil)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">Manual (Pilihan)</label>
+                            <input type="number" id="acad-manual-weeks" placeholder="38" oninput="recalculateAcademicWeeks()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 font-bold">
+                        </div>
                     </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                        <div id="stat-divide-five" class="text-2xl font-extrabold text-[#115e67]">38.4</div>
-                        <div class="text-xs text-slate-500 mt-1">Baki ÷ 5 hari</div>
+                </div>
+
+                <div class="bg-slate-50 border-l-4 border-teal-700 rounded-r-xl px-4 py-3 text-xs text-slate-700">
+                    Tahun persekolahan <strong id="banner-year-text">2027</strong>. Peringkat pelaksanaan KP2027: <strong>Tahun 1</strong> menggunakan KP2027; selebihnya KSSR. <span id="banner-session-info" class="font-semibold text-blue-800"></span>
+                </div>
+
+                <!-- Panel Konfigurasi Sesi Petang (Muncul apabila pilih 2 sesi) -->
+                <div id="afternoon-session-config" class="hidden bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase">Mod 2 Sesi Aktif</span>
+                            <h3 class="text-sm font-extrabold text-slate-900">Ketetapan Sesi Petang (Bermula Jam 1:00 Tengah Hari)</h3>
+                        </div>
+                        <span class="text-xs font-semibold text-amber-900">Pilih kelas sesi petang di tab <strong>Kelas & Agihan</strong></span>
                     </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                        <div id="stat-used-weeks" class="text-2xl font-extrabold text-[#115e67]">38</div>
-                        <div class="text-xs text-slate-500 mt-1">Minggu akademik digunakan</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Waktu Mula Sesi Petang</label>
+                            <select id="setting-afternoon-start" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 font-bold text-slate-800">
+                                <option value="13:00" selected>1:00 Tengah Hari (Disyorkan)</option>
+                                <option value="13:15">1:15 Tengah Hari</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Tempoh Rehat Sesi Petang</label>
+                            <select id="setting-recess-dur-pm" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 font-bold text-slate-800">
+                                <option value="20" selected>20 Minit (3:30 - 3:50 ptg)</option>
+                                <option value="30">30 Minit (3:30 - 4:00 ptg)</option>
+                            </select>
+                        </div>
+                        <div class="bg-white/80 border border-amber-200 rounded-xl p-2.5 flex flex-col justify-center">
+                            <p class="font-bold text-slate-800">Nota Jumaat (Sesi Petang):</p>
+                            <p class="text-[11px] text-slate-600 mt-0.5">Hari Jumaat sesi petang bermula jam <strong>2:00 / 2:30 petang</strong> selepas solat Jumaat mengikut ketetapan sekolah.</p>
+                        </div>
                     </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+                    <button onclick="saveSettings()" class="inline-flex items-center gap-2 bg-[#0b2447] hover:bg-[#143566] text-white text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                        <i data-lucide="save" class="w-4 h-4 text-amber-400"></i>
+                        <span>Simpan Semua Tetapan Sekolah</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Tetapan Waktu Rehat & Sandaran Offline -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                            <i data-lucide="coffee" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-base font-bold text-slate-800">Tetapan Waktu Rehat Mengikut Tahap</h2>
-                            <p class="text-xs text-slate-500">Pilih tempoh rehat 20 minit atau 30 minit serta slot masa bagi Tahap 1 dan Tahap 2.</p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                            <h3 class="font-bold text-sm text-blue-800">Tahap 1 (Tahun 1, 2 & 3)</h3>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Tempoh Rehat</label>
-                                    <select id="setting-recess-dur-t1" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
-                                        <option value="20" selected>20 Minit (10:00 - 10:20)</option>
-                                        <option value="30">30 Minit (10:00 - 10:30)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Kedudukan Slot Rehat</label>
-                                    <select id="setting-recess-slot-t1" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
-                                        <option value="5" selected>Selepas Masa ke-5 (10:00)</option>
-                                        <option value="4">Selepas Masa ke-4 (9:30)</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                            <h3 class="font-bold text-sm text-emerald-800">Tahap 2 (Tahun 4, 5 & 6)</h3>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Tempoh Rehat</label>
-                                    <select id="setting-recess-dur-t2" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
-                                        <option value="20" selected>20 Minit (10:00 - 10:20)</option>
-                                        <option value="30">30 Minit (10:00 - 10:30)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Kedudukan Slot Rehat</label>
-                                    <select id="setting-recess-slot-t2" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
-                                        <option value="5" selected>Selepas Masa ke-5 (10:00)</option>
-                                        <option value="6">Selepas Masa ke-6 (10:30)</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-
-                        <button onclick="saveSettings()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl shadow-sm transition">
-                            Simpan Semua Tetapan Sekolah
-                        </button>
-                    </div>
+            <!-- Sandaran Offline, Aplikasi Standalone & Tetapan Semula -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <h2 class="text-base font-bold text-slate-800">Aplikasi Standalone Offline & Sandaran Data (.JSON)</h2>
+                    <p class="text-xs text-slate-500">Pasang terus ke desktop komputer sekolah atau muat turun salinan sandaran data jadual waktu.</p>
                 </div>
-
-                <!-- Data & Offline Storage Card -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                            <i data-lucide="hard-drive" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-base font-bold text-slate-800">Storan Offline & Sandaran Data</h2>
-                            <p class="text-xs text-slate-500">Semua data disimpan secara automatik dalam pelayar anda (berfungsi tanpa internet).</p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-3">
-                        <button onclick="triggerInstallApp()" class="w-full flex items-center justify-center gap-2 bg-[#0b2447] hover:bg-[#143566] text-amber-300 font-bold py-2.5 px-4 rounded-xl shadow-sm transition">
-                            <i data-lucide="monitor-smartphone" class="w-4 h-4"></i>
-                            <span>Pasang Aplikasi Standalone ke Komputer / Telefon</span>
-                        </button>
-
-                        <button onclick="downloadStandaloneHTML()" class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition">
-                            <i data-lucide="file-code" class="w-4 h-4"></i>
-                            <span>Muat Turun Fail Aplikasi Kendiri (.HTML)</span>
-                        </button>
-
-                        <button onclick="exportDataJSON()" class="w-full flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-4 rounded-xl transition">
-                            <i data-lucide="download" class="w-4 h-4"></i>
-                            <span>Muat Turun Fail Sandaran Data (.JSON)</span>
-                        </button>
-
-                        <label class="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2.5 px-4 rounded-xl border border-slate-300 cursor-pointer transition">
-                            <i data-lucide="upload" class="w-4 h-4"></i>
-                            <span>Muat Naik Fail Sandaran (.JSON)</span>
-                            <input type="file" id="import-json-input" accept=".json" onchange="importDataJSON(event)" class="hidden">
-                        </label>
-
-                        <div class="pt-4 border-t border-slate-100">
-                            <button onclick="resetToDemoData()" class="w-full flex items-center justify-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold py-2.5 px-4 rounded-xl border border-rose-200 transition">
-                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                                <span>Muat Semula Data Rasmi SK Seri Chantek</span>
-                            </button>
-                        </div>
-                    </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="triggerInstallApp()" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <i data-lucide="monitor-smartphone" class="w-4 h-4"></i>
+                        <span>Pasang ke Peranti / PC</span>
+                    </button>
+                    <button onclick="downloadStandaloneHTML()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <i data-lucide="file-code" class="w-4 h-4"></i>
+                        <span>Muat Turun Fail Aplikasi Kendiri (.HTML)</span>
+                    </button>
+                    <button onclick="exportDataJSON()" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Eksport Sandaran (.JSON)</span>
+                    </button>
+                    <label class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer transition">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span>Pulihkan Sandaran (.JSON)</span>
+                        <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+                    </label>
+                    <button onclick="resetToDemoData()" class="inline-flex items-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Muat Semula Data Rasmi SK Seri Chantek</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Import Data Guru Pukal & Contoh Templat Excel (.CSV) -->
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
-                            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-base font-bold text-slate-800">Import Data Guru Pukal & Templat Excel (.CSV)</h2>
-                            <p class="text-xs text-slate-500">Muat turun contoh fail Excel (.CSV) untuk melihat format keperluan data guru, atau muat naik senarai guru baharu terus ke sistem.</p>
-                        </div>
+            <!-- Import Data Guru Pukal (Excel / CSV) & Templat -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600"></i>
+                            <span>Import Data Guru Pukal (Excel / .CSV) & Templat Keperluan</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Muat turun contoh fail Excel (.CSV), lengkapkan senarai guru sekolah anda di PPD Batu Pahat, dan muat naik terus ke sistem.
+                        </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="downloadTeacherTemplateCSV()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <button onclick="downloadTeacherTemplateCSV()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
                             <i data-lucide="download" class="w-4 h-4"></i>
                             <span>Muat Turun Contoh Excel (.CSV)</span>
                         </button>
-                        <label class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm cursor-pointer transition">
-                            <i data-lucide="upload" class="w-4 h-4"></i>
+                        <label class="inline-flex items-center gap-1.5 bg-[#0b2447] hover:bg-[#143566] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm cursor-pointer transition">
+                            <i data-lucide="upload" class="w-4 h-4 text-amber-400"></i>
                             <span>Import Fail Guru (.CSV)</span>
-                            <input type="file" id="import-teachers-csv-input" accept=".csv,.txt" onchange="importTeachersCSV(event)" class="hidden">
+                            <input type="file" accept=".csv,.txt" onchange="importTeachersCSV(event)" class="hidden">
                         </label>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
-                    <span class="font-bold text-slate-700">Mod Import Senarai Guru:</span>
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-700">
+                <div class="flex flex-wrap items-center gap-4 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <span class="font-bold text-slate-700">Mod Import:</span>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
                         <input type="radio" name="teacher-import-mode" value="append" checked class="text-blue-600">
-                        <span>Tambah / Kemas Kini (Kekalkan guru sedia ada)</span>
+                        <span class="font-semibold text-slate-700">Tambah / Kemas Kini Guru Sedia Ada</span>
                     </label>
-                    <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-rose-700">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
                         <input type="radio" name="teacher-import-mode" value="replace" class="text-rose-600">
-                        <span>Ganti Semua Senarai Guru Sedia Ada</span>
+                        <span class="font-semibold text-slate-700">Ganti Semua Senarai Guru</span>
                     </label>
                 </div>
 
                 <div class="overflow-x-auto border border-slate-200 rounded-xl">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr class="bg-slate-800 text-white font-bold uppercase text-[11px]">
-                                <th class="py-2.5 px-3 border-r border-slate-700">Nama Penuh Guru *</th>
-                                <th class="py-2.5 px-3 border-r border-slate-700">Kod / Singkatan *</th>
-                                <th class="py-2.5 px-3 border-r border-slate-700">Jawatan</th>
-                                <th class="py-2.5 px-3 border-r border-slate-700">Opsyen Utama</th>
-                                <th class="py-2.5 px-3 border-r border-slate-700 text-center">Had Masa/Minggu *</th>
-                                <th class="py-2.5 px-3">Blok Tugas Khas (Pilihan)</th>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold text-slate-700 uppercase">
+                                <th class="py-2.5 px-3">Kolum Excel (.CSV)</th>
+                                <th class="py-2.5 px-3">Status</th>
+                                <th class="py-2.5 px-3">Keterangan & Contoh Format</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-200 bg-white">
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-slate-800">EN. ZAINAL BIN MOHTAR</td>
-                                <td class="py-2 px-3 font-extrabold text-blue-700">ZAINAL (GB)</td>
-                                <td class="py-2 px-3">Guru Besar</td>
-                                <td class="py-2 px-3">PENTADBIRAN</td>
-                                <td class="py-2 px-3 text-center font-bold">6</td>
-                                <td class="py-2 px-3 font-mono text-[11px] text-slate-600">ISNIN:2:Pentadbiran; RABU:7:Mesyuarat</td>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                            <tr>
+                                <td class="py-2 px-3 font-bold">1. Nama Penuh Guru</td>
+                                <td class="py-2 px-3"><span class="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded text-[10px]">Wajib</span></td>
+                                <td class="py-2 px-3">Nama rasmi berserta gelaran. Cth: <code class="bg-slate-100 px-1 rounded">EN. AHMAD BIN ALI</code></td>
                             </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-slate-800">PN. HJH. ROZITA BINTI KAMARI</td>
-                                <td class="py-2 px-3 font-extrabold text-blue-700">HJH. ROZITA</td>
-                                <td class="py-2 px-3">GPK Pentadbiran</td>
-                                <td class="py-2 px-3">PENGAJIAN MELAYU</td>
-                                <td class="py-2 px-3 text-center font-bold">12</td>
-                                <td class="py-2 px-3 font-mono text-[11px] text-slate-600">SELASA:2:Kurikulum</td>
+                            <tr>
+                                <td class="py-2 px-3 font-bold">2. Kod / Singkatan</td>
+                                <td class="py-2 px-3"><span class="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded text-[10px]">Wajib</span></td>
+                                <td class="py-2 px-3">Nama ringkas untuk paparan petak jadual. Cth: <code class="bg-slate-100 px-1 rounded">AHMAD</code></td>
                             </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-slate-800">EN. AHMAD HARIZ AIMAN</td>
-                                <td class="py-2 px-3 font-extrabold text-blue-700">HARIZ</td>
-                                <td class="py-2 px-3">Guru Akademik / Kelas</td>
-                                <td class="py-2 px-3">BAHASA INGGERIS</td>
-                                <td class="py-2 px-3 text-center font-bold">28</td>
-                                <td class="py-2 px-3 font-mono text-[11px] text-slate-400">-</td>
+                            <tr>
+                                <td class="py-2 px-3 font-bold">3. Jawatan</td>
+                                <td class="py-2 px-3"><span class="bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded text-[10px]">Disyorkan</span></td>
+                                <td class="py-2 px-3">Cth: <code class="bg-slate-100 px-1 rounded">Guru Besar</code>, <code class="bg-slate-100 px-1 rounded">GPK Pentadbiran</code>, <code class="bg-slate-100 px-1 rounded">Guru Akademik</code></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold">4. Opsyen Utama</td>
+                                <td class="py-2 px-3"><span class="bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded text-[10px]">Disyorkan</span></td>
+                                <td class="py-2 px-3">Digunakan untuk analisis opsyen e-Operasi. Cth: <code class="bg-slate-100 px-1 rounded">MATEMATIK</code>, <code class="bg-slate-100 px-1 rounded">BAHASA MELAYU</code></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold">5. Had Masa/Minggu</td>
+                                <td class="py-2 px-3"><span class="bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded text-[10px]">Disyorkan</span></td>
+                                <td class="py-2 px-3">Bilangan waktu maksimum seminggu (GB: <code class="bg-slate-100 px-1 rounded">6</code>, GPK: <code class="bg-slate-100 px-1 rounded">12</code>, Guru Biasa: <code class="bg-slate-100 px-1 rounded">28</code>).</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold">6. Blok Tugas Khas</td>
+                                <td class="py-2 px-3"><span class="bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded text-[10px]">Pilihan</span></td>
+                                <td class="py-2 px-3">Format <code class="bg-slate-100 px-1 rounded">HARI:MASA:SEBAB</code> (pisahkan dengan <code class="bg-slate-100 px-1 rounded">;</code>). Cth: <code class="bg-slate-100 px-1 rounded">ISNIN:2:Pentadbiran; RABU:7:Mesyuarat</code></td>
                             </tr>
                         </tbody>
                     </table>
@@ -1071,189 +1040,105 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 8: MANUAL PENGGUNA ==================== -->
+        <!-- ==================== TAB 8: MANUAL PENGGUNA TERPERINCI ==================== -->
         <section id="tab-manual" class="tab-content hidden space-y-6">
-            <div class="bg-gradient-to-r from-[#081b36] via-[#0d274d] to-[#13386b] text-white rounded-2xl p-6 sm:p-7 shadow-md flex flex-wrap items-center justify-between gap-4">
-                <div class="space-y-1.5 max-w-3xl">
-                    <span id="manual-school-badge" class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider">
+            <div class="bg-gradient-to-r from-[#0b2447] via-[#13386b] to-[#194a8d] text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span id="manual-school-badge" class="inline-block bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider mb-1.5">
                         Panduan Rasmi Sistem • SK Seri Chantek (JBA0010)
                     </span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Manual Penggunaan Lengkap Aplikasi SKEDULPROBP</h2>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Dokumen rujukan rasmi bagi warga guru, penyelaras jadual waktu, dan barisan pentadbir sekolah di bawah <strong>PPD Batu Pahat</strong> untuk mengurus jadual waktu induk, guru ganti harian, import data Excel (.CSV), serta pemasangan aplikasi kendiri luar talian.
+                    <h2 class="text-xl sm:text-2xl font-extrabold">Manual Pengguna Aplikasi SKEDULPROBP</h2>
+                    <p class="text-xs sm:text-sm text-blue-100 mt-1">
+                        Rujukan lengkap pengoperasian Mod Guru, Mod Pentadbir, Penetapan 2 Sesi, Pengurusan Guru Ganti, dan Pemasangan Standalone Offline.
                     </p>
                 </div>
-                <div class="flex flex-wrap gap-2 no-print">
-                    <button onclick="window.print()" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition">
-                        <i data-lucide="printer" class="w-4 h-4"></i>
-                        <span>Cetak Manual Lengkap</span>
-                    </button>
-                </div>
+                <button onclick="window.print()" class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-amber-300 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition no-print">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Cetak Manual</span>
+                </button>
             </div>
 
-            <!-- Bahagian A: Peranan Pengguna (Mod Guru & Mod Pentadbir) -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 border-t-4 border-t-blue-600">
-                    <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
-                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                            <i data-lucide="user-check" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-extrabold text-base text-slate-900">1. Panduan Mod Guru (Paparan Lalai)</h3>
-                            <p class="text-xs text-slate-500">Akses segera tanpa kata laluan untuk semua guru & kakitangan</p>
-                        </div>
-                    </div>
-                    <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                            <div><strong>Semakan Jadual Waktu (4 Mod Paparan):</strong> Buka tab <strong>Jadual Waktu</strong> dan pilih paparan <em>Ikut Kelas</em> (jadual kelas lengkap dengan nama Guru Kelas), <em>Ikut Guru</em> (jadual persendirian & tugas khas), <em>Induk Harian</em> (semua kelas dalam satu hari), atau <em>Bilik Khas</em> (Makmal Sains, Bengkel RBT, Padang, dll.).</div>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                            <div><strong>Semakan Guru Ganti (Relief Harian):</strong> Buka tab <strong>Guru Ganti</strong> dan pilih hari semasa untuk melihat senarai kelas ganti, guru asal yang tidak hadir beserta sebabnya, serta guru ganti yang dilantik.</div>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                            <div><strong>Cetak Rasmi & Kongsi WhatsApp:</strong> Gunakan butang <strong>Cetak</strong> (lengkap dengan Kod QR pengesahan & ruang tandatangan Guru Besar) atau <strong>Salin Format WhatsApp</strong> untuk hebahan terus ke kumpulan rasmi sekolah.</div>
-                        </li>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700 leading-relaxed">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-black">1</span>
+                        <span>Mod Guru (Paparan Umum)</span>
+                    </h3>
+                    <ul class="space-y-1.5 list-disc pl-4">
+                        <li><strong>Dashboard:</strong> Semak bilangan guru, kelas, ketetapan jadual rasmi sekolah, serta senarai <em>Guru Bertugas Mingguan</em> semasa.</li>
+                        <li><strong>Jadual Waktu:</strong> Pilih paparan <em>Ikut Kelas</em>, <em>Ikut Guru</em>, <em>Induk Harian</em>, atau <em>Bilik Khas</em> dan klik <strong>Cetak</strong> untuk format landskap rasmi.</li>
+                        <li><strong>Guru Ganti:</strong> Semak senarai kelas ganti harian mengikut hari/tarikh atau tekan <strong>Salin Format WhatsApp</strong> untuk hebahan segera.</li>
                     </ul>
                 </div>
 
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 border-t-4 border-t-amber-500">
-                    <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-extrabold text-base text-slate-900">2. Panduan Mod Pentadbir (Penyelaras & GPK)</h3>
-                            <p class="text-xs text-slate-500">Kawalan penuh pembinaan jadual, data guru, pelantikan relief & profil sekolah</p>
-                        </div>
-                    </div>
-                    <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                            <div><strong>Log Masuk Pentadbir:</strong> Klik butang <strong>Mod Admin</strong> di penjuru kanan atas dan masukkan kata laluan pentadbir (lalai: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold text-slate-900">jba0010</code>; boleh ditukar di tab <em>Tetapan</em>).</div>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                            <div><strong>Penjanaan Pintar & Suntingan Manual:</strong> Klik <strong>Jana Automatik</strong> untuk membina jadual bebas konflik, atau klik mana-mana petak jadual untuk menukar subjek, guru utama, atau menambah <strong>Guru Kedua (Co-Teaching / Tasmik)</strong>.</div>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                            <div><strong>Pengurusan Relief Adil & Arkib:</strong> Tandakan guru tidak hadir di tab <strong>Guru Ganti</strong>, pilih sebab (<em>Kursus, CRK, MC, Pengiring Sukan</em>), klik <strong>Lantik Automatik (Adil)</strong> yang mengutamakan guru paling kurang mendapat ganti, dan klik <strong>Rekod ke Sejarah</strong>.</div>
-                        </li>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-black">2</span>
+                        <span>Mod Pentadbir (Log Masuk Admin)</span>
+                    </h3>
+                    <ul class="space-y-1.5 list-disc pl-4">
+                        <li>Klik butang <strong>Mod Admin</strong> di penjuru kanan atas dan masukkan kata laluan pentadbir (lalai: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold">jba0010</code>).</li>
+                        <li><strong>Jana Automatik:</strong> Menyusun jadual waktu semua kelas tanpa pertindihan guru atau bilik khas.</li>
+                        <li><strong>Suntingan Manual & Co-Teaching:</strong> Klik mana-mana petak jadual untuk menukar subjek, guru utama, atau menambah guru kedua (Tasmik / gabungan).</li>
                     </ul>
                 </div>
-            </div>
 
-            <!-- Bahagian B: Ketetapan Masa & Enjin Penjadualan Sekolah -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 border-t-4 border-t-emerald-600">
-                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                        <i data-lucide="clock" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-extrabold text-base text-slate-900">3. Ketetapan Struktur Masa, KP2027/KSSR & Peraturan Enjin</h3>
-                        <p class="text-xs text-slate-500">Peraturan automatik yang dikuatkuasakan oleh enjin penjadualan SKEDULPROBP</p>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700">
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                        <p class="font-extrabold text-slate-900 text-sm">A. Slot Tetap Sekolah</p>
-                        <ul class="space-y-1 list-disc pl-4">
-                            <li><strong>Perhimpunan Rasmi:</strong> Isnin Masa 1 (7:30 – 8:00 pagi) dikunci untuk semua kelas.</li>
-                            <li><strong>Blok PK Tahun 1 (KP2027):</strong> 15 minit (9:45 – 10:00 pagi) setiap hari sebelum rehat bagi kelas Tahun 1.</li>
-                            <li><strong>Kokurikulum Tahap 2:</strong> Selasa 2 masa awal untuk <em>1M1S</em> dan Rabu 2 masa awal untuk <em>Unit Beruniform</em>.</li>
-                        </ul>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                        <p class="font-extrabold text-slate-900 text-sm">B. Waktu Pulang & Ruang Kosong</p>
-                        <ul class="space-y-1 list-disc pl-4">
-                            <li><strong>Hari Jumaat:</strong> Semua kelas dan guru tamat tepat jam <strong>12:00 tengah hari</strong>.</li>
-                            <li><strong>Tahun 1, 2 & 3 (Isnin–Khamis):</strong> Murid pulang sebelum jam <strong>1:00 tengah hari</strong> (tamat 12:50 tgh).</li>
-                            <li><strong>Susunan Ruang Kosong:</strong> Enjin meletakkan sebarang ruang kosong jadual di bahagian <strong>akhir hari Rabu dan Khamis</strong>.</li>
-                        </ul>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                        <p class="font-extrabold text-slate-900 text-sm">C. Kawalan Beban & Bilik Khas</p>
-                        <ul class="space-y-1 list-disc pl-4">
-                            <li><strong>Had Waktu Pentadbir:</strong> Guru Besar dikawal <strong>&le; 6 waktu/minggu</strong> dan GPK <strong>&le; 12 waktu/minggu</strong>.</li>
-                            <li><strong>Blok PJPK:</strong> Dijadualkan pada waktu sebelum rehat sahaja bagi mengelakkan cuaca panas.</li>
-                            <li><strong>Kawalan Bilik Khas:</strong> Menghalang dua kelas bertembung di <em>Makmal Sains, Bengkel RBT, Padang</em> atau <em>Bilik Muzik</em>.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bahagian C: Aliran Kerja Pentadbir (Import CSV, Penyemak Jadual & Standalone) -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3 border-t-4 border-t-indigo-600">
-                    <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
-                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-                            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-extrabold text-base text-slate-900">4. Import Pukal Excel (.CSV) & Analisis Opsyen</h3>
-                            <p class="text-xs text-slate-500">Pendaftaran pantas guru & agihan kelas untuk kegunaan sekolah PPD Batu Pahat</p>
-                        </div>
-                    </div>
-                    <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
-                        <li><strong>Sesuaikan Profil Sekolah:</strong> Di tab <strong>Tetapan</strong>, kemas kini <em>Nama Sekolah, Kod Sekolah, Alamat, PPD Batu Pahat, Nama Guru Besar</em> dan klik <strong>Simpan Semua Tetapan Sekolah</strong>.</li>
-                        <li><strong>Import Senarai Guru (.CSV):</strong> Muat turun <em>Contoh Excel (.CSV)</em> di tab <strong>Tetapan</strong>, isi maklumat guru (termasuk had waktu & blok tugas khas format <code class="bg-slate-100 px-1 rounded">HARI:MASA:SEBAB</code>), kemudian muat naik semula.</li>
-                        <li><strong>Import Agihan Kelas (.CSV):</strong> Di tab <strong>Kelas & Agihan</strong>, muat turun <em>Templat Agihan (.CSV)</em> dan muat naik agihan subjek-guru (menyokong <em>Guru Kedua</em> untuk Tasmik/Pemulihan).</li>
-                        <li><strong>Semak Kesihatan & Opsyen:</strong> Gunakan kad <strong>Analisis Opsyen (e-Operasi)</strong> di tab <em>Guru & Blok Khas</em> dan butang <strong>Semak Jadual</strong> di tab <em>Jadual Waktu</em> untuk mengesan sebarang ralat sebelum cetakan.</li>
-                    </ol>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-black">3</span>
+                        <span>Ketetapan Masa, 2 Sesi & KP2027/KSSR</span>
+                    </h3>
+                    <ul class="space-y-1.5 list-disc pl-4">
+                        <li><strong>Blok Tetap:</strong> Perhimpunan Isnin (7:30–8:00), Blok PK 15 minit Tahun 1 (9:45–10:00), 1M1S Tahap 2 (Selasa), dan Unit Beruniform Tahap 2 (Rabu).</li>
+                        <li><strong>Waktu Pulang & Ruang Kosong:</strong> Hari Jumaat tamat jam <strong>12:00 tengah hari</strong>; Tahun 1–3 pulang sebelum jam <strong>1:00 tengah hari</strong>; ruang kosong disusun di akhir hari Rabu & Khamis.</li>
+                        <li><strong>2 Sesi Persekolahan:</strong> Pilihan sesi petang bermula jam <strong>1:00 tengah hari</strong> dan boleh ditetapkan mengikut kelas di tab <em>Kelas & Agihan</em>.</li>
+                    </ul>
                 </div>
 
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3 border-t-4 border-t-slate-800">
-                    <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
-                        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
-                            <i data-lucide="monitor-smartphone" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-extrabold text-base text-slate-900">5. Pemasangan Standalone Offline & Sandaran Data</h3>
-                            <p class="text-xs text-slate-500">Pengoperasian 100% tanpa internet di komputer pejabat & telefon pintar</p>
-                        </div>
-                    </div>
-                    <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
-                        <li><strong>Pasang Terus ke Desktop / Skrin Utama:</strong> Klik butang <strong>Pasang ke Peranti / PC</strong> di bar atas (atau di tab <em>Tetapan</em>) untuk memasang SKEDULPROBP sebagai aplikasi kendiri tanpa bar pelayar.</li>
-                        <li><strong>Fail Aplikasi Kendiri (.HTML):</strong> Klik <strong>Muat Turun Fail Aplikasi Kendiri (.HTML)</strong> di tab <em>Tetapan</em> untuk menyimpan satu salinan lengkap beserta data terkini ke dalam pemacu USB atau komputer bilik guru.</li>
-                        <li><strong>Sandaran & Pemulihan (.JSON):</strong> Lakukan muat turun fail <strong>.JSON</strong> secara berkala sebagai salinan keselamatan; fail ini boleh dimuat naik semula pada bila-bila masa jika bertukar komputer.</li>
-                        <li><strong>Cetakan Pukal Landskap:</strong> Gunakan butang <strong>Cetak Semua Kelas</strong> atau <strong>Cetak Semua Guru</strong> di tab <em>Jadual Waktu</em> untuk mencetak keseluruhan jadual sekolah dalam satu klik.</li>
-                    </ol>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-800 flex items-center justify-center font-black">4</span>
+                        <span>Import Excel (.CSV) & Aplikasi Standalone</span>
+                    </h3>
+                    <ul class="space-y-1.5 list-disc pl-4">
+                        <li><strong>Kegunaan Sekolah PPD Batu Pahat:</strong> Sunting nama sekolah, kod sekolah, PPD, nama Guru Besar dan kata laluan di tab <em>Tetapan</em>.</li>
+                        <li><strong>Import Pukal:</strong> Muat turun contoh templat <code>.CSV</code> bagi senarai guru dan agihan kelas untuk persediaan pantas.</li>
+                        <li><strong>Standalone Offline:</strong> Klik <strong>Pasang ke Peranti / PC</strong> atau muat turun fail <code>.HTML</code> kendiri untuk digunakan tanpa internet.</li>
+                    </ul>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Official Copyright & Schedule Version Footer -->
-    <footer class="bg-[#081b36] text-slate-300 border-t border-slate-800 mt-10 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 text-center sm:text-left">
-                <span class="font-extrabold text-white tracking-wide">SKEDUL<span class="text-amber-400">PROBP</span></span>
-                <span class="text-slate-500">•</span>
+    <footer class="bg-white border-t border-slate-200 text-xs text-slate-500 mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-slate-800">SKEDULPROBP</span>
+                <span>•</span>
                 <span id="footer-copyright-text">&copy; 2027 <strong>Sekolah Kebangsaan Seri Chantek (JBA0010)</strong>. Hak Cipta Terpelihara.</span>
+                <span class="hidden sm:inline">•</span>
+                <span id="footer-ppd-text" class="hidden sm:inline text-slate-400">PPD Batu Pahat • JPN Johor</span>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px]">
-                <span id="footer-schedule-version" class="bg-white/10 border border-white/15 text-amber-300 font-bold px-2.5 py-0.5 rounded-md font-mono">
+            <div class="flex items-center gap-2">
+                <span id="footer-schedule-version" class="bg-slate-100 border border-slate-200 text-slate-700 font-mono font-bold px-2.5 py-1 rounded-lg text-[11px]">
                     Versi Jadual: V1.0 • Kemas Kini: -
                 </span>
-                <span id="footer-ppd-text" class="text-slate-400">PPD Batu Pahat • JPN Johor</span>
             </div>
         </div>
     </footer>
 
     <!-- ==================== MODALS ==================== -->
-    <div id="admin-login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div id="admin-login-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                        <i data-lucide="key-round" class="w-5 h-5"></i>
+                        <i data-lucide="lock" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="font-bold text-base text-slate-800">Akses Mod Pentadbir</h3>
-                        <p class="text-[11px] text-slate-500">SK Seri Chantek (JBA0010)</p>
+                        <h3 class="font-bold text-base text-slate-800">Log Masuk Pentadbir</h3>
+                        <p class="text-xs text-slate-500">Mod Penyelaras & Pentadbiran Sekolah</p>
                     </div>
                 </div>
                 <button onclick="closeModal('admin-login-modal')" class="text-slate-400 hover:text-slate-600">
@@ -1305,12 +1190,12 @@
         </div>
     </div>
 
-    <div id="validator-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[88vh] flex flex-col">
+    <div id="validator-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 shrink-0">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
                     </div>
                     <div>
                         <h3 class="font-bold text-base text-slate-800">Laporan Penyemak Kesihatan & Konflik Jadual</h3>
@@ -1458,10 +1343,17 @@
                 </button>
             </div>
             <input type="hidden" id="edit-class-id">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Nama Kelas</label>
                     <input type="text" id="class-name-input" placeholder="Cth: 1 Cerdik" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Sesi Persekolahan</label>
+                    <select id="class-session-input" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-blue-800 bg-blue-50/40">
+                        <option value="pagi" selected>Sesi Pagi (7:30 Pagi)</option>
+                        <option value="petang">Sesi Petang (1:00 Tgh)</option>
+                    </select>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Aliran / Tahap</label>
@@ -1854,7 +1746,7 @@
 
             const classes = [
                 {
-                    id: 'c_1c', name: '1 Cerdik', level: 'tahun1', classTeacherId: 't_norizan',
+                    id: 'c_1c', name: '1 Cerdik', level: 'tahun1', session: 'pagi', classTeacherId: 't_norizan',
                     allocations: [
                         { subjectId: 's_bm',   teacherId: 't_norizan',   periods: 10 },
                         { subjectId: 's_bi',   teacherId: 't_hariz',     periods: 8 },
@@ -1866,7 +1758,7 @@
                     ]
                 },
                 {
-                    id: 'c_1b', name: '1 Bijak', level: 'tahun1', classTeacherId: 't_jamsari',
+                    id: 'c_1b', name: '1 Bijak', level: 'tahun1', session: 'pagi', classTeacherId: 't_jamsari',
                     allocations: [
                         { subjectId: 's_bm',   teacherId: 't_jamsari',   periods: 10 },
                         { subjectId: 's_bi',   teacherId: 't_azzrul',    periods: 8 },
@@ -1878,7 +1770,7 @@
                     ]
                 },
                 {
-                    id: 'c_2c', name: '2 Cerdik', level: 'tahap1', classTeacherId: 't_muiezah',
+                    id: 'c_2c', name: '2 Cerdik', level: 'tahap1', session: 'pagi', classTeacherId: 't_muiezah',
                     allocations: [
                         { subjectId: 's_bm',   teacherId: 't_norizan',   periods: 10 },
                         { subjectId: 's_bi',   teacherId: 't_muiezah',   periods: 8 },
@@ -1891,7 +1783,7 @@
                     ]
                 },
                 {
-                    id: 'c_2b', name: '2 Bijak', level: 'tahap1', classTeacherId: 't_hazlila',
+                    id: 'c_2b', name: '2 Bijak', level: 'tahap1', session: 'pagi', classTeacherId: 't_hazlila',
                     allocations: [
                         { subjectId: 's_bm',   teacherId: 't_jamsari',   periods: 10 },
                         { subjectId: 's_bi',   teacherId: 't_hariz',     periods: 8 },
@@ -1904,7 +1796,7 @@
                     ]
                 },
                 {
-                    id: 'c_3c', name: '3 Cerdik', level: 'tahap1', classTeacherId: 't_puspawati',
+                    id: 'c_3c', name: '3 Cerdik', level: 'tahap1', session: 'pagi', classTeacherId: 't_puspawati',
                     allocations: [
                         { subjectId: 's_bm',   teacherId: 't_puspawati', periods: 10 },
                         { subjectId: 's_bi',   teacherId: 't_azzrul',    periods: 8 },
@@ -1918,7 +1810,7 @@
                     ]
                 },
                 {
-                    id: 'c_4c', name: '4 Cerdik', level: 'tahap2', classTeacherId: 't_norazilah',
+                    id: 'c_4c', name: '4 Cerdik', level: 'tahap2', session: 'pagi', classTeacherId: 't_norazilah',
                     allocations: [
                         { subjectId: 's_bm',   teacherId: 't_rozita',    periods: 8 },
                         { subjectId: 's_bi',   teacherId: 't_muiezah',   periods: 8 },
@@ -1934,7 +1826,7 @@
                     ]
                 },
                 {
-                    id: 'c_5c', name: '5 Cerdik', level: 'tahap2', classTeacherId: 't_hariz',
+                    id: 'c_5c', name: '5 Cerdik', level: 'tahap2', session: 'pagi', classTeacherId: 't_hariz',
                     allocations: [
                         { subjectId: 's_bm',   teacherId: 't_puspawati', periods: 8 },
                         { subjectId: 's_bi',   teacherId: 't_hariz',     periods: 8 },
@@ -1949,7 +1841,7 @@
                     ]
                 },
                 {
-                    id: 'c_5b', name: '5 Bijak', level: 'tahap2', classTeacherId: 't_azzrul',
+                    id: 'c_5b', name: '5 Bijak', level: 'tahap2', session: 'pagi', classTeacherId: 't_azzrul',
                     allocations: [
                         { subjectId: 's_bm',   teacherId: 't_jamsari',   periods: 8 },
                         { subjectId: 's_bi',   teacherId: 't_azzrul',    periods: 8 },
@@ -1964,7 +1856,7 @@
                     ]
                 },
                 {
-                    id: 'c_6c', name: '6 Cerdik', level: 'tahap2', classTeacherId: 't_mahira',
+                    id: 'c_6c', name: '6 Cerdik', level: 'tahap2', session: 'pagi', classTeacherId: 't_mahira',
                     allocations: [
                         { subjectId: 's_bm',   teacherId: 't_norizan',   periods: 8 },
                         { subjectId: 's_bi',   teacherId: 't_muiezah',   periods: 8 },
@@ -1994,6 +1886,8 @@
                     lastUpdated: new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' }),
                     schoolType: 'SK',
                     sessionCount: '1',
+                    afternoonStart: '13:00',
+                    recessDurPM: 20,
                     blockMinutes: 30,
                     recessDurT1: 20,
                     recessSlotT1: 5,
@@ -2099,9 +1993,7 @@
                         };
                     }
                     return;
-                } catch (e) {
-                    console.warn('Resetting corrupted state');
-                }
+                } catch (e) {}
             }
             appState = getInitialData();
             runSmartGenerator(true);
@@ -2109,35 +2001,77 @@
         }
 
         function saveState() {
-            if (appState && appState.settings) {
-                if (!appState.settings.scheduleVersion) appState.settings.scheduleVersion = 'V1.0';
-                appState.settings.lastUpdated = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
-            }
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            updateDashboardStats();
+            if (!appState) return;
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
             updateVersionFooter();
         }
 
         function bumpScheduleVersion() {
-            if (!appState || !appState.settings) return;
+            if (!appState?.settings) return;
             const cur = appState.settings.scheduleVersion || 'V1.0';
             const match = cur.match(/^V(\d+)\.(\d+)$/i);
             if (match) {
-                appState.settings.scheduleVersion = `V${match[1]}.${parseInt(match[2], 10) + 1}`;
+                appState.settings.scheduleVersion = `V${match[1]}.${Number(match[2]) + 1}`;
             } else {
                 appState.settings.scheduleVersion = 'V1.1';
             }
+            appState.settings.lastUpdated = new Date().toLocaleDateString('ms-MY', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
         }
 
         function updateVersionFooter() {
-            const el = document.getElementById('footer-schedule-version');
-            if (!el || !appState?.settings) return;
+            const verEl = document.getElementById('footer-schedule-version');
+            if (!verEl || !appState?.settings) return;
             const ver = appState.settings.scheduleVersion || 'V1.0';
-            const upd = appState.settings.lastUpdated || new Date().toLocaleDateString('ms-MY');
-            el.textContent = `Versi Jadual: ${ver} • Kemas Kini: ${upd}`;
+            const updated = appState.settings.lastUpdated || '-';
+            verEl.textContent = `Versi Jadual: ${ver} • Kemas Kini: ${updated}`;
         }
 
-        function getTimeSlots(level = 'tahap1') {
+        function getTimeSlots(level = 'tahap1', session = 'pagi') {
+            const effectiveSession = (appState?.settings?.sessionCount === '2' && session === 'petang') ? 'petang' : 'pagi';
+            if (effectiveSession === 'petang') {
+                const startOpt = appState?.settings?.afternoonStart || '13:00';
+                const recessDurPM = Number(appState?.settings?.recessDurPM || 20);
+                const offsetMin = startOpt === '13:15' ? 15 : 0;
+                const fmtPM = (baseMins) => {
+                    const total = baseMins + offsetMin;
+                    const h24 = Math.floor(total / 60);
+                    const m = total % 60;
+                    const h12 = h24 > 12 ? h24 - 12 : h24;
+                    return `${h12}:${String(m).padStart(2, '0')}`;
+                };
+                const rStart = fmtPM(15 * 60 + 30);
+                const rEnd = fmtPM(15 * 60 + 30 + recessDurPM);
+                const a1 = rEnd;
+                const a2 = fmtPM(15 * 60 + 30 + recessDurPM + 30);
+                const a3 = fmtPM(15 * 60 + 30 + recessDurPM + 60);
+                const a4 = fmtPM(15 * 60 + 30 + recessDurPM + 90);
+                const a5 = fmtPM(15 * 60 + 30 + recessDurPM + 120);
+                const a6 = fmtPM(15 * 60 + 30 + recessDurPM + 150);
+                const a7 = fmtPM(15 * 60 + 30 + recessDurPM + 180);
+
+                return [
+                    { idx: 0,  label: '1',  time: `${fmtPM(13*60)} - ${fmtPM(13*60+30)}`, type: 'period' },
+                    { idx: 1,  label: '2',  time: `${fmtPM(13*60+30)} - ${fmtPM(14*60)}`, type: 'period' },
+                    { idx: 2,  label: '3',  time: `${fmtPM(14*60)} - ${fmtPM(14*60+30)}`, type: 'period' },
+                    { idx: 3,  label: '4',  time: `${fmtPM(14*60+30)} - ${fmtPM(15*60)}`, type: 'period' },
+                    { idx: 4,  label: '5',  time: level === 'tahun1' ? `${fmtPM(15*60)} - ${fmtPM(15*60+15)}` : `${fmtPM(15*60)} - ${rStart}`, type: 'period' },
+                    ...(level === 'tahun1' ? [{ idx: 4.5, label: 'PK', time: `${fmtPM(15*60+15)} - ${rStart}`, type: 'pk_block' }] : []),
+                    { idx: 5,  label: 'R',  time: `${rStart} - ${rEnd}`, type: 'recess' },
+                    { idx: 6,  label: '6',  time: `${a1} - ${a2}`, type: 'period' },
+                    { idx: 7,  label: '7',  time: `${a2} - ${a3}`, type: 'period' },
+                    { idx: 8,  label: '8',  time: `${a3} - ${a4}`, type: 'period' },
+                    { idx: 9,  label: '9',  time: `${a4} - ${a5}`, type: 'period' },
+                    { idx: 10, label: '10', time: `${a5} - ${a6}`, type: 'period' },
+                    { idx: 11, label: '11', time: `${a6} - ${a7}`, type: 'period' }
+                ];
+            }
+
             const isT2 = level === 'tahap2';
             const recessDur = isT2 ? (appState?.settings?.recessDurT2 || 20) : (appState?.settings?.recessDurT1 || 20);
             const recessSlot = isT2 ? Number(appState?.settings?.recessSlotT2 || 5) : Number(appState?.settings?.recessSlotT1 || 5);
@@ -2201,7 +2135,15 @@
             ];
         }
 
-        function isFixedSchoolEvent(level, day, slotIdx) {
+        function isFixedSchoolEvent(level, day, slotIdx, session = 'pagi') {
+            const effectiveSession = (appState?.settings?.sessionCount === '2' && session === 'petang') ? 'petang' : 'pagi';
+            if (effectiveSession === 'petang') {
+                if (day === 'ISNIN' && slotIdx === 0) return { label: 'PERHIMPUNAN PTG', sub: 'Rasmi (1:00–1:30)', style: 'bg-indigo-100 text-indigo-900 border-indigo-200' };
+                if (slotIdx === 4.5 && level === 'tahun1') return { label: 'BLOK PK (15m)', sub: 'Pembentukan Karakter', style: 'bg-pink-100 text-pink-900 border-pink-200' };
+                if (day === 'JUMAAT' && (slotIdx === 0 || slotIdx === 1)) return { label: 'SOLAT JUMAAT', sub: 'Mula 2:00 / 2:30 Ptg', style: 'bg-slate-200/80 text-slate-600' };
+                if ((level === 'tahun1' || level === 'tahap1') && day !== 'JUMAAT' && slotIdx === 11) return { label: 'TAMAT PTG', sub: 'Pulang Sesi Petang', style: 'bg-slate-200/80 text-slate-600' };
+                return null;
+            }
             if (day === 'ISNIN' && slotIdx === 0) return { label: 'PERHIMPUNAN', sub: 'Rasmi (7:30–8:00)', style: 'bg-indigo-100 text-indigo-900 border-indigo-200' };
             if (slotIdx === 4.5 && level === 'tahun1') return { label: 'BLOK PK (15m)', sub: 'Pembentukan Karakter', style: 'bg-pink-100 text-pink-900 border-pink-200' };
             if (level === 'tahap2' && day === 'SELASA' && (slotIdx === 0 || slotIdx === 1)) return { label: '1M1S', sub: '1 Murid 1 Sukan', style: 'bg-cyan-100 text-cyan-900 border-cyan-200' };
@@ -2211,7 +2153,12 @@
             return null;
         }
 
-        function isTeacherBusy(teacherId, day, slotIdx, ignoreClassId = null) {
+        function getClassEffectiveSession(cls) {
+            if (!cls) return 'pagi';
+            return (appState?.settings?.sessionCount === '2' && cls.session === 'petang') ? 'petang' : 'pagi';
+        }
+
+        function isTeacherBusy(teacherId, day, slotIdx, ignoreClassId = null, targetSession = 'pagi') {
             if (!teacherId) return false;
             const teacher = appState.teachers.find(t => t.id === teacherId);
             if (teacher && Array.isArray(teacher.blocks)) {
@@ -2219,16 +2166,18 @@
             }
             for (const cls of appState.classes) {
                 if (ignoreClassId && cls.id === ignoreClassId) continue;
+                if (getClassEffectiveSession(cls) !== targetSession) continue;
                 const cell = appState.timetable?.[cls.id]?.[`${day}_${slotIdx}`];
                 if (cell && (cell.teacherId === teacherId || cell.teacher2Id === teacherId)) return true;
             }
             return false;
         }
 
-        function isRoomBusy(roomName, day, slotIdx, ignoreClassId = null) {
+        function isRoomBusy(roomName, day, slotIdx, ignoreClassId = null, targetSession = 'pagi') {
             if (!roomName) return false;
             for (const cls of appState.classes) {
                 if (ignoreClassId && cls.id === ignoreClassId) continue;
+                if (getClassEffectiveSession(cls) !== targetSession) continue;
                 const cell = appState.timetable?.[cls.id]?.[`${day}_${slotIdx}`];
                 if (cell) {
                     const subj = appState.subjects.find(s => s.id === cell.subjectId);
@@ -2266,6 +2215,7 @@
             appState.timetable = newTimetable;
 
             appState.classes.forEach(cls => {
+                const clsSession = getClassEffectiveSession(cls);
                 const sortedAllocs = [...cls.allocations].sort((a, b) => b.periods - a.periods);
                 sortedAllocs.forEach(alloc => {
                     const subj = appState.subjects.find(s => s.id === alloc.subjectId);
@@ -2275,7 +2225,7 @@
                     const candidateSlots = [];
                     DAYS.forEach(day => {
                         teachingPeriodIndices.forEach(slotIdx => {
-                            if (isFixedSchoolEvent(cls.level, day, slotIdx)) return;
+                            if (isFixedSchoolEvent(cls.level, day, slotIdx, clsSession)) return;
                             if (subj.rule === 'before_recess' && slotIdx > 4) return;
                             candidateSlots.push({ day, slotIdx });
                         });
@@ -2290,11 +2240,11 @@
                             if (remaining < 2) break;
                             const nextIdx = slotIdx + 1;
                             if (!teachingPeriodIndices.includes(nextIdx) || slotIdx === 4) continue;
-                            if (isFixedSchoolEvent(cls.level, day, nextIdx)) continue;
+                            if (isFixedSchoolEvent(cls.level, day, nextIdx, clsSession)) continue;
                             if (newTimetable[cls.id][`${day}_${slotIdx}`] || newTimetable[cls.id][`${day}_${nextIdx}`]) continue;
-                            if (isTeacherBusy(alloc.teacherId, day, slotIdx) || isTeacherBusy(alloc.teacherId, day, nextIdx)) continue;
-                            if (alloc.teacher2Id && (isTeacherBusy(alloc.teacher2Id, day, slotIdx) || isTeacherBusy(alloc.teacher2Id, day, nextIdx))) continue;
-                            if (subj.room && (isRoomBusy(subj.room, day, slotIdx) || isRoomBusy(subj.room, day, nextIdx))) continue;
+                            if (isTeacherBusy(alloc.teacherId, day, slotIdx, null, clsSession) || isTeacherBusy(alloc.teacherId, day, nextIdx, null, clsSession)) continue;
+                            if (alloc.teacher2Id && (isTeacherBusy(alloc.teacher2Id, day, slotIdx, null, clsSession) || isTeacherBusy(alloc.teacher2Id, day, nextIdx, null, clsSession))) continue;
+                            if (subj.room && (isRoomBusy(subj.room, day, slotIdx, null, clsSession) || isRoomBusy(subj.room, day, nextIdx, null, clsSession))) continue;
 
                             newTimetable[cls.id][`${day}_${slotIdx}`] = { subjectId: alloc.subjectId, teacherId: alloc.teacherId, teacher2Id: alloc.teacher2Id || '' };
                             newTimetable[cls.id][`${day}_${nextIdx}`] = { subjectId: alloc.subjectId, teacherId: alloc.teacherId, teacher2Id: alloc.teacher2Id || '' };
@@ -2305,9 +2255,9 @@
                     for (const { day, slotIdx } of orderedSlots) {
                         if (remaining <= 0) break;
                         if (newTimetable[cls.id][`${day}_${slotIdx}`]) continue;
-                        if (isTeacherBusy(alloc.teacherId, day, slotIdx)) continue;
-                        if (alloc.teacher2Id && isTeacherBusy(alloc.teacher2Id, day, slotIdx)) continue;
-                        if (subj.room && isRoomBusy(subj.room, day, slotIdx)) continue;
+                        if (isTeacherBusy(alloc.teacherId, day, slotIdx, null, clsSession)) continue;
+                        if (alloc.teacher2Id && isTeacherBusy(alloc.teacher2Id, day, slotIdx, null, clsSession)) continue;
+                        if (subj.room && isRoomBusy(subj.room, day, slotIdx, null, clsSession)) continue;
 
                         newTimetable[cls.id][`${day}_${slotIdx}`] = { subjectId: alloc.subjectId, teacherId: alloc.teacherId, teacher2Id: alloc.teacher2Id || '' };
                         remaining -= 1;
@@ -2411,16 +2361,21 @@
             const stSubjects = document.getElementById('stat-subjects');
             const stRelief = document.getElementById('stat-relief');
             const stReliefDay = document.getElementById('stat-relief-day');
+            const stRecessInfo = document.getElementById('stat-recess-info');
             const navBadge = document.getElementById('nav-relief-badge');
 
             if (stTeachers) stTeachers.textContent = appState.teachers.length;
             if (stClasses) stClasses.textContent = appState.classes.length;
             if (stSubjects) stSubjects.textContent = appState.subjects.length;
+            if (stRecessInfo && appState.settings) {
+                const isTwoSes = appState.settings.sessionCount === '2';
+                stRecessInfo.textContent = isTwoSes ? '2 Sesi: Pagi & Petang (1:00)' : `Rehat 10:00 (${appState.settings.recessDurT1 || 20}m)`;
+            }
 
             const daySelect = document.getElementById('relief-day-select');
             const activeDay = daySelect ? daySelect.value : 'ISNIN';
             const reliefSlots = getReliefSlotsForDay(activeDay);
-            const assignedCount = reliefSlots.filter(s => !!appState.relief.assignments[`${activeDay}_${s.classId}_${s.slotIdx}`]).length;
+            const assignedCount = reliefSlots.filter(s => appState.relief?.assignments?.[`${activeDay}_${s.classId}_${s.slotIdx}`]).length;
 
             if (stRelief) stRelief.textContent = `${assignedCount} / ${reliefSlots.length}`;
             if (stReliefDay) stReliefDay.textContent = `Hari: ${activeDay}`;
@@ -2433,33 +2388,28 @@
                 }
             }
 
-            const dashDuty = document.getElementById('dashboard-weekly-duty-card');
-            if (dashDuty && appState.weeklyDuty) {
+            const dutyCard = document.getElementById('dashboard-weekly-duty-card');
+            if (dutyCard && appState.weeklyDuty) {
                 const leader = appState.teachers.find(t => t.id === appState.weeklyDuty.leaderId);
-                dashDuty.innerHTML = `
+                dutyCard.innerHTML = `
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
                             <i data-lucide="clipboard-check" class="w-5 h-5"></i>
                         </div>
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Guru Bertugas Mingguan</span>
-                                <span class="text-[11px] font-bold bg-[#0b2447] text-amber-300 px-2.5 py-0.5 rounded-full">${appState.weeklyDuty.weekLabel || 'Minggu Semasa'}</span>
+                                <span class="text-[10px] font-extrabold uppercase bg-[#0b2447] text-amber-300 px-2 py-0.5 rounded">${appState.weeklyDuty.weekLabel}</span>
+                                <span class="text-xs font-extrabold text-slate-900">Guru Bertugas Mingguan</span>
                             </div>
-                            <p class="text-xs text-slate-600 mt-1">
-                                <strong>Ketua:</strong> ${leader ? leader.name : '-'} &bull; <strong>Ahli:</strong> ${appState.weeklyDuty.members || '-'}
+                            <p class="text-xs text-slate-600 mt-0.5">
+                                <strong>Ketua:</strong> ${leader ? leader.name : '-'} • <strong>Ahli:</strong> ${appState.weeklyDuty.members}
                             </p>
                         </div>
                     </div>
-                    <button onclick="if(!isAdminMode){openAdminLoginModal();}else{openWeeklyDutyModal();}" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-xl border border-slate-300 transition">
-                        Kemas Kini Tugas
+                    <button onclick="if(!isAdminMode){openAdminLoginModal();}else{openWeeklyDutyModal();}" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl border border-slate-300 transition">
+                        Kemaskini Bertugas
                     </button>
                 `;
-            }
-
-            const manualBadge = document.getElementById('manual-school-badge');
-            if (manualBadge && appState.settings) {
-                manualBadge.textContent = `Panduan Rasmi Sistem • ${appState.settings.schoolName} (${appState.settings.schoolCode})`;
             }
         }
 
@@ -2488,8 +2438,8 @@
                 appState.classes.forEach(c => {
                     const opt = document.createElement('option');
                     opt.value = c.id;
-                    const ct = appState.teachers.find(t => t.id === c.classTeacherId);
-                    opt.textContent = `Kelas: ${c.name} ${ct ? `(${ct.shortName})` : ''}`;
+                    const sesTag = appState.settings.sessionCount === '2' ? ` [${c.session === 'petang' ? 'Petang 1:00' : 'Pagi'}]` : '';
+                    opt.textContent = `Kelas: ${c.name}${sesTag}`;
                     sel.appendChild(opt);
                 });
             } else if (timetableViewMode === 'teacher') {
@@ -2503,7 +2453,7 @@
                 DAYS.forEach(d => {
                     const opt = document.createElement('option');
                     opt.value = d;
-                    opt.textContent = `Hari: ${d} (Semua 9 Kelas)`;
+                    opt.textContent = `Hari: ${d} (Semua Kelas)`;
                     sel.appendChild(opt);
                 });
             } else if (timetableViewMode === 'room') {
@@ -2540,11 +2490,13 @@
             if (timetableViewMode === 'class') {
                 const cls = appState.classes.find(c => c.id === selectedId) || appState.classes[0];
                 if (!cls) return;
+                const clsSession = getClassEffectiveSession(cls);
+                const sesLabel = appState.settings.sessionCount === '2' ? ` • ${clsSession === 'petang' ? 'SESI PETANG (Mula 1:00 Tgh)' : 'SESI PAGI (Mula 7:30 Pagi)'}` : '';
                 const ct = appState.teachers.find(t => t.id === cls.classTeacherId);
-                if (titleEl) titleEl.textContent = `SKEDULPROBP — JADUAL WAKTU KELAS: ${cls.name.toUpperCase()}`;
+                if (titleEl) titleEl.textContent = `SKEDULPROBP — JADUAL WAKTU KELAS: ${cls.name.toUpperCase()}${sesLabel}`;
                 if (subEl) subEl.textContent = `${appState.settings.schoolName} (${appState.settings.schoolCode}) • Guru Kelas: ${ct ? ct.name : '-'} • Tahun ${appState.settings.schoolYear}`;
 
-                const slots = getTimeSlots(cls.level);
+                const slots = getTimeSlots(cls.level, clsSession);
                 let totalAssigned = 0;
 
                 let html = `<thead><tr class="bg-slate-100 border-b border-slate-300 text-[11px] font-extrabold text-slate-700">
@@ -2561,10 +2513,11 @@
                     html += `<tr><td class="py-3 px-2 font-extrabold text-xs bg-slate-50 border-r border-slate-300 text-slate-800">${day}</td>`;
                     slots.forEach(s => {
                         if (s.type === 'recess') {
-                            html += `<td class="bg-rose-100/90 text-rose-900 font-extrabold text-[11px] border-r border-slate-200 px-1">REHAT<br><span class="text-[9px] font-normal">${appState.settings.recessDurT1 || 20}m</span></td>`;
+                            const rDur = clsSession === 'petang' ? (appState.settings.recessDurPM || 20) : (appState.settings.recessDurT1 || 20);
+                            html += `<td class="bg-rose-100/90 text-rose-900 font-extrabold text-[11px] border-r border-slate-200 px-1">REHAT<br><span class="text-[9px] font-normal">${rDur}m</span></td>`;
                             return;
                         }
-                        const fixed = isFixedSchoolEvent(cls.level, day, s.idx);
+                        const fixed = isFixedSchoolEvent(cls.level, day, s.idx, clsSession);
                         if (fixed) {
                             html += `<td class="${fixed.style} font-bold text-[10px] border-r border-slate-200 px-1 py-2">
                                 <div>${fixed.label}</div>
@@ -2657,9 +2610,12 @@
                             totalPeriods++;
                             const subj = appState.subjects.find(sub => sub.id === foundEntry.cell.subjectId);
                             const pal = COLOR_PALETTE[subj?.color || 'sky'] || COLOR_PALETTE.sky;
+                            const entrySes = getClassEffectiveSession(foundEntry.cls);
+                            const sesPill = appState.settings.sessionCount === '2' ? `<span class="text-[8px] font-extrabold uppercase px-1 rounded ${entrySes === 'petang' ? 'bg-amber-900 text-amber-200' : 'bg-slate-800 text-white'}">${entrySes === 'petang' ? 'PTG 1:00' : 'PAGI'}</span>` : '';
                             html += `<td class="${pal.bg} ${pal.text} border-r border-slate-200 p-1.5">
                                 <div class="font-extrabold text-xs">${foundEntry.cls.name}</div>
                                 <div class="text-[10px] font-bold opacity-90">${subj ? subj.code : ''}</div>
+                                ${sesPill}
                             </td>`;
                         } else {
                             html += `<td class="bg-white border-r border-slate-200 text-slate-300 text-[10px]">-</td>`;
@@ -2813,13 +2769,15 @@
         function saveCellSlot() {
             if (!editingCell) return;
             const { classId, day, slotIdx } = editingCell;
+            const cls = appState.classes.find(c => c.id === classId);
+            const clsSession = getClassEffectiveSession(cls);
             const subjectId = document.getElementById('cell-subject-select').value;
             const teacherId = document.getElementById('cell-teacher-select').value;
             const teacher2Id = document.getElementById('cell-teacher2-select').value;
 
-            if (isTeacherBusy(teacherId, day, slotIdx, classId)) {
+            if (isTeacherBusy(teacherId, day, slotIdx, classId, clsSession)) {
                 const warn = document.getElementById('cell-conflict-warning');
-                warn.textContent = 'Amaran: Guru utama sedang mengajar kelas lain atau mempunyai blok tugas khas pada masa ini!';
+                warn.textContent = `Amaran: Guru utama sedang mengajar kelas lain pada sesi ${clsSession} atau mempunyai blok tugas khas!`;
                 warn.classList.remove('hidden');
                 return;
             }
@@ -3068,15 +3026,17 @@
             const teachingIndices = [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11];
 
             appState.classes.forEach(cls => {
-                const slots = getTimeSlots(cls.level);
+                const clsSession = getClassEffectiveSession(cls);
+                const slots = getTimeSlots(cls.level, clsSession);
                 teachingIndices.forEach(slotIdx => {
-                    if (isFixedSchoolEvent(cls.level, day, slotIdx)) return;
+                    if (isFixedSchoolEvent(cls.level, day, slotIdx, clsSession)) return;
                     const cell = appState.timetable?.[cls.id]?.[`${day}_${slotIdx}`];
                     if (cell && absentMap[cell.teacherId]) {
                         const slotObj = slots.find(s => s.idx === slotIdx);
                         results.push({
                             classId: cls.id,
                             className: cls.name,
+                            session: clsSession,
                             slotIdx,
                             timeLabel: slotObj ? slotObj.time : `Masa ${slotIdx + 1}`,
                             periodLabel: slotObj ? slotObj.label : `${slotIdx + 1}`,
@@ -3154,7 +3114,7 @@
 
                         const freeTeachers = appState.teachers.filter(t => {
                             if (absentMap[t.id]) return false;
-                            if (isTeacherBusy(t.id, day, s.slotIdx)) return false;
+                            if (isTeacherBusy(t.id, day, s.slotIdx, null, s.session || 'pagi')) return false;
                             return true;
                         }).sort((a, b) => (appState.relief.counts[a.id] || 0) - (appState.relief.counts[b.id] || 0));
 
@@ -3263,7 +3223,7 @@
 
                 const candidates = appState.teachers.filter(t => {
                     if (absentMap[t.id]) return false;
-                    if (isTeacherBusy(t.id, day, s.slotIdx)) return false;
+                    if (isTeacherBusy(t.id, day, s.slotIdx, null, s.session || 'pagi')) return false;
                     const alreadyReliefThisSlot = Object.entries(appState.relief.assignments).some(([k, tid]) => {
                         return k.startsWith(`${day}_`) && k.endsWith(`_${s.slotIdx}`) && tid === t.id;
                     });
@@ -3639,19 +3599,28 @@
             }
 
             if (clsGrid) {
+                const isTwoSessions = appState.settings.sessionCount === '2';
                 clsGrid.innerHTML = appState.classes.map(cls => {
                     const ct = appState.teachers.find(t => t.id === cls.classTeacherId);
                     const totalW = cls.allocations.reduce((sum, a) => sum + Number(a.periods || 0), 0);
+                    const curSes = cls.session || 'pagi';
                     return `<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                        <div class="flex items-start justify-between">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <div class="flex items-center gap-2">
                                     <h3 class="font-extrabold text-base text-slate-900">${cls.name}</h3>
                                     <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">${cls.level}</span>
+                                    ${isTwoSessions ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${curSes === 'petang' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-blue-100 text-blue-800 border border-blue-200'}">${curSes === 'petang' ? 'Sesi Petang (1:00 Tgh)' : 'Sesi Pagi (7:30 Pagi)'}</span>` : ''}
                                 </div>
                                 <p class="text-xs text-slate-500 mt-0.5">Guru Kelas: <strong>${ct ? ct.shortName : '-'}</strong> • Jumlah PdP: <strong>${totalW} waktu</strong></p>
                             </div>
-                            <button onclick="openClassModal('${cls.id}')" class="text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1.5 rounded-xl">Sunting Agihan</button>
+                            <div class="flex items-center gap-1.5">
+                                ${isTwoSessions ? `<select onchange="quickSwitchClassSession('${cls.id}', this.value)" class="text-xs font-bold border border-slate-300 rounded-xl px-2.5 py-1.5 bg-slate-50 text-slate-800">
+                                    <option value="pagi" ${curSes === 'pagi' ? 'selected' : ''}>Sesi Pagi</option>
+                                    <option value="petang" ${curSes === 'petang' ? 'selected' : ''}>Sesi Petang (1:00)</option>
+                                </select>` : ''}
+                                <button onclick="openClassModal('${cls.id}')" class="text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1.5 rounded-xl">Sunting Agihan</button>
+                            </div>
                         </div>
                         <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
                             ${cls.allocations.map(a => {
@@ -3665,6 +3634,15 @@
                     </div>`;
                 }).join('');
             }
+        }
+
+        function quickSwitchClassSession(classId, sessionVal) {
+            const cls = appState.classes.find(c => c.id === classId);
+            if (!cls) return;
+            cls.session = sessionVal;
+            saveState();
+            renderClassesTab();
+            showToast(`Kelas ${cls.name} ditetapkan ke ${sessionVal === 'petang' ? 'Sesi Petang (bermula 1:00 tgh)' : 'Sesi Pagi (7:30 pagi)'}.`, 'success');
         }
 
         function addStudentGroup() {
@@ -3692,11 +3670,13 @@
             if (classId) {
                 const cls = appState.classes.find(c => c.id === classId);
                 document.getElementById('class-name-input').value = cls.name;
+                if (document.getElementById('class-session-input')) document.getElementById('class-session-input').value = cls.session || 'pagi';
                 document.getElementById('class-level-input').value = cls.level;
                 ctSel.value = cls.classTeacherId || '';
                 cls.allocations.forEach(a => addAllocationRow(a));
             } else {
                 document.getElementById('class-name-input').value = '';
+                if (document.getElementById('class-session-input')) document.getElementById('class-session-input').value = 'pagi';
                 document.getElementById('class-level-input').value = 'tahap1';
                 addAllocationRow();
             }
@@ -3727,6 +3707,7 @@
         function saveClass() {
             const id = document.getElementById('edit-class-id').value;
             const name = document.getElementById('class-name-input').value.trim();
+            const session = document.getElementById('class-session-input')?.value || 'pagi';
             const level = document.getElementById('class-level-input').value;
             const classTeacherId = document.getElementById('class-teacher-input').value;
 
@@ -3747,9 +3728,9 @@
 
             if (id) {
                 const idx = appState.classes.findIndex(c => c.id === id);
-                if (idx !== -1) appState.classes[idx] = { ...appState.classes[idx], name, level, classTeacherId, allocations };
+                if (idx !== -1) appState.classes[idx] = { ...appState.classes[idx], name, session, level, classTeacherId, allocations };
             } else {
-                appState.classes.push({ id: 'c_' + Date.now(), name, level, classTeacherId, allocations });
+                appState.classes.push({ id: 'c_' + Date.now(), name, session, level, classTeacherId, allocations });
             }
 
             saveState();
@@ -3808,27 +3789,34 @@
         function loadSettingsForm() {
             if (!appState?.settings) return;
             const s = appState.settings;
-            document.getElementById('setting-school-name').value = s.schoolName;
-            document.getElementById('setting-school-code').value = s.schoolCode;
-            document.getElementById('setting-school-year').value = s.schoolYear;
-            if (document.getElementById('setting-school-address')) document.getElementById('setting-school-address').value = s.schoolAddress || 'Parit Sulong, Batu Pahat, Johor';
-            if (document.getElementById('setting-school-ppd')) document.getElementById('setting-school-ppd').value = s.schoolPPD || 'PPD Batu Pahat';
-            if (document.getElementById('setting-school-jpn')) document.getElementById('setting-school-jpn').value = s.schoolJPN || 'JPN Johor';
-            if (document.getElementById('setting-principal-name')) document.getElementById('setting-principal-name').value = s.principalName || 'EN. ZAINAL BIN MOHTAR';
-            if (document.getElementById('setting-admin-password')) document.getElementById('setting-admin-password').value = s.adminPassword || 'jba0010';
-            document.getElementById('setting-school-type').value = s.schoolType || 'SK';
-            document.getElementById('setting-session-count').value = s.sessionCount || '1';
-            document.getElementById('setting-block-minutes').value = s.blockMinutes || 30;
-            document.getElementById('setting-recess-dur-t1').value = s.recessDurT1 || 20;
-            document.getElementById('setting-recess-slot-t1').value = s.recessSlotT1 || 5;
-            document.getElementById('setting-recess-dur-t2').value = s.recessDurT2 || 20;
-            document.getElementById('setting-recess-slot-t2').value = s.recessSlotT2 || 5;
-            document.getElementById('acad-cal-days').value = s.calDays || 220;
-            document.getElementById('acad-public-holidays').value = s.publicHolidays || 17;
-            document.getElementById('acad-event-holidays').value = s.eventHolidays || 2;
-            document.getElementById('acad-exam-days').value = s.examDays || 9;
-            document.getElementById('acad-rounding').value = s.rounding || 'floor';
-            document.getElementById('acad-manual-weeks').value = s.manualWeeks || '';
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.value = val;
+            };
+            setVal('setting-school-name', s.schoolName);
+            setVal('setting-school-code', s.schoolCode);
+            setVal('setting-school-year', s.schoolYear);
+            setVal('setting-school-address', s.schoolAddress || 'Parit Sulong, Batu Pahat, Johor');
+            setVal('setting-school-ppd', s.schoolPPD || 'PPD Batu Pahat');
+            setVal('setting-school-jpn', s.schoolJPN || 'JPN Johor');
+            setVal('setting-principal-name', s.principalName || 'EN. ZAINAL BIN MOHTAR');
+            setVal('setting-admin-password', s.adminPassword || 'jba0010');
+            setVal('setting-school-type', s.schoolType || 'SK');
+            setVal('setting-session-count', s.sessionCount || '1');
+            setVal('setting-afternoon-start', s.afternoonStart || '13:00');
+            setVal('setting-recess-dur-pm', s.recessDurPM || 20);
+            toggleAfternoonSessionPanel();
+            setVal('setting-block-minutes', s.blockMinutes || 30);
+            setVal('setting-recess-dur-t1', s.recessDurT1 || 20);
+            setVal('setting-recess-slot-t1', s.recessSlotT1 || 5);
+            setVal('setting-recess-dur-t2', s.recessDurT2 || 20);
+            setVal('setting-recess-slot-t2', s.recessSlotT2 || 5);
+            setVal('acad-cal-days', s.calDays || 220);
+            setVal('acad-public-holidays', s.publicHolidays || 17);
+            setVal('acad-event-holidays', s.eventHolidays || 2);
+            setVal('acad-exam-days', s.examDays || 9);
+            setVal('acad-rounding', s.rounding || 'floor');
+            setVal('acad-manual-weeks', s.manualWeeks || '');
             recalculateAcademicWeeks();
         }
 
@@ -3842,46 +3830,55 @@
 
             const schoolDays = Math.max(0, cal - pub);
             const remDays = Math.max(0, schoolDays - evt - exm);
-            const divFive = (remDays / 5).toFixed(1);
-            let weeks = Math.floor(remDays / 5);
-            if (rounding === 'round') weeks = Math.round(remDays / 5);
-            if (rounding === 'ceil') weeks = Math.ceil(remDays / 5);
-            if (manual && Number(manual) > 0) weeks = Number(manual);
-
-            if (document.getElementById('stat-school-days')) document.getElementById('stat-school-days').textContent = schoolDays;
-            if (document.getElementById('stat-remaining-days')) document.getElementById('stat-remaining-days').textContent = remDays;
-            if (document.getElementById('stat-divide-five')) document.getElementById('stat-divide-five').textContent = divFive;
-            if (document.getElementById('stat-used-weeks')) document.getElementById('stat-used-weeks').textContent = weeks;
+            const rawWeeks = remDays / 5;
+            const calcWeeks = manual ? Number(manual) : (rounding === 'ceil' ? Math.ceil(rawWeeks) : Math.floor(rawWeeks));
+            const outEl = document.getElementById('acad-effective-weeks-display');
+            if (outEl) outEl.textContent = `${calcWeeks} minggu`;
         }
 
-        function generateSuggestedBlocks() {
-            showToast('Kumpulan murid & jadual blok cadangan dikemas kini mengikut KP2027/KSSR.', 'success');
+        function toggleAfternoonSessionPanel() {
+            const count = document.getElementById('setting-session-count')?.value || '1';
+            const panel = document.getElementById('afternoon-session-config');
+            const infoSpan = document.getElementById('banner-session-info');
+            if (panel) {
+                if (count === '2') panel.classList.remove('hidden');
+                else panel.classList.add('hidden');
+            }
+            if (infoSpan) {
+                infoSpan.textContent = count === '2' ? 'Mod 2 Sesi Aktif: Sesi Pagi (7:30 pagi) & Sesi Petang (bermula 1:00 tengah hari).' : '';
+            }
         }
 
         function saveSettings() {
             const s = appState.settings;
-            s.schoolName = document.getElementById('setting-school-name').value.trim() || 'SEKOLAH KEBANGSAAN';
-            s.schoolCode = document.getElementById('setting-school-code').value.trim().toUpperCase() || 'JBA0000';
-            s.schoolYear = document.getElementById('setting-school-year').value;
-            s.schoolAddress = document.getElementById('setting-school-address')?.value.trim() || 'Batu Pahat, Johor';
-            s.schoolPPD = document.getElementById('setting-school-ppd')?.value.trim() || 'PPD Batu Pahat';
-            s.schoolJPN = document.getElementById('setting-school-jpn')?.value.trim() || 'JPN Johor';
-            s.principalName = document.getElementById('setting-principal-name')?.value.trim().toUpperCase() || 'GURU BESAR';
-            const newPwd = document.getElementById('setting-admin-password')?.value.trim();
+            const getVal = (id, fallback) => {
+                const el = document.getElementById(id);
+                return el ? el.value : fallback;
+            };
+            s.schoolName = getVal('setting-school-name', 'SEKOLAH KEBANGSAAN').trim() || 'SEKOLAH KEBANGSAAN';
+            s.schoolCode = getVal('setting-school-code', 'JBA0000').trim().toUpperCase() || 'JBA0000';
+            s.schoolYear = getVal('setting-school-year', '2027');
+            s.schoolAddress = getVal('setting-school-address', 'Batu Pahat, Johor').trim() || 'Batu Pahat, Johor';
+            s.schoolPPD = getVal('setting-school-ppd', 'PPD Batu Pahat').trim() || 'PPD Batu Pahat';
+            s.schoolJPN = getVal('setting-school-jpn', 'JPN Johor').trim() || 'JPN Johor';
+            s.principalName = getVal('setting-principal-name', 'GURU BESAR').trim().toUpperCase() || 'GURU BESAR';
+            const newPwd = getVal('setting-admin-password', '').trim();
             if (newPwd) s.adminPassword = newPwd;
-            s.schoolType = document.getElementById('setting-school-type').value;
-            s.sessionCount = document.getElementById('setting-session-count').value;
-            s.blockMinutes = Number(document.getElementById('setting-block-minutes').value);
-            s.recessDurT1 = Number(document.getElementById('setting-recess-dur-t1').value);
-            s.recessSlotT1 = Number(document.getElementById('setting-recess-slot-t1').value);
-            s.recessDurT2 = Number(document.getElementById('setting-recess-dur-t2').value);
-            s.recessSlotT2 = Number(document.getElementById('setting-recess-slot-t2').value);
-            s.calDays = Number(document.getElementById('acad-cal-days').value);
-            s.publicHolidays = Number(document.getElementById('acad-public-holidays').value);
-            s.eventHolidays = Number(document.getElementById('acad-event-holidays').value);
-            s.examDays = Number(document.getElementById('acad-exam-days').value);
-            s.rounding = document.getElementById('acad-rounding').value;
-            s.manualWeeks = document.getElementById('acad-manual-weeks').value;
+            s.schoolType = getVal('setting-school-type', 'SK');
+            s.sessionCount = getVal('setting-session-count', '1');
+            s.afternoonStart = getVal('setting-afternoon-start', '13:00');
+            s.recessDurPM = Number(getVal('setting-recess-dur-pm', 20)) || 20;
+            s.blockMinutes = Number(getVal('setting-block-minutes', 30)) || 30;
+            s.recessDurT1 = Number(getVal('setting-recess-dur-t1', 20)) || 20;
+            s.recessSlotT1 = Number(getVal('setting-recess-slot-t1', 5)) || 5;
+            s.recessDurT2 = Number(getVal('setting-recess-dur-t2', 20)) || 20;
+            s.recessSlotT2 = Number(getVal('setting-recess-slot-t2', 5)) || 5;
+            s.calDays = Number(getVal('acad-cal-days', 220)) || 220;
+            s.publicHolidays = Number(getVal('acad-public-holidays', 17)) || 0;
+            s.eventHolidays = Number(getVal('acad-event-holidays', 2)) || 0;
+            s.examDays = Number(getVal('acad-exam-days', 9)) || 0;
+            s.rounding = getVal('acad-rounding', 'floor');
+            s.manualWeeks = getVal('acad-manual-weeks', '');
 
             const bannerYear = document.getElementById('banner-year-text');
             if (bannerYear) bannerYear.textContent = s.schoolYear;
