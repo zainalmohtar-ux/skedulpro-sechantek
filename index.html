@@ -1065,9 +1065,9 @@
                                 <td class="py-2 px-3">Nama rasmi berserta gelaran. Cth: <code class="bg-slate-100 px-1 rounded">EN. AHMAD BIN ALI</code></td>
                             </tr>
                             <tr>
-                                <td class="py-2 px-3 font-bold">2. Kod / Singkatan</td>
+                                <td class="py-2 px-3 font-bold">2. Nama Pendek</td>
                                 <td class="py-2 px-3"><span class="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded text-[10px]">Wajib</span></td>
-                                <td class="py-2 px-3">Nama ringkas untuk paparan petak jadual. Cth: <code class="bg-slate-100 px-1 rounded">AHMAD</code></td>
+                                <td class="py-2 px-3">Nama pendek guru untuk paparan petak jadual. Cth: <code class="bg-slate-100 px-1 rounded">AHMAD</code></td>
                             </tr>
                             <tr>
                                 <td class="py-2 px-3 font-bold">3. Jawatan</td>
@@ -1339,7 +1339,7 @@
                     <input type="text" id="teacher-name-input" placeholder="Cth: EN. AHMAD BIN ALI" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Kod / Singkatan</label>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Nama Pendek</label>
                     <input type="text" id="teacher-short-input" placeholder="Cth: AHMAD" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm uppercase">
                 </div>
                 <div>
@@ -1582,7 +1582,7 @@
         };
 
         const DAYS = ['ISNIN', 'SELASA', 'RABU', 'KHAMIS', 'JUMAAT'];
-        const STORAGE_KEY = 'skedulprobp_skserichantek_2027_v9';
+        const STORAGE_KEY = 'skedulprobp_skserichantek_2027_v10';
         const ADMIN_PASSWORD = 'jba0010';
 
         let appState = null;
@@ -1863,28 +1863,28 @@
 
         function getInitialData() {
             const teachers = [
-                { id: 't_gb',   name: 'EN. ZAINAL BIN MOHTAR',       shortName: 'GB',   role: 'Guru Besar • Opsyen: PSV',             maxPeriods: 6,  blocks: [{ day: 'ISNIN', slot: 1, reason: 'Pentadbiran' }] },
-                { id: 't_ita',  name: 'PN. HJH. ROZITA BINTI KAMARI',shortName: 'ITA',  role: 'GPK Pentadbiran • Opsyen: BM',         maxPeriods: 12, blocks: [{ day: 'SELASA', slot: 1, reason: 'Kurikulum' }] },
-                { id: 't_nif',  name: 'EN. MOHD HANIFF',             shortName: 'NIF',  role: 'GPK HEM • Opsyen: MATEMATIK',          maxPeriods: 12, blocks: [] },
-                { id: 't_razi', name: 'EN. MOHD RAZI',               shortName: 'RAZI', role: 'GPK Kokurikulum • Opsyen: MATEMATIK',  maxPeriods: 12, blocks: [] },
-                { id: 't_jam',  name: 'EN. JAMSARI',                 shortName: 'JAM',  role: 'Guru Akademik • Opsyen: BM / PJ',        maxPeriods: 26, blocks: [] },
-                { id: 't_zan',  name: 'PN. NORIZAN',                 shortName: 'ZAN',  role: 'Guru Akademik • Opsyen: BM / SAINS',     maxPeriods: 26, blocks: [] },
-                { id: 't_pa',   name: 'PN. PUSPA',                   shortName: 'PA',   role: 'Guru Kelas 5 Bijak • Opsyen: BM',      maxPeriods: 28, blocks: [] },
-                { id: 't_bun',  name: 'EN. BUNYAMIN',                shortName: 'BUN',  role: 'Guru Akademik • Opsyen: PJPK / BM',      maxPeriods: 28, blocks: [] },
-                { id: 't_ira',  name: 'PN. MAHIRA',                  shortName: 'IRA',  role: 'Guru Kelas 4 Cerdik • Opsyen: BM',     maxPeriods: 28, blocks: [] },
-                { id: 't_azi',  name: 'PN. AZILAH',                  shortName: 'AZI',  role: 'Guru Kelas 5 Cerdik • Opsyen: MT',     maxPeriods: 28, blocks: [] },
-                { id: 't_hth',  name: 'EN. HARITH',                  shortName: 'HTH',  role: 'Guru Kelas 2 Cerdik • Opsyen: MT/SNS', maxPeriods: 28, blocks: [] },
-                { id: 't_ila',  name: 'PN. HAZLILA',                 shortName: 'ILA',  role: 'Guru Akademik • Opsyen: SAINS',        maxPeriods: 28, blocks: [] },
-                { id: 't_rul',  name: 'EN. AZZRUL',                  shortName: 'RUL',  role: 'Guru Kelas 2 Bijak • Opsyen: BI',      maxPeriods: 28, blocks: [] },
-                { id: 't_muie', name: 'PN. MUIEZAH',                 shortName: 'MUIE', role: 'Guru Kelas 6 Cerdik • Opsyen: BI',     maxPeriods: 28, blocks: [] },
-                { id: 't_man',  name: 'EN. AIMAN',                   shortName: 'MAN',  role: 'Guru Kelas 4 Bijak • Opsyen: BI',      maxPeriods: 28, blocks: [] },
-                { id: 't_har',  name: 'UST. GHOZAR',                 shortName: 'HAR',  role: 'Guru Pendidikan Islam • Opsyen: PI',   maxPeriods: 28, blocks: [] },
-                { id: 't_nad',  name: 'USTZH. NADIRA',               shortName: 'NAD',  role: 'Guru Kelas 1 Bijak • Opsyen: PI / BA', maxPeriods: 28, blocks: [] },
-                { id: 't_ct',   name: 'USTZH. FATIMAH',              shortName: 'CT',   role: 'Guru Kelas 3 Cerdik • Opsyen: PI',     maxPeriods: 28, blocks: [] },
-                { id: 't_sal',  name: 'USTZH. SALBIAH',              shortName: 'SAL',  role: 'Guru Pendidikan Islam • Opsyen: PI',   maxPeriods: 26, blocks: [] },
-                { id: 't_naim', name: 'UST. NAIM',                   shortName: 'NAIM', role: 'Guru Pendidikan Islam • Opsyen: PI',   maxPeriods: 28, blocks: [] },
-                { id: 't_lea',  name: 'PN. KAMALIAH',                shortName: 'LEA',  role: 'Guru Kelas 1 Cerdik • Opsyen: BA / BI',maxPeriods: 28, blocks: [] },
-                { id: 't_gx',   name: 'GURU X',                      shortName: 'GX',   role: 'Guru Akademik • Opsyen: BM / SEJ',     maxPeriods: 28, blocks: [] }
+                { id: 't_gb',   name: 'EN. ZAINAL BIN MOHTAR',       shortName: 'ZAINAL (GB)', role: 'Guru Besar • Opsyen: PSV',             maxPeriods: 6,  blocks: [{ day: 'ISNIN', slot: 1, reason: 'Pentadbiran' }] },
+                { id: 't_ita',  name: 'PN. HJH. ROZITA BINTI KAMARI',shortName: 'ROZITA',      role: 'GPK Pentadbiran • Opsyen: BM',         maxPeriods: 12, blocks: [{ day: 'SELASA', slot: 1, reason: 'Kurikulum' }] },
+                { id: 't_nif',  name: 'EN. MOHD HANIFF',             shortName: 'HANIFF',      role: 'GPK HEM • Opsyen: MATEMATIK',          maxPeriods: 12, blocks: [] },
+                { id: 't_razi', name: 'EN. MOHD RAZI',               shortName: 'RAZI',        role: 'GPK Kokurikulum • Opsyen: MATEMATIK',  maxPeriods: 12, blocks: [] },
+                { id: 't_jam',  name: 'EN. JAMSARI',                 shortName: 'JAMSARI',     role: 'Guru Akademik • Opsyen: BM / PJ',        maxPeriods: 26, blocks: [] },
+                { id: 't_zan',  name: 'PN. NORIZAN',                 shortName: 'NORIZAN',     role: 'Guru Akademik • Opsyen: BM / SAINS',     maxPeriods: 26, blocks: [] },
+                { id: 't_pa',   name: 'PN. PUSPA',                   shortName: 'PUSPA',       role: 'Guru Kelas 5 Bijak • Opsyen: BM',      maxPeriods: 28, blocks: [] },
+                { id: 't_bun',  name: 'EN. BUNYAMIN',                shortName: 'BUNYAMIN',    role: 'Guru Akademik • Opsyen: PJPK / BM',      maxPeriods: 28, blocks: [] },
+                { id: 't_ira',  name: 'PN. MAHIRA',                  shortName: 'MAHIRA',      role: 'Guru Kelas 4 Cerdik • Opsyen: BM',     maxPeriods: 28, blocks: [] },
+                { id: 't_azi',  name: 'PN. AZILAH',                  shortName: 'AZILAH',      role: 'Guru Kelas 5 Cerdik • Opsyen: MT',     maxPeriods: 28, blocks: [] },
+                { id: 't_hth',  name: 'EN. HARITH',                  shortName: 'HARITH',      role: 'Guru Kelas 2 Cerdik • Opsyen: MT/SNS', maxPeriods: 28, blocks: [] },
+                { id: 't_ila',  name: 'PN. HAZLILA',                 shortName: 'HAZLILA',     role: 'Guru Akademik • Opsyen: SAINS',        maxPeriods: 28, blocks: [] },
+                { id: 't_rul',  name: 'EN. AZZRUL',                  shortName: 'AZZRUL',      role: 'Guru Kelas 2 Bijak • Opsyen: BI',      maxPeriods: 28, blocks: [] },
+                { id: 't_muie', name: 'PN. MUIEZAH',                 shortName: 'MUIEZAH',     role: 'Guru Kelas 6 Cerdik • Opsyen: BI',     maxPeriods: 28, blocks: [] },
+                { id: 't_man',  name: 'EN. AIMAN',                   shortName: 'AIMAN',       role: 'Guru Kelas 4 Bijak • Opsyen: BI',      maxPeriods: 28, blocks: [] },
+                { id: 't_har',  name: 'UST. GHOZAR',                 shortName: 'GHOZAR',      role: 'Guru Pendidikan Islam • Opsyen: PI',   maxPeriods: 28, blocks: [] },
+                { id: 't_nad',  name: 'USTZH. NADIRA',               shortName: 'NADIRA',      role: 'Guru Kelas 1 Bijak • Opsyen: PI / BA', maxPeriods: 28, blocks: [] },
+                { id: 't_ct',   name: 'USTZH. FATIMAH',              shortName: 'FATIMAH',     role: 'Guru Kelas 3 Cerdik • Opsyen: PI',     maxPeriods: 28, blocks: [] },
+                { id: 't_sal',  name: 'USTZH. SALBIAH',              shortName: 'SALBIAH',     role: 'Guru Pendidikan Islam • Opsyen: PI',   maxPeriods: 26, blocks: [] },
+                { id: 't_naim', name: 'UST. NAIM',                   shortName: 'NAIM',        role: 'Guru Pendidikan Islam • Opsyen: PI',   maxPeriods: 28, blocks: [] },
+                { id: 't_lea',  name: 'PN. KAMALIAH',                shortName: 'KAMALIAH',    role: 'Guru Kelas 1 Cerdik • Opsyen: BA / BI',maxPeriods: 28, blocks: [] },
+                { id: 't_gx',   name: 'GURU X',                      shortName: 'GURU X',      role: 'Guru Akademik • Opsyen: BM / SEJ',     maxPeriods: 28, blocks: [] }
             ];
 
             const subjects = [
@@ -2210,6 +2210,17 @@
                     if (!appState.studentGroups) appState.studentGroups = getInitialData().studentGroups;
                     if (!appState.weeklySuggestions) appState.weeklySuggestions = getInitialData().weeklySuggestions;
                     if (!appState.relief) appState.relief = getInitialData().relief;
+                    const shortMap = {
+                        t_gb: 'ZAINAL (GB)', t_ita: 'ROZITA', t_nif: 'HANIFF', t_razi: 'RAZI',
+                        t_jam: 'JAMSARI', t_zan: 'NORIZAN', t_pa: 'PUSPA', t_bun: 'BUNYAMIN',
+                        t_ira: 'MAHIRA', t_azi: 'AZILAH', t_hth: 'HARITH', t_ila: 'HAZLILA',
+                        t_rul: 'AZZRUL', t_muie: 'MUIEZAH', t_man: 'AIMAN', t_har: 'GHOZAR',
+                        t_nad: 'NADIRA', t_ct: 'FATIMAH', t_sal: 'SALBIAH', t_naim: 'NAIM',
+                        t_lea: 'KAMALIAH', t_gx: 'GURU X'
+                    };
+                    (appState.teachers || []).forEach(t => {
+                        if (shortMap[t.id]) t.shortName = shortMap[t.id];
+                    });
                     return;
                 }
             } catch (e) {}
@@ -2243,9 +2254,10 @@
             const slots = [];
             let cur = startMins;
             let periodNum = 0;
+            let recessInserted = false;
 
             for (let i = 0; i < 12; i++) {
-                if (periodNum === recessAfterPeriod) {
+                if (!recessInserted && periodNum === recessAfterPeriod) {
                     const end = cur + recessDur;
                     slots.push({
                         index: i,
@@ -2254,6 +2266,7 @@
                         time: `${formatMinsToClock(cur)}-${formatMinsToClock(end)}`
                     });
                     cur = end;
+                    recessInserted = true;
                 } else {
                     periodNum++;
                     const end = cur + 30;
@@ -2507,6 +2520,28 @@
                             continue;
                         }
 
+                        if (cls.level === 'tahap2' && day === 'SELASA' && sl.periodNum === 1 && !cell) {
+                            const clickAttr = isAdminMode ? `onclick="openCellEditor('${cls.id}', '${day}', ${sl.index})"` : '';
+                            tbody += `<td colspan="2" ${clickAttr} class="bg-cyan-100 text-cyan-950 border-r border-slate-300 p-1.5 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
+                                <div class="font-extrabold text-xs">1M1S <span class="text-[9px] bg-cyan-300/80 px-1 rounded">1 JAM</span></div>
+                                <div class="text-[10px] font-bold opacity-85 mt-0.5">${classT ? classT.shortName : 'TAHAP 2'}</div>
+                            </td>`;
+                            totalPeriods += 2;
+                            i++;
+                            continue;
+                        }
+
+                        if (cls.level === 'tahap2' && day === 'RABU' && sl.periodNum === 1 && !cell) {
+                            const clickAttr = isAdminMode ? `onclick="openCellEditor('${cls.id}', '${day}', ${sl.index})"` : '';
+                            tbody += `<td colspan="2" ${clickAttr} class="bg-emerald-100 text-emerald-950 border-r border-slate-300 p-1.5 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
+                                <div class="font-extrabold text-xs">UNIT BERUNIFORM <span class="text-[9px] bg-emerald-300/80 px-1 rounded">1 JAM</span></div>
+                                <div class="text-[10px] font-bold opacity-85 mt-0.5">${classT ? classT.shortName : 'TAHAP 2'}</div>
+                            </td>`;
+                            totalPeriods += 2;
+                            i++;
+                            continue;
+                        }
+
                         // Check double period (1 jam) merge
                         const nextSl = slots[i + 1];
                         const nextCell = nextSl && nextSl.type === 'period' && isSlotActiveForClass(cls, day, nextSl) ? dayArr[nextSl.index] : null;
@@ -2521,9 +2556,12 @@
                             </td>`;
                         } else if (cell.type === 'suggested') {
                             const t1 = appState.teachers.find(t => t.id === cell.teacherId);
-                            tbody += `<td ${clickAttr} class="bg-slate-100 text-slate-800 border-r border-slate-300 p-1.5 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
+                            const is1M1S = (cell.suggestedCode || '').toUpperCase() === '1M1S';
+                            const isKoko = (cell.suggestedCode || '').toUpperCase().includes('BERUNIFORM') || (cell.suggestedCode || '').toUpperCase() === 'KOKO';
+                            const sugBg = is1M1S ? 'bg-cyan-100 text-cyan-950' : (isKoko ? 'bg-emerald-100 text-emerald-950' : 'bg-slate-100 text-slate-800');
+                            tbody += `<td ${clickAttr} class="${sugBg} border-r border-slate-300 p-1.5 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
                                 <div class="font-extrabold text-[11px]">${cell.suggestedCode || 'NILAM'}</div>
-                                <div class="text-[9px] font-semibold text-slate-600 truncate">${t1 ? t1.shortName : ''}</div>
+                                <div class="text-[9px] font-semibold opacity-80 truncate">${t1 ? t1.shortName : ''}</div>
                             </td>`;
                             totalPeriods++;
                         } else {
@@ -2651,13 +2689,24 @@
                             return;
                         }
                         const cell = dayArr[sl.index];
+                        if (!cell && cls.level === 'tahap2' && day === 'SELASA' && (sl.periodNum === 1 || sl.periodNum === 2)) {
+                            tbody += `<td ${clickAttr} class="bg-cyan-100 text-cyan-950 border-r border-slate-300 p-1 text-[10px] font-extrabold ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">1M1S</td>`;
+                            return;
+                        }
+                        if (!cell && cls.level === 'tahap2' && day === 'RABU' && (sl.periodNum === 1 || sl.periodNum === 2)) {
+                            tbody += `<td ${clickAttr} class="bg-emerald-100 text-emerald-950 border-r border-slate-300 p-1 text-[10px] font-extrabold ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">KOKO / UB</td>`;
+                            return;
+                        }
                         if (!cell) {
                             tbody += `<td ${clickAttr} class="bg-white border-r border-slate-300 p-1 text-[10px] text-slate-400 ${isAdminMode ? 'cursor-pointer hover:bg-blue-50' : ''}">${isAdminMode ? '+ Isi' : '-'}</td>`;
                         } else if (cell.type === 'suggested') {
                             const t1 = appState.teachers.find(t => t.id === cell.teacherId);
-                            tbody += `<td ${clickAttr} class="bg-slate-100 text-slate-800 border-r border-slate-300 p-1 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
+                            const is1M1S = (cell.suggestedCode || '').toUpperCase() === '1M1S';
+                            const isKoko = (cell.suggestedCode || '').toUpperCase().includes('BERUNIFORM') || (cell.suggestedCode || '').toUpperCase() === 'KOKO';
+                            const sugBg = is1M1S ? 'bg-cyan-100 text-cyan-950' : (isKoko ? 'bg-emerald-100 text-emerald-950' : 'bg-slate-100 text-slate-800');
+                            tbody += `<td ${clickAttr} class="${sugBg} border-r border-slate-300 p-1 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
                                 <div class="font-extrabold text-[10px]">${cell.suggestedCode || 'NILAM'}</div>
-                                <div class="text-[9px] text-slate-600">${t1?.shortName || ''}</div>
+                                <div class="text-[9px] opacity-80">${t1?.shortName || ''}</div>
                             </td>`;
                         } else {
                             const subj = appState.subjects.find(x => x.id === cell.subjectId);
@@ -2763,6 +2812,29 @@
                 if (item.teacherId) teacherBusy[day][slotIdx].add(item.teacherId);
                 if (item.teacher2Id) teacherBusy[day][slotIdx].add(item.teacher2Id);
             };
+
+            // Pass 0: Lock fixed Tahap 2 (Tahun 4, 5 & 6) 1M1S (Selasa M1-M2) & Unit Beruniform / Koko (Rabu M1-M2)
+            appState.classes.forEach(cls => {
+                if (cls.level !== 'tahap2') return;
+                const slots = getTimeSlots(cls.level, cls.session || 'pagi');
+                const m1 = slots.find(s => s.type === 'period' && s.periodNum === 1);
+                const m2 = slots.find(s => s.type === 'period' && s.periodNum === 2);
+                const ctId = cls.classTeacherId || '';
+                if (m1 && m2) {
+                    newSchedule[cls.id]['SELASA'][m1.index] = {
+                        type: 'suggested', subjectId: '', suggestedCode: '1M1S', suggestedLabel: '1 Murid 1 Sukan (1M1S)', teacherId: ctId, teacher2Id: ''
+                    };
+                    newSchedule[cls.id]['SELASA'][m2.index] = {
+                        type: 'suggested', subjectId: '', suggestedCode: '1M1S', suggestedLabel: '1 Murid 1 Sukan (1M1S)', teacherId: ctId, teacher2Id: ''
+                    };
+                    newSchedule[cls.id]['RABU'][m1.index] = {
+                        type: 'suggested', subjectId: '', suggestedCode: 'UNIT BERUNIFORM', suggestedLabel: 'Unit Beruniform / Kokurikulum', teacherId: ctId, teacher2Id: ''
+                    };
+                    newSchedule[cls.id]['RABU'][m2.index] = {
+                        type: 'suggested', subjectId: '', suggestedCode: 'UNIT BERUNIFORM', suggestedLabel: 'Unit Beruniform / Kokurikulum', teacherId: ctId, teacher2Id: ''
+                    };
+                }
+            });
 
             // Pass 1: Place PJ before recess (slots with periodNum 2..5)
             appState.classes.forEach(cls => {
@@ -3358,7 +3430,7 @@
             const role = document.getElementById('teacher-role-input').value.trim() || 'Guru Akademik';
 
             if (!name || !shortName) {
-                showToast('Sila isi nama penuh dan kod singkatan guru.', 'error');
+                showToast('Sila isi nama penuh dan nama pendek guru.', 'error');
                 return;
             }
             if (id) {
@@ -3880,10 +3952,10 @@
 
         function downloadAllocationTemplateCSV() {
             const csv = [
-                'Kelas,Kod Subjek,Bil Masa,Kod Guru Utama,Kod Guru Kedua',
-                '1 Cerdik,BM,10,NORIZAN,',
-                '1 Cerdik,BI,8,HARIZ,',
-                '1 Cerdik,PEND.ISLAM,6,GHOZAHAR,SALBIAH'
+                'Kelas,Kod Subjek,Bil Masa,Nama Pendek Guru Utama,Nama Pendek Guru Kedua',
+                '1 Cerdik,BM,12,NORIZAN,',
+                '1 Cerdik,BI,8,KAMALIAH,',
+                '1 Cerdik,PIQ,2,SALBIAH,FATIMAH'
             ].join('\n');
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
@@ -4110,9 +4182,9 @@
 
         function downloadTeacherTemplateCSV() {
             const csv = [
-                'Nama Penuh Guru,Kod / Singkatan,Jawatan,Opsyen Utama,Had Masa/Minggu,Blok Tugas Khas',
+                'Nama Penuh Guru,Nama Pendek,Jawatan,Opsyen Utama,Had Masa/Minggu,Blok Tugas Khas',
                 'EN. ZAINAL BIN MOHTAR,ZAINAL (GB),Guru Besar,PENTADBIRAN,6,ISNIN:2:Pentadbiran; RABU:7:Mesyuarat',
-                'PN. HJH. ROZITA BINTI KAMARI,HJH. ROZITA,GPK Pentadbiran,PENGAJIAN MELAYU,12,SELASA:2:Kurikulum',
+                'PN. HJH. ROZITA BINTI KAMARI,ROZITA,GPK Pentadbiran,PENGAJIAN MELAYU,12,SELASA:2:Kurikulum',
                 'EN. AHMAD HARIZ AIMAN,HARIZ,Guru Akademik / Kelas,BAHASA INGGERIS,28,'
             ].join('\n');
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
