@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#0b2447">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="SKEDULPRO">
-    <title>SKEDULPRO — Sistem Pengurusan Jadual Waktu & Guru Ganti (SK Seri Chantek)</title>
+    <meta name="apple-mobile-web-app-title" content="SKEDULPROBP">
+    <title>SKEDULPROBP — Sistem Pengurusan Jadual Waktu & Guru Ganti (SK Seri Chantek)</title>
     <!-- Dynamic Standalone PWA Manifest & Icon -->
     <link id="pwa-manifest-link" rel="manifest">
     <link id="pwa-apple-icon" rel="apple-touch-icon">
@@ -120,7 +120,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
-                                SKEDUL<span class="text-blue-700">PRO</span>
+                                SKEDUL<span class="text-blue-700">PROBP</span>
                             </h1>
                             <span id="header-code-year-badge" class="bg-slate-900 text-amber-400 text-[10px] font-extrabold px-2 py-0.5 rounded-md tracking-wider uppercase">
                                 JBA0010 • 2027
@@ -362,6 +362,10 @@
                         </p>
                     </div>
                 </div>
+
+                <!-- Kad Guru Bertugas Mingguan di Dashboard -->
+                <div id="dashboard-weekly-duty-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-[#0b2447]">
+                </div>
             </div>
         </section>
 
@@ -429,7 +433,7 @@
                         </div>
                         <div>
                             <h2 id="timetable-banner-title" class="text-base sm:text-lg font-extrabold tracking-wide uppercase">
-                                SKEDULPRO — JADUAL WAKTU KELAS: 1 CERDIK
+                                SKEDULPROBP — JADUAL WAKTU KELAS: 1 CERDIK
                             </h2>
                             <p id="timetable-banner-subtitle" class="text-xs text-blue-100">
                                 SEKOLAH KEBANGSAAN SERI CHANTEK (JBA0010) • Tahun 2027
@@ -473,7 +477,7 @@
                             <div class="text-[10px] leading-tight">
                                 <p class="font-extrabold text-slate-900 uppercase">Imbas Pengesahan Digital</p>
                                 <p class="text-slate-600 font-mono" id="print-version-stamp">JBA0010 • V1.0</p>
-                                <p class="text-slate-500">SKEDULPRO Rasmi</p>
+                                <p class="text-slate-500">SKEDULPROBP Rasmi</p>
                             </div>
                         </div>
                         <div class="text-right">
@@ -1070,23 +1074,24 @@
         <!-- ==================== TAB 8: MANUAL PENGGUNA ==================== -->
         <section id="tab-manual" class="tab-content hidden space-y-6">
             <div class="bg-gradient-to-r from-[#081b36] via-[#0d274d] to-[#13386b] text-white rounded-2xl p-6 sm:p-7 shadow-md flex flex-wrap items-center justify-between gap-4">
-                <div class="space-y-1.5 max-w-2xl">
-                    <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider">
+                <div class="space-y-1.5 max-w-3xl">
+                    <span id="manual-school-badge" class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase tracking-wider">
                         Panduan Rasmi Sistem • SK Seri Chantek (JBA0010)
                     </span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Manual Penggunaan Aplikasi SKEDULPRO</h2>
-                    <p class="text-xs sm:text-sm text-slate-300">
-                        Rujukan lengkap bagi warga guru dan barisan pentadbir untuk menyemak jadual waktu, mengurus relief harian, menjana jadual automatik, serta pemasangan aplikasi kendiri.
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Manual Penggunaan Lengkap Aplikasi SKEDULPROBP</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Dokumen rujukan rasmi bagi warga guru, penyelaras jadual waktu, dan barisan pentadbir sekolah di bawah <strong>PPD Batu Pahat</strong> untuk mengurus jadual waktu induk, guru ganti harian, import data Excel (.CSV), serta pemasangan aplikasi kendiri luar talian.
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2 no-print">
                     <button onclick="window.print()" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition">
                         <i data-lucide="printer" class="w-4 h-4"></i>
-                        <span>Cetak Manual</span>
+                        <span>Cetak Manual Lengkap</span>
                     </button>
                 </div>
             </div>
 
+            <!-- Bahagian A: Peranan Pengguna (Mod Guru & Mod Pentadbir) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 border-t-4 border-t-blue-600">
                     <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
@@ -1095,21 +1100,21 @@
                         </div>
                         <div>
                             <h3 class="font-extrabold text-base text-slate-900">1. Panduan Mod Guru (Paparan Lalai)</h3>
-                            <p class="text-xs text-slate-500">Akses pantas tanpa kata laluan untuk semua guru & kakitangan</p>
+                            <p class="text-xs text-slate-500">Akses segera tanpa kata laluan untuk semua guru & kakitangan</p>
                         </div>
                     </div>
                     <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
                         <li class="flex items-start gap-2.5">
                             <span class="w-5 h-5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                            <div><strong>Semakan Jadual Waktu:</strong> Buka tab <strong>Jadual Waktu</strong> dan pilih paparan <em>Ikut Kelas</em>, <em>Ikut Guru</em>, <em>Induk Harian</em>, atau <em>Bilik Khas</em>.</div>
+                            <div><strong>Semakan Jadual Waktu (4 Mod Paparan):</strong> Buka tab <strong>Jadual Waktu</strong> dan pilih paparan <em>Ikut Kelas</em> (jadual kelas lengkap dengan nama Guru Kelas), <em>Ikut Guru</em> (jadual persendirian & tugas khas), <em>Induk Harian</em> (semua kelas dalam satu hari), atau <em>Bilik Khas</em> (Makmal Sains, Bengkel RBT, Padang, dll.).</div>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="w-5 h-5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                            <div><strong>Semakan Guru Ganti (Relief):</strong> Buka tab <strong>Guru Ganti</strong> dan pilih hari semasa untuk melihat kelas ganti yang telah ditetapkan.</div>
+                            <div><strong>Semakan Guru Ganti (Relief Harian):</strong> Buka tab <strong>Guru Ganti</strong> dan pilih hari semasa untuk melihat senarai kelas ganti, guru asal yang tidak hadir beserta sebabnya, serta guru ganti yang dilantik.</div>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="w-5 h-5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                            <div><strong>Cetak & Kongsi WhatsApp:</strong> Gunakan butang <strong>Cetak</strong> atau <strong>Salin Format WhatsApp</strong> untuk hebahan kumpulan rasmi sekolah.</div>
+                            <div><strong>Cetak Rasmi & Kongsi WhatsApp:</strong> Gunakan butang <strong>Cetak</strong> (lengkap dengan Kod QR pengesahan & ruang tandatangan Guru Besar) atau <strong>Salin Format WhatsApp</strong> untuk hebahan terus ke kumpulan rasmi sekolah.</div>
                         </li>
                     </ul>
                 </div>
@@ -1120,24 +1125,102 @@
                             <i data-lucide="shield-check" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="font-extrabold text-base text-slate-900">2. Panduan Mod Pentadbir</h3>
-                            <p class="text-xs text-slate-500">Kawalan penuh pembinaan jadual, data guru & pelantikan relief</p>
+                            <h3 class="font-extrabold text-base text-slate-900">2. Panduan Mod Pentadbir (Penyelaras & GPK)</h3>
+                            <p class="text-xs text-slate-500">Kawalan penuh pembinaan jadual, data guru, pelantikan relief & profil sekolah</p>
                         </div>
                     </div>
                     <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
                         <li class="flex items-start gap-2.5">
                             <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                            <div><strong>Log Masuk Pentadbir:</strong> Klik butang <strong>Mod Admin</strong> di penjuru kanan atas dan masukkan kata laluan (<code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold text-slate-900">jba0010</code>).</div>
+                            <div><strong>Log Masuk Pentadbir:</strong> Klik butang <strong>Mod Admin</strong> di penjuru kanan atas dan masukkan kata laluan pentadbir (lalai: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold text-slate-900">jba0010</code>; boleh ditukar di tab <em>Tetapan</em>).</div>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                            <div><strong>Jana & Sunting Jadual:</strong> Klik <strong>Jana Automatik</strong> atau klik terus pada petak jadual untuk suntingan manual & <em>Co-Teaching</em> (Tasmik).</div>
+                            <div><strong>Penjanaan Pintar & Suntingan Manual:</strong> Klik <strong>Jana Automatik</strong> untuk membina jadual bebas konflik, atau klik mana-mana petak jadual untuk menukar subjek, guru utama, atau menambah <strong>Guru Kedua (Co-Teaching / Tasmik)</strong>.</div>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                            <div><strong>Lantikan Guru Ganti Adil:</strong> Tandakan guru tidak hadir di tab <strong>Guru Ganti</strong> dan klik <strong>Lantik Automatik (Adil)</strong>.</div>
+                            <div><strong>Pengurusan Relief Adil & Arkib:</strong> Tandakan guru tidak hadir di tab <strong>Guru Ganti</strong>, pilih sebab (<em>Kursus, CRK, MC, Pengiring Sukan</em>), klik <strong>Lantik Automatik (Adil)</strong> yang mengutamakan guru paling kurang mendapat ganti, dan klik <strong>Rekod ke Sejarah</strong>.</div>
                         </li>
                     </ul>
+                </div>
+            </div>
+
+            <!-- Bahagian B: Ketetapan Masa & Enjin Penjadualan Sekolah -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 border-t-4 border-t-emerald-600">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-base text-slate-900">3. Ketetapan Struktur Masa, KP2027/KSSR & Peraturan Enjin</h3>
+                        <p class="text-xs text-slate-500">Peraturan automatik yang dikuatkuasakan oleh enjin penjadualan SKEDULPROBP</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <p class="font-extrabold text-slate-900 text-sm">A. Slot Tetap Sekolah</p>
+                        <ul class="space-y-1 list-disc pl-4">
+                            <li><strong>Perhimpunan Rasmi:</strong> Isnin Masa 1 (7:30 – 8:00 pagi) dikunci untuk semua kelas.</li>
+                            <li><strong>Blok PK Tahun 1 (KP2027):</strong> 15 minit (9:45 – 10:00 pagi) setiap hari sebelum rehat bagi kelas Tahun 1.</li>
+                            <li><strong>Kokurikulum Tahap 2:</strong> Selasa 2 masa awal untuk <em>1M1S</em> dan Rabu 2 masa awal untuk <em>Unit Beruniform</em>.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <p class="font-extrabold text-slate-900 text-sm">B. Waktu Pulang & Ruang Kosong</p>
+                        <ul class="space-y-1 list-disc pl-4">
+                            <li><strong>Hari Jumaat:</strong> Semua kelas dan guru tamat tepat jam <strong>12:00 tengah hari</strong>.</li>
+                            <li><strong>Tahun 1, 2 & 3 (Isnin–Khamis):</strong> Murid pulang sebelum jam <strong>1:00 tengah hari</strong> (tamat 12:50 tgh).</li>
+                            <li><strong>Susunan Ruang Kosong:</strong> Enjin meletakkan sebarang ruang kosong jadual di bahagian <strong>akhir hari Rabu dan Khamis</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <p class="font-extrabold text-slate-900 text-sm">C. Kawalan Beban & Bilik Khas</p>
+                        <ul class="space-y-1 list-disc pl-4">
+                            <li><strong>Had Waktu Pentadbir:</strong> Guru Besar dikawal <strong>&le; 6 waktu/minggu</strong> dan GPK <strong>&le; 12 waktu/minggu</strong>.</li>
+                            <li><strong>Blok PJPK:</strong> Dijadualkan pada waktu sebelum rehat sahaja bagi mengelakkan cuaca panas.</li>
+                            <li><strong>Kawalan Bilik Khas:</strong> Menghalang dua kelas bertembung di <em>Makmal Sains, Bengkel RBT, Padang</em> atau <em>Bilik Muzik</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bahagian C: Aliran Kerja Pentadbir (Import CSV, Penyemak Jadual & Standalone) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3 border-t-4 border-t-indigo-600">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-900">4. Import Pukal Excel (.CSV) & Analisis Opsyen</h3>
+                            <p class="text-xs text-slate-500">Pendaftaran pantas guru & agihan kelas untuk kegunaan sekolah PPD Batu Pahat</p>
+                        </div>
+                    </div>
+                    <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
+                        <li><strong>Sesuaikan Profil Sekolah:</strong> Di tab <strong>Tetapan</strong>, kemas kini <em>Nama Sekolah, Kod Sekolah, Alamat, PPD Batu Pahat, Nama Guru Besar</em> dan klik <strong>Simpan Semua Tetapan Sekolah</strong>.</li>
+                        <li><strong>Import Senarai Guru (.CSV):</strong> Muat turun <em>Contoh Excel (.CSV)</em> di tab <strong>Tetapan</strong>, isi maklumat guru (termasuk had waktu & blok tugas khas format <code class="bg-slate-100 px-1 rounded">HARI:MASA:SEBAB</code>), kemudian muat naik semula.</li>
+                        <li><strong>Import Agihan Kelas (.CSV):</strong> Di tab <strong>Kelas & Agihan</strong>, muat turun <em>Templat Agihan (.CSV)</em> dan muat naik agihan subjek-guru (menyokong <em>Guru Kedua</em> untuk Tasmik/Pemulihan).</li>
+                        <li><strong>Semak Kesihatan & Opsyen:</strong> Gunakan kad <strong>Analisis Opsyen (e-Operasi)</strong> di tab <em>Guru & Blok Khas</em> dan butang <strong>Semak Jadual</strong> di tab <em>Jadual Waktu</em> untuk mengesan sebarang ralat sebelum cetakan.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3 border-t-4 border-t-slate-800">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
+                            <i data-lucide="monitor-smartphone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-900">5. Pemasangan Standalone Offline & Sandaran Data</h3>
+                            <p class="text-xs text-slate-500">Pengoperasian 100% tanpa internet di komputer pejabat & telefon pintar</p>
+                        </div>
+                    </div>
+                    <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
+                        <li><strong>Pasang Terus ke Desktop / Skrin Utama:</strong> Klik butang <strong>Pasang ke Peranti / PC</strong> di bar atas (atau di tab <em>Tetapan</em>) untuk memasang SKEDULPROBP sebagai aplikasi kendiri tanpa bar pelayar.</li>
+                        <li><strong>Fail Aplikasi Kendiri (.HTML):</strong> Klik <strong>Muat Turun Fail Aplikasi Kendiri (.HTML)</strong> di tab <em>Tetapan</em> untuk menyimpan satu salinan lengkap beserta data terkini ke dalam pemacu USB atau komputer bilik guru.</li>
+                        <li><strong>Sandaran & Pemulihan (.JSON):</strong> Lakukan muat turun fail <strong>.JSON</strong> secara berkala sebagai salinan keselamatan; fail ini boleh dimuat naik semula pada bila-bila masa jika bertukar komputer.</li>
+                        <li><strong>Cetakan Pukal Landskap:</strong> Gunakan butang <strong>Cetak Semua Kelas</strong> atau <strong>Cetak Semua Guru</strong> di tab <em>Jadual Waktu</em> untuk mencetak keseluruhan jadual sekolah dalam satu klik.</li>
+                    </ol>
                 </div>
             </div>
         </section>
@@ -1147,7 +1230,7 @@
     <footer class="bg-[#081b36] text-slate-300 border-t border-slate-800 mt-10 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 text-center sm:text-left">
-                <span class="font-extrabold text-white tracking-wide">SKEDUL<span class="text-amber-400">PRO</span></span>
+                <span class="font-extrabold text-white tracking-wide">SKEDUL<span class="text-amber-400">PROBP</span></span>
                 <span class="text-slate-500">•</span>
                 <span id="footer-copyright-text">&copy; 2027 <strong>Sekolah Kebangsaan Seri Chantek (JBA0010)</strong>. Hak Cipta Terpelihara.</span>
             </div>
@@ -1418,7 +1501,7 @@
                     </div>
                     <div>
                         <h3 class="font-bold text-base text-slate-800">Pasang Aplikasi Standalone</h3>
-                        <p class="text-[11px] text-slate-500">SKEDULPRO • SK Seri Chantek (JBA0010)</p>
+                        <p class="text-[11px] text-slate-500">SKEDULPROBP • SK Seri Chantek (JBA0010)</p>
                     </div>
                 </div>
                 <button onclick="closeModal('install-guide-modal')" class="text-slate-400 hover:text-slate-600">
@@ -1496,7 +1579,7 @@
         };
 
         const DAYS = ['ISNIN', 'SELASA', 'RABU', 'KHAMIS', 'JUMAAT'];
-        const STORAGE_KEY = 'skedulpro_skserichantek_2027_v7';
+        const STORAGE_KEY = 'skedulprobp_skserichantek_2027_v8';
         const ADMIN_PASSWORD = 'jba0010';
 
         let appState = null;
@@ -1541,22 +1624,24 @@
         }
 
         function initStandalonePWA() {
-            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                <rect width="512" height="512" rx="112" fill="#0b2447"/>
-                <rect x="36" y="36" width="440" height="440" rx="88" fill="none" stroke="#fbbf24" stroke-width="14"/>
-                <text x="256" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="112" fill="#ffffff">SP</text>
-                <text x="256" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="44" fill="#fbbf24">JBA0010</text>
-                <text x="256" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="28" fill="#cbd5e1">SKEDULPRO</text>
-            </svg>`;
+            const svgIcon = [
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">',
+                '<rect width="512" height="512" rx="112" fill="#0b2447"/>',
+                '<rect x="36" y="36" width="440" height="440" rx="88" fill="none" stroke="#fbbf24" stroke-width="14"/>',
+                '<text x="256" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="108" fill="#ffffff">SPBP</text>',
+                '<text x="256" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="44" fill="#fbbf24">JBA0010</text>',
+                '<text x="256" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#cbd5e1">SKEDULPROBP</text>',
+                '</svg>'
+            ].join('');
             const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
             const appleIcon = document.getElementById('pwa-apple-icon');
             if (appleIcon) appleIcon.href = iconDataUrl;
 
             const manifestObj = {
-                name: 'SKEDULPRO — SK Seri Chantek (JBA0010)',
-                short_name: 'SKEDULPRO',
-                description: 'Sistem Pengurusan Jadual Waktu & Guru Ganti SK Seri Chantek',
+                name: 'SKEDULPROBP — SK Seri Chantek (JBA0010)',
+                short_name: 'SKEDULPROBP',
+                description: 'Sistem Pengurusan Jadual Waktu & Guru Ganti PPD Batu Pahat',
                 start_url: window.location.href,
                 display: 'standalone',
                 orientation: 'any',
@@ -1627,7 +1712,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'SKEDULPRO_' + appState.settings.schoolCode + '_Standalone.html';
+            a.download = 'SKEDULPROBP_' + appState.settings.schoolCode + '_Standalone.html';
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -2347,6 +2432,35 @@
                     navBadge.classList.add('hidden');
                 }
             }
+
+            const dashDuty = document.getElementById('dashboard-weekly-duty-card');
+            if (dashDuty && appState.weeklyDuty) {
+                const leader = appState.teachers.find(t => t.id === appState.weeklyDuty.leaderId);
+                dashDuty.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                            <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Guru Bertugas Mingguan</span>
+                                <span class="text-[11px] font-bold bg-[#0b2447] text-amber-300 px-2.5 py-0.5 rounded-full">${appState.weeklyDuty.weekLabel || 'Minggu Semasa'}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">
+                                <strong>Ketua:</strong> ${leader ? leader.name : '-'} &bull; <strong>Ahli:</strong> ${appState.weeklyDuty.members || '-'}
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="if(!isAdminMode){openAdminLoginModal();}else{openWeeklyDutyModal();}" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-xl border border-slate-300 transition">
+                        Kemas Kini Tugas
+                    </button>
+                `;
+            }
+
+            const manualBadge = document.getElementById('manual-school-badge');
+            if (manualBadge && appState.settings) {
+                manualBadge.textContent = `Panduan Rasmi Sistem • ${appState.settings.schoolName} (${appState.settings.schoolCode})`;
+            }
         }
 
         function setTimetableViewMode(mode) {
@@ -2427,7 +2541,7 @@
                 const cls = appState.classes.find(c => c.id === selectedId) || appState.classes[0];
                 if (!cls) return;
                 const ct = appState.teachers.find(t => t.id === cls.classTeacherId);
-                if (titleEl) titleEl.textContent = `SKEDULPRO — JADUAL WAKTU KELAS: ${cls.name.toUpperCase()}`;
+                if (titleEl) titleEl.textContent = `SKEDULPROBP — JADUAL WAKTU KELAS: ${cls.name.toUpperCase()}`;
                 if (subEl) subEl.textContent = `${appState.settings.schoolName} (${appState.settings.schoolCode}) • Guru Kelas: ${ct ? ct.name : '-'} • Tahun ${appState.settings.schoolYear}`;
 
                 const slots = getTimeSlots(cls.level);
@@ -3184,7 +3298,7 @@
             const day = document.getElementById('relief-day-select')?.value || 'ISNIN';
             const date = document.getElementById('relief-date-input')?.value || '';
             const slots = getReliefSlotsForDay(day);
-            let text = `*JADUAL GURU GANTI — SK SERI CHANTEK (JBA0010)*\nHari: *${day}* (${date})\n\n`;
+            let text = `*JADUAL GURU GANTI — ${appState.settings.schoolName} (${appState.settings.schoolCode})*\nHari: *${day}* (${date})\n\n`;
             if (slots.length === 0) {
                 text += `Tiada guru ganti pada hari ini.\n`;
             } else {
@@ -3782,7 +3896,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Sandaran_SKEDULPRO_${appState.settings.schoolCode}_${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `Sandaran_SKEDULPROBP_${appState.settings.schoolCode}_${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('Fail sandaran JSON berjaya dimuat turun.', 'success');
