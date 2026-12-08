@@ -446,17 +446,18 @@
                     </table>
                 </div>
 
+                <!-- Rumusan Blok Jadual Waktu Induk -->
+                <div id="master-schedule-summary-box" class="hidden px-5 py-4 border-t border-slate-200 bg-white"></div>
+
                 <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
                     <div class="flex flex-wrap items-center gap-3">
                         <span class="font-semibold text-slate-700">Petunjuk:</span>
                         <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-indigo-100 border border-indigo-300"></span> Perhimpunan (Isnin 7:30–8:00)</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-purple-100 border border-purple-300"></span> Program Yassin (Jumaat 7:30–8:00)</span>
                         <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-pink-100 border border-pink-300"></span> Blok PK Tahun 1 (9:45–10:00)</span>
                         <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-cyan-100 border border-cyan-300"></span> 1M1S Tahap 2 (Selasa 2 Masa Awal)</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-300"></span> Unit Beruniform Tahap 2 / PJ Sebelum Rehat</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-300"></span> Unit Beruniform Tahap 2 / PJ (Sel–Kha Sebelum Rehat)</span>
                         <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-100 border border-rose-300"></span> <span id="legend-recess-text">Rehat (10:00–10:20)</span></span>
                         <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-400"></span> Blok 1 Jam (2 Masa Berkembar Thn 1 &amp; 2)</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Cadangan Mingguan / Blok (Penuh Petak)</span>
                         <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 border border-slate-300"></span> Tamat (Thn 1–3 &lt; 1:00 Tgh / Jumaat 12:00 Tgh)</span>
                     </div>
                     <div id="timetable-slot-summary" class="font-semibold text-blue-800"></div>
@@ -693,31 +694,6 @@
                 </div>
 
                 <div id="student-group-detail-card" class="pt-4 border-t border-slate-200">
-                </div>
-
-                <!-- Panel Kawalan Cadangan Mingguan / Blok Tambahan untuk Penuhkan Jadual Kelas -->
-                <div class="pt-4 border-t border-slate-200 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
-                                <span>Cadangan Mingguan / Blok Pengisian Penuh Jadual Kelas</span>
-                            </h3>
-                            <p class="text-xs text-slate-500">Tambah atau kurangkan bilangan blok cadangan mingguan (cth: NILAM, Pengayaan, Bimbingan, Tasmik/Bacaan) bagi memenuhkan baki petak jadual kelas.</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="addWeeklySuggestionItem()" class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl transition">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                <span>Tambah Cadangan Blok</span>
-                            </button>
-                            <button onclick="refillAllClassTimetablesWithSuggestions()" class="inline-flex items-center gap-1.5 bg-[#0b2447] hover:bg-[#143566] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl shadow-sm transition">
-                                <i data-lucide="check-square" class="w-3.5 h-3.5 text-amber-400"></i>
-                                <span>Penuhkan Jadual Kelas Sekarang</span>
-                            </button>
-                        </div>
-                    </div>
-                    <div id="weekly-suggestions-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                    </div>
                 </div>
             </div>
 
@@ -1192,7 +1168,6 @@
                     </h3>
                     <ul class="space-y-1.5 list-disc pl-4">
                         <li><strong>Pembinaan Blok KP2027 &amp; KSSR:</strong> Di tab <em>Kelas &amp; Agihan</em>, pilih kumpulan murid (Tahun 1, Tahun 2–3, Tahun 4–6), laraskan nilai <em>Blok Seminggu</em> atau mod <em>Dikira / Selari / Tiada</em>.</li>
-                        <li><strong>Penuhkan Petak Kosong Jadual Kelas:</strong> Laraskan bilangan blok <em>Cadangan Mingguan</em> (NILAM, Pengayaan, Bimbingan) atau klik <strong>Penuhkan Jadual Kelas Sekarang</strong>.</li>
                         <li><strong>Penetapan 2 Sesi Persekolahan:</strong> Aktifkan pilihan <em>2 sesi (pagi &amp; petang — bermula 1:00 tgh)</em> di tab <em>Tetapan</em>, kemudian tetapkan setiap kelas kepada Sesi Pagi atau Sesi Petang.</li>
                     </ul>
                 </div>
@@ -1532,43 +1507,6 @@
         </div>
     </div>
 
-    <div id="suggestion-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                        <i data-lucide="sparkles" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-base text-slate-800">Tambah Cadangan Mingguan / Blok</h3>
-                        <p class="text-[11px] text-slate-500">Digunakan untuk memenuhkan petak kosong jadual kelas</p>
-                    </div>
-                </div>
-                <button onclick="closeModal('suggestion-modal')" class="text-slate-400 hover:text-slate-600">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="space-y-3 text-xs">
-                <div>
-                    <label class="block font-bold text-slate-600 uppercase mb-1">Kod Ringkas Petak Jadual *</label>
-                    <input type="text" id="sug-code-input" placeholder="Cth: TASMIK / BACAAN / KO-AKADEMIK" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold uppercase">
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-600 uppercase mb-1">Keterangan Aktiviti</label>
-                    <input type="text" id="sug-name-input" placeholder="Cth: Program Bacaan Pagi & Sahsiah" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-600 uppercase mb-1">Keutamaan Bilangan Blok / Minggu</label>
-                    <input type="number" id="sug-blocks-input" value="2" min="1" max="10" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
-                </div>
-            </div>
-            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-                <button onclick="closeModal('suggestion-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Batal</button>
-                <button onclick="saveWeeklySuggestionModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700">Tambah &amp; Penuhkan Jadual</button>
-            </div>
-        </div>
-    </div>
-
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         const COLOR_PALETTE = {
@@ -1582,7 +1520,7 @@
         };
 
         const DAYS = ['ISNIN', 'SELASA', 'RABU', 'KHAMIS', 'JUMAAT'];
-        const STORAGE_KEY = 'skedulprobp_skserichantek_2027_v10';
+        const STORAGE_KEY = 'skedulprobp_skserichantek_2027_v11';
         const ADMIN_PASSWORD = 'jba0010';
 
         let appState = null;
@@ -2263,7 +2201,9 @@
                         index: i,
                         type: 'recess',
                         label: `REHAT (${recessDur}m)`,
-                        time: `${formatMinsToClock(cur)}-${formatMinsToClock(end)}`
+                        time: `${formatMinsToClock(cur)}-${formatMinsToClock(end)}`,
+                        startMins: cur,
+                        endMins: end
                     });
                     cur = end;
                     recessInserted = true;
@@ -2275,7 +2215,9 @@
                         type: 'period',
                         periodNum,
                         label: `M${periodNum}`,
-                        time: `${formatMinsToClock(cur)}-${formatMinsToClock(end)}`
+                        time: `${formatMinsToClock(cur)}-${formatMinsToClock(end)}`,
+                        startMins: cur,
+                        endMins: end
                     });
                     cur = end;
                 }
@@ -2426,27 +2368,22 @@
             }
         }
 
-        function getSuggestedFillerForSlot(cls, day, slotIdx, slotObj, classDayArr) {
-            const sugs = appState.weeklySuggestions || [];
-            const activeSugs = sugs.filter(s => (Number(s.blocks) || 0) > 0);
-            const fallback = activeSugs[0] || { code: 'NILAM', name: 'Program NILAM & Pengayaan' };
-            const hash = (cls.name.length + DAYS.indexOf(day) + slotIdx) % Math.max(1, activeSugs.length);
-            const chosen = activeSugs[hash] || fallback;
-            return {
-                type: 'suggested',
-                subjectId: '',
-                suggestedCode: chosen.code,
-                suggestedLabel: chosen.name,
-                teacherId: cls.classTeacherId || appState.teachers[0]?.id || '',
-                teacher2Id: ''
-            };
-        }
-
         function isSlotActiveForClass(cls, day, slotObj) {
             if (slotObj.type === 'recess') return false;
             const p = slotObj.periodNum;
+            const isPetang = appState?.settings?.sessionCount === '2' && cls.session === 'petang';
+
+            if (!isPetang && typeof slotObj.endMins === 'number') {
+                // Hari Jumaat: Semua kelas (Tahun 1–6) balik tepat pukul 12:00 tengah hari
+                if (day === 'JUMAAT') return slotObj.endMins <= 12 * 60;
+                // Tahap 1 (Tahun 1, 2 & 3): Semua kelas balik sama pada jam 1:00 tengah hari
+                if (cls.level === 'tahun1' || cls.level === 'tahap1') return slotObj.endMins <= 13 * 60;
+                // Tahap 2 (Tahun 4, 5 & 6): Isnin–Khamis hingga 1:30 tengah hari
+                return slotObj.endMins <= 13 * 60 + 30;
+            }
+
             if (day === 'JUMAAT') return p <= 8;
-            if (day === 'RABU' || day === 'KHAMIS') return p <= 9;
+            if (cls.level === 'tahap2') return p <= 11;
             return p <= 10;
         }
 
@@ -2458,7 +2395,12 @@
             const adminHint = document.getElementById('timetable-admin-hint');
             const summaryEl = document.getElementById('timetable-slot-summary');
             const legendRecess = document.getElementById('legend-recess-text');
+            const masterSummaryBox = document.getElementById('master-schedule-summary-box');
             if (!grid || !sel || !appState) return;
+            if (masterSummaryBox) {
+                if (timetableViewMode === 'master') masterSummaryBox.classList.remove('hidden');
+                else masterSummaryBox.classList.add('hidden');
+            }
 
             const s = appState.settings;
             if (bannerSub) bannerSub.textContent = `${s.schoolName} (${s.schoolCode}) • Tahun ${s.schoolYear}`;
@@ -2520,16 +2462,6 @@
                             continue;
                         }
 
-                        if (day === 'JUMAAT' && sl.periodNum === 1 && !cell) {
-                            const clickAttr = isAdminMode ? `onclick="openCellEditor('${cls.id}', '${day}', ${sl.index})"` : '';
-                            tbody += `<td ${clickAttr} class="bg-purple-100 text-purple-950 border-r border-slate-300 p-1.5 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
-                                <div class="font-extrabold text-[11px]">PROGRAM YASSIN</div>
-                                <div class="text-[9px] font-bold opacity-85 mt-0.5">${classT ? classT.shortName : 'SEMUA MURID'}</div>
-                            </td>`;
-                            totalPeriods++;
-                            continue;
-                        }
-
                         if (cls.level === 'tahap2' && day === 'SELASA' && sl.periodNum === 1 && !cell) {
                             const clickAttr = isAdminMode ? `onclick="openCellEditor('${cls.id}', '${day}', ${sl.index})"` : '';
                             tbody += `<td colspan="2" ${clickAttr} class="bg-cyan-100 text-cyan-950 border-r border-slate-300 p-1.5 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
@@ -2569,9 +2501,8 @@
                             const t1 = appState.teachers.find(t => t.id === cell.teacherId);
                             const sugUpper = (cell.suggestedCode || '').toUpperCase();
                             const is1M1S = sugUpper === '1M1S';
-                            const isYassin = sugUpper.includes('YASSIN');
                             const isKoko = sugUpper.includes('BERUNIFORM') || sugUpper === 'KOKO';
-                            const sugBg = isYassin ? 'bg-purple-100 text-purple-950' : (is1M1S ? 'bg-cyan-100 text-cyan-950' : (isKoko ? 'bg-emerald-100 text-emerald-950' : 'bg-slate-100 text-slate-800'));
+                            const sugBg = is1M1S ? 'bg-cyan-100 text-cyan-950' : (isKoko ? 'bg-emerald-100 text-emerald-950' : 'bg-slate-100 text-slate-800');
                             tbody += `<td ${clickAttr} class="${sugBg} border-r border-slate-300 p-1.5 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
                                 <div class="font-extrabold text-[11px]">${cell.suggestedCode || 'NILAM'}</div>
                                 <div class="text-[9px] font-semibold opacity-80 truncate">${t1 ? t1.shortName : ''}</div>
@@ -2672,10 +2603,10 @@
             } else if (timetableViewMode === 'master') {
                 const day = sel.value || 'ISNIN';
                 const slots = getTimeSlots('master', 'pagi');
-                if (bannerTitle) bannerTitle.textContent = `SKEDULPROBP — JADUAL INDUK HARIAN: ${day}`;
+                if (bannerTitle) bannerTitle.textContent = `SKEDULPROBP — JADUAL INDUK HARIAN MENGIKUT KELAS & AGIHAN: ${day}`;
 
                 let thead = '<thead><tr class="bg-slate-100 border-b border-slate-300 text-[11px] font-extrabold text-slate-700">';
-                thead += '<th class="py-2.5 px-3 border-r border-slate-300 w-28">KELAS / MASA</th>';
+                thead += '<th class="py-2.5 px-3 border-r border-slate-300 w-32">KELAS / AGIHAN</th>';
                 slots.forEach(sl => {
                     if (sl.type === 'recess') {
                         thead += `<th class="py-2 px-1.5 border-r border-slate-300 bg-rose-100 text-rose-900 w-14"><div>REHAT</div><div class="text-[9px] font-semibold">${sl.time}</div></th>`;
@@ -2686,66 +2617,89 @@
                 thead += '</tr></thead>';
 
                 let tbody = '<tbody class="divide-y divide-slate-300">';
+                let totalMasterFilled = 0;
+
                 appState.classes.forEach(cls => {
+                    const clsSlots = getTimeSlots(cls.level, cls.session || 'pagi');
                     const dayArr = appState.schedule?.[cls.id]?.[day] || [];
-                    const sesLabel = appState.settings?.sessionCount === '2' ? `<div class="text-[9px] font-bold text-blue-700">${cls.session === 'petang' ? 'PETANG (1:00)' : 'PAGI (7:30)'}</div>` : '';
+                    const totalReq = (cls.allocations || []).reduce((sum, a) => sum + (Number(a.periods) || 0), 0);
+                    const sesLabel = appState.settings?.sessionCount === '2'
+                        ? `<div class="text-[9px] font-bold text-blue-700">${cls.session === 'petang' ? 'PETANG (1:00)' : 'PAGI (7:30)'}</div>`
+                        : `<div class="text-[9px] font-semibold text-slate-500">Agihan: ${totalReq}w</div>`;
                     tbody += `<tr><td class="py-2.5 px-2 font-extrabold bg-slate-50 border-r border-slate-300 text-slate-800">${cls.name}${sesLabel}</td>`;
 
-                    slots.forEach(sl => {
-                        if (sl.type === 'recess') {
+                    for (let i = 0; i < slots.length; i++) {
+                        const sl = slots[i];
+                        const clsSl = clsSlots[i] || sl;
+                        if (clsSl.type === 'recess') {
                             tbody += `<td class="bg-rose-50/90 border-r border-slate-300 text-[9px] font-extrabold text-rose-700">REHAT</td>`;
-                            return;
+                            continue;
                         }
-                        if (!isSlotActiveForClass(cls, day, sl)) {
+                        if (!isSlotActiveForClass(cls, day, clsSl)) {
                             tbody += `<td class="bg-slate-200/80 border-r border-slate-300 text-[9px] text-slate-500">TAMAT</td>`;
-                            return;
+                            continue;
                         }
-                        const clickAttr = isAdminMode ? `onclick="openCellEditor('${cls.id}', '${day}', ${sl.index})"` : '';
-                        const cell = dayArr[sl.index];
-                        if (day === 'ISNIN' && sl.periodNum === 1 && !cell) {
+                        const clickAttr = isAdminMode ? `onclick="openCellEditor('${cls.id}', '${day}', ${clsSl.index})"` : '';
+                        const cell = dayArr[clsSl.index];
+                        if (day === 'ISNIN' && clsSl.periodNum === 1 && !cell) {
                             tbody += `<td ${clickAttr} class="bg-indigo-100 text-indigo-950 border-r border-slate-300 p-1 text-[10px] font-bold ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">PERHIMPUNAN</td>`;
-                            return;
+                            totalMasterFilled++;
+                            continue;
                         }
-                        if (day === 'JUMAAT' && sl.periodNum === 1 && !cell) {
-                            tbody += `<td ${clickAttr} class="bg-purple-100 text-purple-950 border-r border-slate-300 p-1 text-[10px] font-extrabold ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">PROGRAM YASSIN</td>`;
-                            return;
-                        }
-                        if (!cell && cls.level === 'tahap2' && day === 'SELASA' && (sl.periodNum === 1 || sl.periodNum === 2)) {
+                        if (!cell && cls.level === 'tahap2' && day === 'SELASA' && (clsSl.periodNum === 1 || clsSl.periodNum === 2)) {
                             tbody += `<td ${clickAttr} class="bg-cyan-100 text-cyan-950 border-r border-slate-300 p-1 text-[10px] font-extrabold ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">1M1S</td>`;
-                            return;
+                            totalMasterFilled++;
+                            continue;
                         }
-                        if (!cell && cls.level === 'tahap2' && day === 'RABU' && (sl.periodNum === 1 || sl.periodNum === 2)) {
+                        if (!cell && cls.level === 'tahap2' && day === 'RABU' && (clsSl.periodNum === 1 || clsSl.periodNum === 2)) {
                             tbody += `<td ${clickAttr} class="bg-emerald-100 text-emerald-950 border-r border-slate-300 p-1 text-[10px] font-extrabold ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">KOKO / UB</td>`;
-                            return;
+                            totalMasterFilled++;
+                            continue;
                         }
+
+                        const nextSl = slots[i + 1];
+                        const nextClsSl = clsSlots[i + 1] || nextSl;
+                        const nextCell = nextClsSl && nextClsSl.type === 'period' && isSlotActiveForClass(cls, day, nextClsSl) ? dayArr[nextClsSl.index] : null;
+                        const isDouble = cell && nextCell && cell.subjectId && cell.subjectId === nextCell.subjectId && cell.teacherId === nextCell.teacherId && cell.type !== 'suggested';
+                        const isTahun1PreRecessBlock = cls.level === 'tahun1' && isDouble && (clsSlots[i + 2]?.type === 'recess');
+                        const colspanAttr = isDouble ? 'colspan="2"' : '';
+
                         if (!cell) {
                             tbody += `<td ${clickAttr} class="bg-white border-r border-slate-300 p-1 text-[10px] text-slate-400 ${isAdminMode ? 'cursor-pointer hover:bg-blue-50' : ''}">${isAdminMode ? '+ Isi' : '-'}</td>`;
                         } else if (cell.type === 'suggested') {
                             const t1 = appState.teachers.find(t => t.id === cell.teacherId);
                             const sugUpper = (cell.suggestedCode || '').toUpperCase();
                             const is1M1S = sugUpper === '1M1S';
-                            const isYassin = sugUpper.includes('YASSIN');
                             const isKoko = sugUpper.includes('BERUNIFORM') || sugUpper === 'KOKO';
-                            const sugBg = isYassin ? 'bg-purple-100 text-purple-950' : (is1M1S ? 'bg-cyan-100 text-cyan-950' : (isKoko ? 'bg-emerald-100 text-emerald-950' : 'bg-slate-100 text-slate-800'));
+                            const sugBg = is1M1S ? 'bg-cyan-100 text-cyan-950' : (isKoko ? 'bg-emerald-100 text-emerald-950' : 'bg-slate-100 text-slate-800');
                             tbody += `<td ${clickAttr} class="${sugBg} border-r border-slate-300 p-1 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
                                 <div class="font-extrabold text-[10px]">${cell.suggestedCode || 'NILAM'}</div>
                                 <div class="text-[9px] opacity-80">${t1?.shortName || ''}</div>
                             </td>`;
+                            totalMasterFilled++;
                         } else {
                             const subj = appState.subjects.find(x => x.id === cell.subjectId);
                             const pal = COLOR_PALETTE[subj?.color || 'amber'] || COLOR_PALETTE.amber;
                             const t1 = appState.teachers.find(t => t.id === cell.teacherId);
-                            tbody += `<td ${clickAttr} class="${pal.bg} ${pal.text} border-r border-slate-300 p-1 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
-                                <div class="font-extrabold text-[10px]">${subj?.code || ''}</div>
-                                <div class="text-[9px] font-bold">${t1?.shortName || ''}</div>
+                            const t2 = cell.teacher2Id ? appState.teachers.find(t => t.id === cell.teacher2Id) : null;
+                            const teacherLabel = t2 ? `${t1?.shortName || ''}/${t2.shortName}` : (t1?.shortName || '');
+                            const cellBg = isDouble ? 'bg-amber-100/90 text-amber-950' : `${pal.bg} ${pal.text}`;
+                            const pkBadge = isTahun1PreRecessBlock ? `<div class="text-[8px] font-extrabold bg-pink-200 text-pink-950 rounded px-1 mt-0.5">PK 15m</div>` : '';
+                            tbody += `<td ${colspanAttr} ${clickAttr} class="${cellBg} border-r border-slate-300 p-1 ${isAdminMode ? 'cursor-pointer cell-hover' : ''}">
+                                <div class="font-extrabold text-[10px]">${subj?.code || ''} ${isDouble ? '<span class="text-[8px] bg-amber-300/80 px-1 rounded">2M</span>' : ''}</div>
+                                <div class="text-[9px] font-bold">${teacherLabel}</div>
+                                ${pkBadge}
                             </td>`;
+                            totalMasterFilled += isDouble ? 2 : 1;
+                            if (isDouble) i++;
                         }
-                    });
+                    }
                     tbody += '</tr>';
                 });
                 tbody += '</tbody>';
                 grid.innerHTML = thead + tbody;
-                if (summaryEl) summaryEl.textContent = `Paparan Induk Semua Kelas (${appState.classes.length} Kelas) • Hari ${day}`;
+                if (summaryEl) summaryEl.textContent = `Jadual Induk Harian (${appState.classes.length} Kelas Mengikut Agihan) • Hari ${day} • ${totalMasterFilled} Petak Terisi`;
+                renderMasterSummaryCard();
 
             } else if (timetableViewMode === 'room') {
                 const roomName = sel.value || 'Makmal Sains';
@@ -2795,8 +2749,191 @@
                 });
                 tbody += '</tbody>';
                 grid.innerHTML = thead + tbody;
-                if (summaryEl) summaryEl.textContent = `Jumlah Penggunaan ${roomName}: ${roomCount} Masa Seminggu`;
+                if (summaryEl) summaryEl.textContent = `Penggunaan ${roomName}: ${roomCount} Waktu Seminggu`;
             }
+        }
+
+        function renderMasterSummaryCard() {
+            const box = document.getElementById('master-schedule-summary-box');
+            if (!box || !appState) return;
+            const s = appState.settings || {};
+            const schoolTypeMap = {
+                SK: 'Sekolah Kebangsaan (SK)',
+                SJKC: 'Sekolah Jenis Kebangsaan Cina (SJKC)',
+                SJKT: 'Sekolah Jenis Kebangsaan Tamil (SJKT)',
+                SMK: 'Sekolah Menengah Kebangsaan (SMK)'
+            };
+            const schoolTypeLabel = schoolTypeMap[s.schoolType] || 'Sekolah Kebangsaan (SK)';
+            const sessionLabel = s.sessionCount === '2' ? '2 sesi' : '1 sesi';
+            const cal = Number(s.calDays) || 220;
+            const pub = Number(s.publicHolidays) || 0;
+            const evt = Number(s.eventHolidays) || 0;
+            const exm = Number(s.examDays) || 0;
+            const rawWeeks = Math.max(0, cal - pub - evt - exm) / 5;
+            const effWeeks = s.manualWeeks ? Number(s.manualWeeks) : (s.rounding === 'ceil' ? Math.ceil(rawWeeks) : Math.floor(rawWeeks));
+            const blockMin = Number(s.blockMinutes) || 30;
+
+            const groups = appState.studentGroups || [];
+            const rowsHtml = groups.map(grp => {
+                const requiredBlocks = (grp.rows || []).reduce((sum, r) => r.mode === 'Dikira' ? sum + (Number(r.blocks) || 0) : sum, 0);
+                const levelKey = grp.id === 'grp_t1' ? 'tahun1' : (grp.id === 'grp_t46' ? 'tahap2' : 'tahap1');
+                const matchingClasses = (appState.classes || []).filter(c => c.level === levelKey);
+
+                let builtBlocks = requiredBlocks;
+                let sessionPrefix = 'Sesi Pagi';
+                if (matchingClasses.length > 0) {
+                    const hasPetang = matchingClasses.some(c => c.session === 'petang');
+                    const hasPagi = matchingClasses.some(c => (c.session || 'pagi') === 'pagi');
+                    sessionPrefix = hasPagi && hasPetang ? 'Sesi Pagi & Petang' : (hasPetang ? 'Sesi Petang' : 'Sesi Pagi');
+
+                    const totals = matchingClasses.map(cls => {
+                        const clsSlots = getTimeSlots(cls.level, cls.session || 'pagi');
+                        let cnt = 0;
+                        DAYS.forEach(d => {
+                            const arr = appState.schedule?.[cls.id]?.[d] || [];
+                            clsSlots.forEach(sl => {
+                                if (sl.type !== 'period' || !isSlotActiveForClass(cls, d, sl)) return;
+                                const cell = arr[sl.index];
+                                if (cell) cnt++;
+                                else if (d === 'ISNIN' && sl.periodNum === 1) cnt++;
+                                else if (cls.level === 'tahap2' && (d === 'SELASA' || d === 'RABU') && (sl.periodNum === 1 || sl.periodNum === 2)) cnt++;
+                            });
+                        });
+                        if (cls.level === 'tahun1') cnt += 2.5; // 5 hari x 15 minit PK = 2.5 blok
+                        return cnt;
+                    });
+                    builtBlocks = Math.round((totals.reduce((a, b) => a + b, 0) / totals.length) * 10) / 10;
+                }
+
+                // Perincian subjek kurang & lebih mengikut perbandingan SPI/KP2027 Kumpulan Murid vs Jadual Dibina setiap kelas
+                const subjectChecks = [
+                    { label: 'BM', codes: ['BM'], names: ['Bahasa Melayu'] },
+                    { label: 'BI', codes: ['BI'], names: ['Bahasa Inggeris'] },
+                    { label: 'MT', codes: ['MT'], names: ['Matematik'] },
+                    { label: 'Sains / Alam & Manusia', codes: ['SNSADM'], names: ['Sains', 'Alam dan Manusia: P. Bersepadu'] },
+                    { label: 'Pend. Islam (PIQ+PIU+JW)', codes: ['PIQ', 'PIU', 'JW'], names: ['Pendidikan Islam / P. Moral'] },
+                    { label: 'Tasmik*', codes: ['TAS'], names: ['Tasmik*'] },
+                    { label: 'PJPK (PJ+PK)', codes: ['PJ', 'PK'], names: ['PJK'] },
+                    { label: 'Kesenian (PSV+MZ)', codes: ['PSV', 'MZ'], names: ['Pendidikan Kesenian (PSV/Muzik)', 'Pendidikan Seni Visual', 'Muzik'] },
+                    { label: 'Bahasa Arab / BC', codes: ['BA', 'BC'], names: ['Bahasa Arab/BC/BT'] },
+                    { label: 'Sejarah', codes: ['SEJ'], names: ['Sejarah'] },
+                    { label: 'RBT', codes: ['RBT'], names: ['RBT'] },
+                    { label: 'Perhimpunan', fixedType: 'PERHIMPUNAN', names: ['Perhimpunan'] }
+                ];
+
+                const classDetailItems = matchingClasses.map(cls => {
+                    const kurangList = [];
+                    const lebihList = [];
+                    const clsSlots = getTimeSlots(cls.level, cls.session || 'pagi');
+
+                    subjectChecks.forEach(chk => {
+                        const req = (grp.rows || [])
+                            .filter(r => r.mode === 'Dikira' && chk.names.includes(r.name))
+                            .reduce((sum, r) => sum + (Number(r.blocks) || 0), 0);
+
+                        let built = 0;
+                        DAYS.forEach(d => {
+                            const arr = appState.schedule?.[cls.id]?.[d] || [];
+                            clsSlots.forEach(sl => {
+                                if (sl.type !== 'period' || !isSlotActiveForClass(cls, d, sl)) return;
+                                const cell = arr[sl.index];
+                                if (chk.fixedType === 'PERHIMPUNAN') {
+                                    if ((cell && cell.suggestedCode === 'PERHIMPUNAN') || (!cell && d === 'ISNIN' && sl.periodNum === 1)) built++;
+                                } else if (cell && cell.subjectId) {
+                                    const sObj = appState.subjects.find(s => s.id === cell.subjectId);
+                                    if (sObj && chk.codes.includes(sObj.code)) built++;
+                                }
+                            });
+                        });
+
+                        const delta = Math.round((built - req) * 10) / 10;
+                        if (delta < 0) kurangList.push(`${chk.label} (${delta}w: ${built}/${req})`);
+                        else if (delta > 0) lebihList.push(`${chk.label} (+${delta}w: ${built}/${req})`);
+                    });
+
+                    // Semak aktiviti wajib luar senarai SPI (cth: 1M1S & Unit Beruniform Tahap 2)
+                    if (cls.level === 'tahap2') {
+                        let extra1M1S = 0;
+                        let extraUB = 0;
+                        DAYS.forEach(d => {
+                            const arr = appState.schedule?.[cls.id]?.[d] || [];
+                            clsSlots.forEach(sl => {
+                                if (sl.type !== 'period' || !isSlotActiveForClass(cls, d, sl)) return;
+                                const cell = arr[sl.index];
+                                if ((cell && cell.suggestedCode === '1M1S') || (!cell && d === 'SELASA' && (sl.periodNum === 1 || sl.periodNum === 2))) extra1M1S++;
+                                if ((cell && cell.suggestedCode === 'UNIT BERUNIFORM') || (!cell && d === 'RABU' && (sl.periodNum === 1 || sl.periodNum === 2))) extraUB++;
+                            });
+                        });
+                        if (extra1M1S > 0) lebihList.push(`1M1S (+${extra1M1S}w)`);
+                        if (extraUB > 0) lebihList.push(`Unit Beruniform (+${extraUB}w)`);
+                    }
+
+                    return { clsName: cls.name, kurangList, lebihList };
+                });
+
+                const detailBadgesHtml = classDetailItems.map(item => {
+                    const kHtml = item.kurangList.length > 0
+                        ? `<span class="inline-flex flex-wrap items-center gap-1 text-[11px] bg-rose-50 text-rose-800 border border-rose-200 px-2 py-0.5 rounded-lg font-semibold"><strong>Kurang:</strong> ${item.kurangList.join(', ')}</span>`
+                        : '';
+                    const lHtml = item.lebihList.length > 0
+                        ? `<span class="inline-flex flex-wrap items-center gap-1 text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-lg font-semibold"><strong>Lebih:</strong> ${item.lebihList.join(', ')}</span>`
+                        : '';
+                    const okHtml = (!kHtml && !lHtml)
+                        ? `<span class="inline-flex items-center text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-lg font-semibold">✓ Tepat mengikut SPI/KP2027</span>`
+                        : '';
+                    return `<div class="flex flex-wrap items-center gap-1.5 py-1 border-b border-slate-100 last:border-b-0">
+                        <span class="font-extrabold text-xs text-slate-800 w-20 shrink-0">${item.clsName}:</span>
+                        ${kHtml}${lHtml}${okHtml}
+                    </div>`;
+                }).join('');
+
+                const diff = Math.round((builtBlocks - requiredBlocks) * 10) / 10;
+                const diffText = diff >= 0 ? `+${diff}` : `${diff}`;
+                const diffBadge = diff >= 0
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                    : 'bg-amber-100 text-amber-800 border-amber-200';
+                const currBadge = grp.curriculumBadge === 'KP2027'
+                    ? 'bg-indigo-100 text-indigo-800'
+                    : 'bg-emerald-100 text-emerald-800';
+
+                return `<tr class="border-b border-slate-200 last:border-b-0 text-xs sm:text-sm align-top">
+                    <td class="py-3 px-4 font-bold text-slate-900">${grp.name}</td>
+                    <td class="py-3 px-4"><span class="${currBadge} text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${grp.curriculumBadge}</span></td>
+                    <td class="py-3 px-4 text-center font-bold text-slate-800">${requiredBlocks}</td>
+                    <td class="py-3 px-4">
+                        <div class="font-semibold text-slate-800 mb-1.5">${sessionPrefix} &ndash; ${grp.name}</div>
+                        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-2 space-y-0.5">${detailBadgesHtml}</div>
+                    </td>
+                    <td class="py-3 px-4 text-center font-extrabold text-slate-900">${builtBlocks}</td>
+                    <td class="py-3 px-4 text-center"><span class="inline-block border ${diffBadge} text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${diffText}</span></td>
+                </tr>`;
+            }).join('');
+
+            box.innerHTML = `
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 uppercase tracking-tight">${s.schoolName} (${s.schoolCode})</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Blok Jadual Waktu ${s.schoolYear} &middot; ${schoolTypeLabel} &middot; ${sessionLabel} &middot; Minggu akademik: ${effWeeks} &middot; 1 blok = ${blockMin} minit
+                        </p>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100/90 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                                    <th class="py-2.5 px-4">KUMPULAN MURID</th>
+                                    <th class="py-2.5 px-4">KURIKULUM</th>
+                                    <th class="py-2.5 px-4 text-center">BLOK DIPERLUKAN</th>
+                                    <th class="py-2.5 px-4">JADUAL BLOK</th>
+                                    <th class="py-2.5 px-4 text-center">BLOK DIBINA</th>
+                                    <th class="py-2.5 px-4 text-center">+/-</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
         }
 
         function runSmartGenerator(silent = false) {
@@ -2834,18 +2971,15 @@
                 DAYS.forEach(d => { newSchedule[cls.id][d] = new Array(12).fill(null); });
             });
 
-            // Helper: Check teacher availability, maxPeriods cap, special room conflict, and consecutive limit
-            const canPlace = (cls, day, slotIdx, t1, t2, subjObj, ignoreMaxCap = false) => {
+            const canPlace = (cls, day, slotIdx, t1, t2, subjObj, ignoreMaxCap = false, ignoreRoom = false) => {
                 const ses = (appState.settings?.sessionCount === '2' && cls.session === 'petang') ? 'petang' : 'pagi';
                 if (newSchedule[cls.id][day][slotIdx] !== null) return false;
                 if (t1 && teacherBusy[day][ses][slotIdx].has(t1)) return false;
                 if (t2 && teacherBusy[day][ses][slotIdx].has(t2)) return false;
 
-                // Enforce Special Room constraint (Tab: Subjek)
                 const roomName = subjObj?.room || '';
-                if (roomName && roomBusy[day][ses][slotIdx].has(roomName)) return false;
+                if (!ignoreRoom && roomName && roomBusy[day][ses][slotIdx].has(roomName)) return false;
 
-                // Enforce Teacher Max Periods limit (Tab: Guru & Blok Khas)
                 if (!ignoreMaxCap) {
                     if (t1) {
                         const t1Obj = appState.teachers.find(x => x.id === t1);
@@ -2875,7 +3009,26 @@
                 }
             };
 
-            // Pass 0: Lock fixed Perhimpunan (Isnin M1), Program Yassin (Jumaat M1),
+            const removeItem = (cls, day, slotIdx) => {
+                const ses = (appState.settings?.sessionCount === '2' && cls.session === 'petang') ? 'petang' : 'pagi';
+                const item = newSchedule[cls.id][day][slotIdx];
+                if (!item) return;
+                if (item.teacherId) {
+                    teacherBusy[day][ses][slotIdx].delete(item.teacherId);
+                    if (item.type !== 'suggested') teacherAssignedCount[item.teacherId] = Math.max(0, (teacherAssignedCount[item.teacherId] || 1) - 1);
+                }
+                if (item.teacher2Id) {
+                    teacherBusy[day][ses][slotIdx].delete(item.teacher2Id);
+                    if (item.type !== 'suggested') teacherAssignedCount[item.teacher2Id] = Math.max(0, (teacherAssignedCount[item.teacher2Id] || 1) - 1);
+                }
+                if (item.subjectId) {
+                    const subjObj = appState.subjects.find(s => s.id === item.subjectId);
+                    if (subjObj?.room) roomBusy[day][ses][slotIdx].delete(subjObj.room);
+                }
+                newSchedule[cls.id][day][slotIdx] = null;
+            };
+
+            // Pass 0: Lock fixed Perhimpunan (Isnin M1),
             // and Tahap 2 (Tahun 4, 5 & 6) 1M1S (Selasa M1-M2) & Unit Beruniform / Koko (Rabu M1-M2)
             appState.classes.forEach(cls => {
                 const slots = getTimeSlots(cls.level, cls.session || 'pagi');
@@ -2885,30 +3038,28 @@
 
                 if (m1) {
                     newSchedule[cls.id]['ISNIN'][m1.index] = {
-                        type: 'suggested', subjectId: '', suggestedCode: 'PERHIMPUNAN', suggestedLabel: 'Perhimpunan Rasmi Mingguan', teacherId: ctId, teacher2Id: ''
-                    };
-                    newSchedule[cls.id]['JUMAAT'][m1.index] = {
-                        type: 'suggested', subjectId: '', suggestedCode: 'PROGRAM YASSIN', suggestedLabel: 'Program Bacaan Yassin Mingguan', teacherId: ctId, teacher2Id: ''
+                        type: 'suggested', subjectId: '', suggestedCode: 'PERHIMPUNAN', suggestedLabel: 'Perhimpunan Rasmi Mingguan', teacherId: ctId, teacher2Id: '', locked: true
                     };
                 }
 
                 if (cls.level === 'tahap2' && m1 && m2) {
                     newSchedule[cls.id]['SELASA'][m1.index] = {
-                        type: 'suggested', subjectId: '', suggestedCode: '1M1S', suggestedLabel: '1 Murid 1 Sukan (1M1S)', teacherId: ctId, teacher2Id: ''
+                        type: 'suggested', subjectId: '', suggestedCode: '1M1S', suggestedLabel: '1 Murid 1 Sukan (1M1S)', teacherId: ctId, teacher2Id: '', locked: true
                     };
                     newSchedule[cls.id]['SELASA'][m2.index] = {
-                        type: 'suggested', subjectId: '', suggestedCode: '1M1S', suggestedLabel: '1 Murid 1 Sukan (1M1S)', teacherId: ctId, teacher2Id: ''
+                        type: 'suggested', subjectId: '', suggestedCode: '1M1S', suggestedLabel: '1 Murid 1 Sukan (1M1S)', teacherId: ctId, teacher2Id: '', locked: true
                     };
                     newSchedule[cls.id]['RABU'][m1.index] = {
-                        type: 'suggested', subjectId: '', suggestedCode: 'UNIT BERUNIFORM', suggestedLabel: 'Unit Beruniform / Kokurikulum', teacherId: ctId, teacher2Id: ''
+                        type: 'suggested', subjectId: '', suggestedCode: 'UNIT BERUNIFORM', suggestedLabel: 'Unit Beruniform / Kokurikulum', teacherId: ctId, teacher2Id: '', locked: true
                     };
                     newSchedule[cls.id]['RABU'][m2.index] = {
-                        type: 'suggested', subjectId: '', suggestedCode: 'UNIT BERUNIFORM', suggestedLabel: 'Unit Beruniform / Kokurikulum', teacherId: ctId, teacher2Id: ''
+                        type: 'suggested', subjectId: '', suggestedCode: 'UNIT BERUNIFORM', suggestedLabel: 'Unit Beruniform / Kokurikulum', teacherId: ctId, teacher2Id: '', locked: true
                     };
                 }
             });
 
-            // Pass 1: Place before_recess subjects (e.g., PJ) strictly before recess
+            // Pass 1: Place before_recess subjects (e.g., PJ) strictly before recess AND on days other than ISNIN & JUMAAT (SELASA, RABU, KHAMIS)
+            const pjAllowedDays = DAYS.filter(d => d !== 'ISNIN' && d !== 'JUMAAT');
             appState.classes.forEach(cls => {
                 const slots = getTimeSlots(cls.level, cls.session || 'pagi');
                 const recessSlot = slots.find(s => s.type === 'recess');
@@ -2922,20 +3073,47 @@
                 pjAllocs.forEach(alloc => {
                     const subj = appState.subjects.find(s => s.id === alloc.subjectId);
                     let rem = Number(alloc.periods) || 0;
-                    for (const day of DAYS) {
-                        if (rem <= 0) break;
-                        const upperBoundIdx = cls.level === 'tahun1' ? Math.max(1, maxPreRecessIdx - 2) : maxPreRecessIdx;
-                        const beforeRecessSlots = slots.filter(sl => sl.type === 'period' && sl.periodNum >= 2 && sl.index <= upperBoundIdx && isSlotActiveForClass(cls, day, sl));
-                        for (const sl of beforeRecessSlots) {
+                    const upperBoundIdx = cls.level === 'tahun1' ? Math.max(1, maxPreRecessIdx - 2) : maxPreRecessIdx;
+                    const beforeRecessSlots = slots.filter(sl => sl.type === 'period' && sl.periodNum >= 2 && sl.index <= upperBoundIdx);
+
+                    for (let pass = 0; pass < 3 && rem > 0; pass++) {
+                        const ignoreCap = pass >= 1;
+                        const ignoreRoom = pass >= 2;
+                        for (const day of pjAllowedDays) {
                             if (rem <= 0) break;
-                            if (canPlace(cls, day, sl.index, alloc.teacherId, alloc.teacher2Id, subj, false)) {
-                                placeItem(cls, day, sl.index, {
-                                    subjectId: alloc.subjectId,
-                                    teacherId: alloc.teacherId,
-                                    teacher2Id: alloc.teacher2Id || ''
-                                }, subj);
-                                rem--;
-                                break;
+                            const alreadyOnDay = newSchedule[cls.id][day].filter(c => c && c.subjectId === alloc.subjectId).length;
+                            if (alreadyOnDay >= 1 && pass < 2) continue;
+
+                            for (const sl of beforeRecessSlots) {
+                                if (rem <= 0) break;
+                                if (!isSlotActiveForClass(cls, day, sl)) continue;
+                                if (canPlace(cls, day, sl.index, alloc.teacherId, alloc.teacher2Id, subj, ignoreCap, ignoreRoom)) {
+                                    placeItem(cls, day, sl.index, {
+                                        subjectId: alloc.subjectId,
+                                        teacherId: alloc.teacherId,
+                                        teacher2Id: alloc.teacher2Id || ''
+                                    }, subj);
+                                    rem--;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    // Fallback: still keep before recess on Selasa–Khamis (including M1 if Tahap 1)
+                    if (rem > 0) {
+                        for (const day of pjAllowedDays) {
+                            if (rem <= 0) break;
+                            for (const sl of slots) {
+                                if (rem <= 0) break;
+                                if (sl.type !== 'period' || sl.index > maxPreRecessIdx || !isSlotActiveForClass(cls, day, sl)) continue;
+                                if (canPlace(cls, day, sl.index, alloc.teacherId, alloc.teacher2Id, subj, true, true)) {
+                                    placeItem(cls, day, sl.index, {
+                                        subjectId: alloc.subjectId,
+                                        teacherId: alloc.teacherId,
+                                        teacher2Id: alloc.teacher2Id || ''
+                                    }, subj);
+                                    rem--;
+                                }
                             }
                         }
                     }
@@ -2965,9 +3143,9 @@
 
                     for (const alloc of candidates) {
                         const subj = appState.subjects.find(s => s.id === alloc.subjectId);
-                        if (canPlace(cls, day, pre1.index, alloc.teacherId, alloc.teacher2Id, subj, false) &&
-                            canPlace(cls, day, pre2.index, alloc.teacherId, alloc.teacher2Id, subj, false)) {
-                            const obj = { subjectId: alloc.subjectId, teacherId: alloc.teacherId, teacher2Id: alloc.teacher2Id || '', hasPK15: true };
+                        if (canPlace(cls, day, pre1.index, alloc.teacherId, alloc.teacher2Id, subj, false, false) &&
+                            canPlace(cls, day, pre2.index, alloc.teacherId, alloc.teacher2Id, subj, false, false)) {
+                            const obj = { subjectId: alloc.subjectId, teacherId: alloc.teacherId, teacher2Id: alloc.teacher2Id || '', hasPK15: true, locked: true };
                             placeItem(cls, day, pre1.index, obj, subj);
                             placeItem(cls, day, pre2.index, { ...obj }, subj);
                             tahun1PlacedCounts[cls.id][alloc.subjectId] = (tahun1PlacedCounts[cls.id][alloc.subjectId] || 0) + 2;
@@ -2977,35 +3155,58 @@
                 });
             });
 
-            // Pass 2: Place double periods (Tahun 1 & Tahun 2 1-hour blocks + double_period subjects) and single periods
-            appState.classes.forEach(cls => {
+            // Pass 2: Place constrained subjects first (Co-Teaching & Special Rooms), then Double & Single periods
+            const getPlacedCount = (clsId, subjId) => {
+                let cnt = 0;
+                DAYS.forEach(d => {
+                    (newSchedule[clsId][d] || []).forEach(c => {
+                        if (c && c.subjectId === subjId) cnt++;
+                    });
+                });
+                return cnt;
+            };
+
+            const sortedClasses = [...appState.classes].sort((a, b) => {
+                const aScore = a.allocations.filter(x => x.teacher2Id).length;
+                const bScore = b.allocations.filter(x => x.teacher2Id).length;
+                return bScore - aScore;
+            });
+
+            sortedClasses.forEach(cls => {
                 const slots = getTimeSlots(cls.level, cls.session || 'pagi');
                 const isT1orT2 = cls.name.startsWith('1 ') || cls.name.startsWith('2 ');
 
-                cls.allocations.forEach(alloc => {
+                const sortedAllocs = [...cls.allocations].sort((a, b) => {
+                    const sa = appState.subjects.find(s => s.id === a.subjectId);
+                    const sb = appState.subjects.find(s => s.id === b.subjectId);
+                    const scoreA = (a.teacher2Id ? 100 : 0) + (sa?.room ? 40 : 0) + (Number(a.periods) || 0);
+                    const scoreB = (b.teacher2Id ? 100 : 0) + (sb?.room ? 40 : 0) + (Number(b.periods) || 0);
+                    return scoreB - scoreA;
+                });
+
+                sortedAllocs.forEach(alloc => {
                     const subj = appState.subjects.find(s => s.id === alloc.subjectId);
-                    if (!subj || subj.rule === 'before_recess') return;
-                    const alreadyReserved = tahun1PlacedCounts[cls.id]?.[alloc.subjectId] || 0;
-                    let rem = Math.max(0, (Number(alloc.periods) || 0) - alreadyReserved);
+                    if (!subj) return;
+                    let rem = Math.max(0, (Number(alloc.periods) || 0) - getPlacedCount(cls.id, alloc.subjectId));
                     if (rem <= 0) return;
 
                     const preferDouble = isT1orT2 || subj.rule === 'double_period';
                     if (preferDouble) {
-                        for (let pass = 0; pass < 4 && rem >= 2; pass++) {
+                        for (let pass = 0; pass < 5 && rem >= 2; pass++) {
                             const ignoreCap = pass >= 3;
+                            const ignoreRoom = pass >= 4;
                             for (const day of DAYS) {
                                 if (rem < 2) break;
                                 const alreadyOnDay = newSchedule[cls.id][day].filter(c => c && c.subjectId === alloc.subjectId).length;
-                                if (alreadyOnDay >= 2 && pass < 2) continue;
+                                if (alreadyOnDay >= 2 && pass < 3) continue;
 
                                 for (let i = 0; i < slots.length - 1; i++) {
                                     const s1 = slots[i];
                                     const s2 = slots[i + 1];
                                     if (s1.type !== 'period' || s2.type !== 'period') continue;
-                                    if (s1.periodNum === 1) continue;
                                     if (!isSlotActiveForClass(cls, day, s1) || !isSlotActiveForClass(cls, day, s2)) continue;
-                                    if (canPlace(cls, day, s1.index, alloc.teacherId, alloc.teacher2Id, subj, ignoreCap) &&
-                                        canPlace(cls, day, s2.index, alloc.teacherId, alloc.teacher2Id, subj, ignoreCap)) {
+                                    if (canPlace(cls, day, s1.index, alloc.teacherId, alloc.teacher2Id, subj, ignoreCap, ignoreRoom) &&
+                                        canPlace(cls, day, s2.index, alloc.teacherId, alloc.teacher2Id, subj, ignoreCap, ignoreRoom)) {
                                         const obj = { subjectId: alloc.subjectId, teacherId: alloc.teacherId, teacher2Id: alloc.teacher2Id || '' };
                                         placeItem(cls, day, s1.index, obj, subj);
                                         placeItem(cls, day, s2.index, { ...obj }, subj);
@@ -3017,15 +3218,19 @@
                         }
                     }
 
-                    for (let attempt = 0; attempt < 6 && rem > 0; attempt++) {
-                        const ignoreCap = attempt >= 4;
+                    for (let pass = 0; pass < 4 && rem > 0; pass++) {
+                        const ignoreCap = pass >= 2;
+                        const ignoreRoom = pass >= 3;
                         for (const day of DAYS) {
                             if (rem <= 0) break;
+                            const alreadyOnDay = newSchedule[cls.id][day].filter(c => c && c.subjectId === alloc.subjectId).length;
+                            if (alreadyOnDay >= 2 && pass < 2) continue;
+
                             for (const sl of slots) {
                                 if (rem <= 0) break;
-                                if (sl.type !== 'period' || sl.periodNum === 1) continue;
+                                if (sl.type !== 'period') continue;
                                 if (!isSlotActiveForClass(cls, day, sl)) continue;
-                                if (canPlace(cls, day, sl.index, alloc.teacherId, alloc.teacher2Id, subj, ignoreCap)) {
+                                if (canPlace(cls, day, sl.index, alloc.teacherId, alloc.teacher2Id, subj, ignoreCap, ignoreRoom)) {
                                     placeItem(cls, day, sl.index, {
                                         subjectId: alloc.subjectId,
                                         teacherId: alloc.teacherId,
@@ -3040,37 +3245,133 @@
                 });
             });
 
-            // Pass 3: Fill remaining empty active class slots with Weekly Suggestions (Tab: Kelas & Agihan)
-            const weightedSuggestions = [];
-            (appState.weeklySuggestions || []).forEach(sg => {
-                const count = Math.max(0, Number(sg.blocks) || 0);
-                for (let k = 0; k < count; k++) weightedSuggestions.push(sg);
-            });
-
-            appState.classes.forEach((cls, cIdx) => {
+            // Pass 2.5: 2-Step Swap Repair for any remaining unplaced class allocations
+            appState.classes.forEach(cls => {
                 const slots = getTimeSlots(cls.level, cls.session || 'pagi');
-                let sugCursor = cIdx;
-                DAYS.forEach(day => {
-                    slots.forEach(sl => {
-                        if (sl.type !== 'period' || sl.periodNum === 1) return;
-                        if (!isSlotActiveForClass(cls, day, sl)) return;
-                        if (newSchedule[cls.id][day][sl.index] === null) {
-                            if (weightedSuggestions.length > 0) {
-                                const chosen = weightedSuggestions[sugCursor % weightedSuggestions.length];
-                                sugCursor++;
-                                newSchedule[cls.id][day][sl.index] = {
-                                    type: 'suggested',
-                                    subjectId: '',
-                                    suggestedCode: chosen.code,
-                                    suggestedLabel: chosen.name,
-                                    teacherId: cls.classTeacherId || appState.teachers[0]?.id || '',
-                                    teacher2Id: ''
-                                };
-                            } else {
-                                newSchedule[cls.id][day][sl.index] = getSuggestedFillerForSlot(cls, day, sl.index, sl, newSchedule[cls.id][day]);
+                cls.allocations.forEach(alloc => {
+                    const subj = appState.subjects.find(s => s.id === alloc.subjectId);
+                    if (!subj) return;
+                    const req = Number(alloc.periods) || 0;
+                    let placed = 0;
+                    DAYS.forEach(d => {
+                        newSchedule[cls.id][d].forEach(c => {
+                            if (c && c.subjectId === alloc.subjectId) placed++;
+                        });
+                    });
+                    let rem = req - placed;
+                    if (rem <= 0) return;
+
+                    // Try direct placement across all active slots first
+                    for (const day of DAYS) {
+                        if (rem <= 0) break;
+                        if (subj.rule === 'before_recess' && (day === 'ISNIN' || day === 'JUMAAT')) continue;
+                        for (const sl of slots) {
+                            if (rem <= 0) break;
+                            if (sl.type !== 'period') continue;
+                            if (!isSlotActiveForClass(cls, day, sl)) continue;
+                            if (subj.rule === 'before_recess') {
+                                const recIdx = slots.findIndex(x => x.type === 'recess');
+                                if (recIdx !== -1 && sl.index > recIdx) continue;
+                            }
+                            if (canPlace(cls, day, sl.index, alloc.teacherId, alloc.teacher2Id, subj, true, true)) {
+                                placeItem(cls, day, sl.index, {
+                                    subjectId: alloc.subjectId,
+                                    teacherId: alloc.teacherId,
+                                    teacher2Id: alloc.teacher2Id || ''
+                                }, subj);
+                                rem--;
                             }
                         }
-                    });
+                    }
+
+                    // Try 2-step swap with an existing movable slot in the same class
+                    for (const dayA of DAYS) {
+                        if (rem <= 0) break;
+                        if (subj.rule === 'before_recess' && (dayA === 'ISNIN' || dayA === 'JUMAAT')) continue;
+                        for (const slA of slots) {
+                            if (rem <= 0) break;
+                            if (slA.type !== 'period') continue;
+                            if (!isSlotActiveForClass(cls, dayA, slA)) continue;
+                            if (subj.rule === 'before_recess') {
+                                const recIdx = slots.findIndex(x => x.type === 'recess');
+                                if (recIdx !== -1 && slA.index > recIdx) continue;
+                            }
+                            const existing = newSchedule[cls.id][dayA][slA.index];
+                            if (!existing || existing.type === 'suggested' || existing.hasPK15) continue;
+                            const exSubj = appState.subjects.find(s => s.id === existing.subjectId);
+                            if (!exSubj || exSubj.rule === 'before_recess') continue;
+
+                            const ses = (appState.settings?.sessionCount === '2' && cls.session === 'petang') ? 'petang' : 'pagi';
+                            const t1Free = !alloc.teacherId || !teacherBusy[dayA][ses][slA.index].has(alloc.teacherId);
+                            const t2Free = !alloc.teacher2Id || !teacherBusy[dayA][ses][slA.index].has(alloc.teacher2Id);
+                            const roomFree = !subj.room || !roomBusy[dayA][ses][slA.index].has(subj.room);
+                            if (!t1Free || !t2Free || !roomFree) continue;
+
+                            // Find an empty slot (dayB, slB) where `existing` can move
+                            let moved = false;
+                            for (const dayB of DAYS) {
+                                if (moved) break;
+                                for (const slB of slots) {
+                                    if (slB.type !== 'period') continue;
+                                    if (!isSlotActiveForClass(cls, dayB, slB)) continue;
+                                    if (canPlace(cls, dayB, slB.index, existing.teacherId, existing.teacher2Id, exSubj, true, true)) {
+                                        removeItem(cls, dayA, slA.index);
+                                        placeItem(cls, dayB, slB.index, existing, exSubj);
+                                        placeItem(cls, dayA, slA.index, {
+                                            subjectId: alloc.subjectId,
+                                            teacherId: alloc.teacherId,
+                                            teacher2Id: alloc.teacher2Id || ''
+                                        }, subj);
+                                        rem--;
+                                        moved = true;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Pass 3: Padatkan slot ke waktu awal supaya sebarang lebihan/kekurangan slot kosong sentiasa berada di AKHIR WAKTU
+            appState.classes.forEach(cls => {
+                const slots = getTimeSlots(cls.level, cls.session || 'pagi');
+                const recessIdx = slots.findIndex(s => s.type === 'recess');
+                DAYS.forEach(day => {
+                    const activePeriodSlots = slots.filter(sl => sl.type === 'period' && isSlotActiveForClass(cls, day, sl));
+                    for (let targetPos = 0; targetPos < activePeriodSlots.length; targetPos++) {
+                        const targetSl = activePeriodSlots[targetPos];
+                        if (newSchedule[cls.id][day][targetSl.index] !== null) continue;
+
+                        // Cari item boleh alih di slot lebih lewat pada hari yang sama untuk ditarik ke hadapan
+                        for (let srcPos = targetPos + 1; srcPos < activePeriodSlots.length; srcPos++) {
+                            const srcSl = activePeriodSlots[srcPos];
+                            const candidate = newSchedule[cls.id][day][srcSl.index];
+                            if (!candidate || candidate.locked || candidate.hasPK15 || candidate.type === 'suggested') continue;
+
+                            const candSubj = appState.subjects.find(s => s.id === candidate.subjectId);
+                            if (!candSubj) continue;
+                            if (candSubj.rule === 'before_recess' && recessIdx !== -1 && targetSl.index > recessIdx) continue;
+
+                            // Elak memecahkan pasangan blok berkembar (1 jam) yang sudah bersebelahan
+                            const prevSl = activePeriodSlots[srcPos - 1];
+                            const nextSl = activePeriodSlots[srcPos + 1];
+                            const prevItem = prevSl ? newSchedule[cls.id][day][prevSl.index] : null;
+                            const nextItem = nextSl ? newSchedule[cls.id][day][nextSl.index] : null;
+                            const isPartOfDouble =
+                                (prevItem && prevItem.subjectId === candidate.subjectId && prevItem.teacherId === candidate.teacherId) ||
+                                (nextItem && nextItem.subjectId === candidate.subjectId && nextItem.teacherId === candidate.teacherId);
+                            if (isPartOfDouble) continue;
+
+                            removeItem(cls, day, srcSl.index);
+                            if (canPlace(cls, day, targetSl.index, candidate.teacherId, candidate.teacher2Id, candSubj, true, false)) {
+                                placeItem(cls, day, targetSl.index, candidate, candSubj);
+                                break;
+                            } else {
+                                placeItem(cls, day, srcSl.index, candidate, candSubj);
+                            }
+                        }
+                    }
                 });
             });
 
@@ -3080,7 +3381,7 @@
                 saveState();
                 renderTimetable();
                 updateDashboardStats();
-                showToast('Jadual waktu berjaya dijana berdasarkan semua penetapan Guru, Subjek, Kelas & Tetapan Admin!', 'success');
+                showToast('Jadual dijana mengikut blok SPI/KP2027 setiap tahun — baki lebihan/kekurangan dikosongkan di akhir waktu.', 'success');
             }
         }
 
@@ -3679,7 +3980,6 @@
 
         function renderClassesTab() {
             renderStudentGroupsSection();
-            renderWeeklySuggestionsSection();
 
             const grid = document.getElementById('classes-grid');
             if (!grid) return;
@@ -3976,81 +4276,12 @@
                 });
             });
 
+            runSmartGenerator(true);
+            bumpScheduleVersion();
             saveState();
             renderClassesTab();
-            showToast(`Perubahan blok ${grp.name} berjaya disimpan & diterapkan ke kelas berkaitan!`, 'success');
-        }
-
-        function renderWeeklySuggestionsSection() {
-            const list = document.getElementById('weekly-suggestions-list');
-            if (!list) return;
-            list.innerHTML = (appState.weeklySuggestions || []).map((sg, idx) => `
-                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-2 text-xs">
-                    <div class="min-w-0">
-                        <div class="font-extrabold text-amber-950 truncate">${sg.code}</div>
-                        <div class="text-[10px] text-slate-600 truncate">${sg.name}</div>
-                    </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="adjustWeeklySuggestionBlocks(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-amber-300 font-extrabold text-slate-800">-</button>
-                        <span class="w-6 text-center font-extrabold text-slate-900">${sg.blocks}</span>
-                        <button type="button" onclick="adjustWeeklySuggestionBlocks(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white border border-amber-300 font-extrabold text-slate-800">+</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function adjustWeeklySuggestionBlocks(idx, delta) {
-            const sg = appState.weeklySuggestions?.[idx];
-            if (!sg) return;
-            sg.blocks = Math.max(0, (Number(sg.blocks) || 0) + delta);
-            saveState();
-            renderWeeklySuggestionsSection();
-        }
-
-        function addWeeklySuggestionItem() {
-            document.getElementById('sug-code-input').value = '';
-            document.getElementById('sug-name-input').value = '';
-            document.getElementById('sug-blocks-input').value = '2';
-            const modal = document.getElementById('suggestion-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function saveWeeklySuggestionModal() {
-            const code = (document.getElementById('sug-code-input').value || '').trim().toUpperCase();
-            const name = (document.getElementById('sug-name-input').value || code).trim();
-            const blocks = Math.max(0, Number(document.getElementById('sug-blocks-input').value) || 0);
-            if (!code) {
-                showToast('Sila masukkan kod ringkas cadangan blok.', 'error');
-                return;
-            }
-            appState.weeklySuggestions.push({ id: 'sug_' + Date.now(), code, name, blocks });
-            saveState();
-            closeModal('suggestion-modal');
-            renderWeeklySuggestionsSection();
-            refillAllClassTimetablesWithSuggestions();
-        }
-
-        function refillAllClassTimetablesWithSuggestions() {
-            appState.classes.forEach(cls => {
-                const slots = getTimeSlots(cls.level, cls.session || 'pagi');
-                DAYS.forEach(day => {
-                    if (!appState.schedule[cls.id]) appState.schedule[cls.id] = {};
-                    if (!appState.schedule[cls.id][day]) appState.schedule[cls.id][day] = new Array(12).fill(null);
-                    slots.forEach(sl => {
-                        if (sl.type !== 'period') return;
-                        if (day === 'ISNIN' && sl.periodNum === 1) return;
-                        if (!isSlotActiveForClass(cls, day, sl)) return;
-                        const cur = appState.schedule[cls.id][day][sl.index];
-                        if (!cur || cur.type === 'suggested') {
-                            appState.schedule[cls.id][day][sl.index] = getSuggestedFillerForSlot(cls, day, sl.index, sl, appState.schedule[cls.id][day]);
-                        }
-                    });
-                });
-            });
-            saveState();
-            if (currentTab === 'timetable') renderTimetable();
-            showToast('Semua baki petak kosong jadual kelas telah dipenuhkan dengan cadangan mingguan.', 'success');
+            updateDashboardStats();
+            showToast(`Perubahan blok ${grp.name} disimpan & jadual waktu dijana semula secara automatik!`, 'success');
         }
 
         function openClassModal(classId = '') {
@@ -4121,10 +4352,14 @@
                 appState.classes.push({ id: 'c_' + Date.now(), name, session, level, classTeacherId, allocations });
             }
 
+            runSmartGenerator(true);
+            bumpScheduleVersion();
             saveState();
             closeModal('class-modal');
             renderClassesTab();
-            showToast('Tetapan kelas & agihan berjaya disimpan.', 'success');
+            populateTimetableSelector();
+            updateDashboardStats();
+            showToast('Tetapan kelas & agihan disimpan — jadual kelas dan induk harian dijana penuh secara automatik!', 'success');
         }
 
         function downloadAllocationTemplateCSV() {
