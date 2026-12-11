@@ -120,7 +120,6 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between py-3 gap-3">
                 <div class="flex items-center gap-3.5">
-                    <!-- Logo SCHEDULIX (Kalendar Sian + Tanda Semak Emas + Jam Biru-Ungu) -->
                     <!-- Logo SCHEDULIX (Kalendar Biru + Jam Emas + Huruf IX Emas) -->
                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#071f4e] via-[#0c327a] to-[#082052] flex items-center justify-center shadow-md border border-amber-400/50 shrink-0 p-1">
                         <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -382,7 +381,7 @@
                         </div>
                         <h4 class="font-bold text-slate-900 text-sm mb-1.5">Blok Asing Pembentukan Karakter (15 Minit)</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Disediakan sebagai <strong>blok berasingan 15 minit (0.5 blok)</strong> pada jam <strong>9:00–9:15 pagi</strong> diikuti <strong>Rehat 9:15–9:30</strong> setiap hari Isnin–Jumaat bagi <strong>Tahun 1</strong> (46.5 blok/minggu).
+                            Disediakan sebagai <strong>blok berasingan 15 minit (0.5 blok)</strong> sebelum waktu rehat setiap hari Isnin–Jumaat bagi <strong>Tahun 1</strong> (46.5 blok/minggu).
                         </p>
                     </div>
 
@@ -393,7 +392,7 @@
                         </div>
                         <h4 class="font-bold text-slate-900 text-sm mb-1.5">Perhimpunan, 1M1S (Selasa) &amp; Koko (Rabu)</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Perhimpunan ditetapkan pada <strong>Isnin (7:30–8:00)</strong>, manakala bagi <strong>Tahun 4–6</strong>: <strong>1M1S</strong> pada <strong>Selasa M1–M2 (7:30–8:30)</strong> dan <strong>KOKO</strong> diasingkan pada <strong>Rabu M1–M2 (7:30–8:30)</strong>.
+                            Perhimpunan ditetapkan pada <strong>Isnin M1</strong>, manakala bagi <strong>Tahun 4–6</strong>: <strong>1M1S</strong> pada <strong>Selasa M1–M2 (7:30–8:30)</strong> dan <strong>KOKO</strong> diasingkan pada <strong>Rabu M1–M2 (7:30–8:30)</strong>.
                         </p>
                     </div>
 
@@ -695,6 +694,9 @@
                         <p class="text-xs text-slate-500">Kemas kini maklumat rasmi sekolah, kata laluan Mod Admin, tempoh blok, dan minggu akademik.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="applyOneSessionReferenceTemplate()" class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
+                            Guna Rujukan 1 Sesi (2027)
+                        </button>
                         <button onclick="applyTwoSessionReferenceTemplate()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
                             Guna Rujukan 2 Sesi (2027)
                         </button>
@@ -978,7 +980,7 @@
                                     <strong>M1–M5</strong> (7:30–10:00) &rarr; <span class="bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded">REHAT 30m (10:00–10:30)</span> &rarr; <strong>M6–M11</strong> (10:30–1:30).
                                 </td>
                                 <td class="py-3 px-3.5 font-semibold text-slate-800">Isnin–Khamis: <strong>1:30 ptg</strong><br>Jumaat: <strong>12:00 tgh</strong></td>
-                                <td class="py-3 px-3.5 text-center font-extrabold text-blue-900">53 Blok<br><span class="text-[10px] font-normal text-slate-500">(48 PdP + 1 Per + 2 1M1S + 2 KOKO)</span></td>
+                                <td class="py-3 px-3.5 text-center font-extrabold text-blue-900">52 Blok<br><span class="text-[10px] font-normal text-slate-500">(47 PdP + 1 Per + 2 1M1S + 2 KOKO)</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -1071,82 +1073,163 @@
                 </div>
             </div>
 
-            <!-- Seksyen 5: Jadual Rujukan Sekolah 2 Sesi (2027) -->
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <!-- Seksyen 5: Jadual Rujukan Sekolah 1 Sesi & 2 Sesi (2027) -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
                         <span class="w-8 h-8 rounded-xl bg-[#0b2447] text-amber-400 font-extrabold text-sm flex items-center justify-center">5</span>
                         <div>
-                            <h3 class="text-base font-extrabold text-slate-900">Jadual Rujukan Sekolah Kebangsaan (SK) 2 Sesi — 2027</h3>
-                            <p class="text-xs text-slate-500">Rujukan rasmi struktur masa Sesi Pagi (Tahun 4–6) dan Sesi Petang (Tahun 1 &amp; Tahun 2–3) • 1 Blok = 30 Minit.</p>
+                            <h3 class="text-base font-extrabold text-slate-900">Jadual Rujukan Sekolah Kebangsaan (SK) Mod 1 Sesi &amp; 2 Sesi — 2027</h3>
+                            <p class="text-xs text-slate-500">Perbandingan lengkap struktur masa bagi sekolah 1 Sesi (Semua Pagi) dan sekolah 2 Sesi (Sesi Pagi &amp; Petang) • 1 Blok = 30 Minit.</p>
                         </div>
                     </div>
-                    <span class="bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full">
-                        Mod 2 Sesi • Thn 1 (46.5) • Thn 2–3 (44) • Thn 4–6 (52)
-                    </span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="bg-blue-100 text-blue-950 border border-blue-300 text-[11px] font-extrabold px-3 py-1 rounded-full">
+                            Mod 1 Sesi • Semua Pagi
+                        </span>
+                        <span class="bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full">
+                            Mod 2 Sesi • Pagi &amp; Petang
+                        </span>
+                    </div>
                 </div>
 
-                <!-- Ringkasan Kumpulan Murid 2 Sesi -->
-                <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead>
-                            <tr class="bg-slate-100 border-b border-slate-200 text-[10px] font-extrabold uppercase text-slate-700">
-                                <th class="py-2 px-3">KUMPULAN MURID</th>
-                                <th class="py-2 px-3">KURIKULUM</th>
-                                <th class="py-2 px-3 text-center">BLOK DIPERLUKAN</th>
-                                <th class="py-2 px-3">JADUAL BLOK</th>
-                                <th class="py-2 px-3 text-center">BLOK DIBINA</th>
-                                <th class="py-2 px-3 text-center">+/-</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200">
-                            <tr>
-                                <td class="py-2 px-3 font-extrabold text-slate-900">Tahun 1 PETANG</td>
-                                <td class="py-2 px-3"><span class="font-extrabold text-indigo-700">KP2027</span></td>
-                                <td class="py-2 px-3 text-center font-bold">46.5</td>
-                                <td class="py-2 px-3 text-slate-600">Sesi Petang – Tahun 1</td>
-                                <td class="py-2 px-3 text-center font-extrabold">46.5</td>
-                                <td class="py-2 px-3 text-center font-extrabold text-emerald-600">+0</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2 px-3 font-extrabold text-slate-900">Tahun 2–3 PETANG</td>
-                                <td class="py-2 px-3"><span class="font-extrabold text-emerald-700">KSSR</span></td>
-                                <td class="py-2 px-3 text-center font-bold">44</td>
-                                <td class="py-2 px-3 text-slate-600">Sesi Petang – Tahun 2–3</td>
-                                <td class="py-2 px-3 text-center font-extrabold">44</td>
-                                <td class="py-2 px-3 text-center font-extrabold text-emerald-600">+0</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2 px-3 font-extrabold text-slate-900">Tahun 4–6 PAGI</td>
-                                <td class="py-2 px-3"><span class="font-extrabold text-emerald-700">KSSR</span></td>
-                                <td class="py-2 px-3 text-center font-bold">52</td>
-                                <td class="py-2 px-3 text-slate-600">Sesi Pagi – Tahun 4–6</td>
-                                <td class="py-2 px-3 text-center font-extrabold">52</td>
-                                <td class="py-2 px-3 text-center font-extrabold text-emerald-600">+0</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- BAHAGIAN 5A: MOD 1 SESI (SEMUA PAGI) -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-blue-950 text-white px-4 py-2.5 rounded-xl">
+                        <span class="text-xs font-extrabold uppercase tracking-wider">A. Jadual Rujukan Sekolah 1 Sesi (Semua Murid Sesi Pagi • Tahun 1 – Tahun 6)</span>
+                        <span class="text-[11px] font-bold text-cyan-300">Thn 1 (46.5) • Thn 2–3 (44) • Thn 4–6 (52)</span>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-blue-50 border-b border-slate-200 text-[10px] font-extrabold uppercase text-blue-950">
+                                    <th class="py-2 px-3">KUMPULAN MURID</th>
+                                    <th class="py-2 px-3">KURIKULUM</th>
+                                    <th class="py-2 px-3 text-center">BLOK DIPERLUKAN</th>
+                                    <th class="py-2 px-3">JADUAL BLOK</th>
+                                    <th class="py-2 px-3 text-center">BLOK DIBINA</th>
+                                    <th class="py-2 px-3 text-center">+/-</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="py-2 px-3 font-extrabold text-slate-900">Tahun 1 PAGI</td>
+                                    <td class="py-2 px-3"><span class="font-extrabold text-indigo-700">KP2027</span></td>
+                                    <td class="py-2 px-3 text-center font-bold">46.5</td>
+                                    <td class="py-2 px-3 text-slate-600">Sesi Pagi – Tahun 1</td>
+                                    <td class="py-2 px-3 text-center font-extrabold">46.5</td>
+                                    <td class="py-2 px-3 text-center font-extrabold text-emerald-600">+0</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-extrabold text-slate-900">Tahun 2–3 PAGI</td>
+                                    <td class="py-2 px-3"><span class="font-extrabold text-emerald-700">KSSR</span></td>
+                                    <td class="py-2 px-3 text-center font-bold">44</td>
+                                    <td class="py-2 px-3 text-slate-600">Sesi Pagi – Tahun 2–3</td>
+                                    <td class="py-2 px-3 text-center font-extrabold">44</td>
+                                    <td class="py-2 px-3 text-center font-extrabold text-emerald-600">+0</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-extrabold text-slate-900">Tahun 4–6 PAGI</td>
+                                    <td class="py-2 px-3"><span class="font-extrabold text-emerald-700">KSSR</span></td>
+                                    <td class="py-2 px-3 text-center font-bold">52</td>
+                                    <td class="py-2 px-3 text-slate-600">Sesi Pagi – Tahun 4–6</td>
+                                    <td class="py-2 px-3 text-center font-extrabold">52</td>
+                                    <td class="py-2 px-3 text-center font-extrabold text-emerald-600">+0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-1.5">
+                            <h4 class="font-extrabold text-blue-950 text-sm">Tahun 1 PAGI (KP2027 • 46.5 Blok)</h4>
+                            <p><strong>Isnin–Khamis (9.5 blok/hari):</strong> Per/M1–M3 (7.30–9.00) • <strong>PK 9.00–9.15</strong> • <strong>Rehat 9.15–9.30</strong> • M4–M9 (9.30–12.30 tgh).</p>
+                            <p><strong>Jumaat (8.5 blok):</strong> M1–M3 (7.30–9.00) • <strong>PK 9.00–9.15</strong> • <strong>Rehat 9.15–9.30</strong> • M4–M8 (9.30–12.00 tgh).</p>
+                            <p><strong>Guru PK (15m):</strong> Dikendalikan secara automatik oleh guru mata pelajaran Masa ke-3 (8.30–9.00).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-cyan-50/60 border border-cyan-200 space-y-1.5">
+                            <h4 class="font-extrabold text-cyan-950 text-sm">Tahun 2–3 PAGI (KSSR • 44 Blok)</h4>
+                            <p><strong>Isnin–Khamis (9 blok/hari):</strong> Per/M1–M4 (7.30–9.30) • <strong>Rehat 30m (9.30–10.00)</strong> • M5–M9 (10.00–12.30 tgh).</p>
+                            <p><strong>Jumaat (8 blok):</strong> M1–M4 (7.30–9.30) • <strong>Rehat 30m (9.30–10.00)</strong> • M5–M8 (10.00–12.00 tgh).</p>
+                            <p><strong>Waktu Balik:</strong> 12.30 tengah hari (Isnin–Khamis) • 12.00 tengah hari (Jumaat).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <h4 class="font-extrabold text-slate-900 text-sm">Tahun 4–6 PAGI (KSSR • 52 Blok)</h4>
+                            <p><strong>Isnin–Khamis (11 blok/hari):</strong> M1–M5 (7.30–10.00) • <strong>Rehat 30m (10.00–10.30)</strong> • M6–M11 (10.30–1.30 ptg).</p>
+                            <p><strong>Jumaat (8 blok):</strong> M1–M5 (7.30–10.00) • <strong>Rehat 30m (10.00–10.30)</strong> • M6–M8 (10.30–12.00 tgh).</p>
+                            <p><strong>Aktiviti Tetap:</strong> Perhimpunan (Isnin M1) • <strong>1M1S (Selasa M1–M2)</strong> • <strong>KOKO (Rabu M1–M2)</strong>.</p>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Grid Rujukan Masa 2 Sesi -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
-                    <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-1.5">
-                        <h4 class="font-extrabold text-indigo-950 text-sm">Tahun 1 PETANG (KP2027 • 46.5 Blok)</h4>
-                        <p><strong>Isnin (10.5 blok):</strong> Per 1.00–1.30 • M2–M4 (1.30–3.00) • <strong>PK 3.00–3.15</strong> • <strong>Rehat 3.15–3.35</strong> • M5–M10 (3.35–6.35 ptg).</p>
-                        <p><strong>Selasa–Khamis (9.5 blok):</strong> M1–M4 (1.30–3.30) • <strong>PK 3.30–3.45</strong> • <strong>Rehat 3.45–4.05</strong> • M5–M9 (4.05–6.35 ptg).</p>
-                        <p><strong>Jumaat (7.5 blok):</strong> M1–M4 (2.30–4.30) • <strong>PK 4.30–4.45</strong> • <strong>Rehat 4.45–5.05</strong> • M5–M7 (5.05–6.35 ptg).</p>
+                <!-- BAHAGIAN 5B: MOD 2 SESI (PAGI & PETANG) -->
+                <div class="space-y-3 pt-2 border-t border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-4 py-2.5 rounded-xl">
+                        <span class="text-xs font-extrabold uppercase tracking-wider">B. Jadual Rujukan Sekolah 2 Sesi (Tahun 4–6 Pagi • Tahun 1 &amp; Tahun 2–3 Petang)</span>
+                        <span class="text-[11px] font-bold text-amber-300">Thn 1 (46.5) • Thn 2–3 (44) • Thn 4–6 (52)</span>
                     </div>
-                    <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-1.5">
-                        <h4 class="font-extrabold text-emerald-950 text-sm">Tahun 2–3 PETANG (KSSR • 44 Blok)</h4>
-                        <p><strong>Isnin (10 blok):</strong> Per 1.00–1.30 • M2–M4 (1.30–3.00) • <strong>Rehat 3.00–3.35</strong> • M5–M10 (3.35–6.35 ptg).</p>
-                        <p><strong>Selasa–Khamis (9 blok):</strong> M1–M4 (1.30–3.30) • <strong>Rehat 3.30–4.05</strong> • M5–M9 (4.05–6.35 ptg).</p>
-                        <p><strong>Jumaat (7 blok):</strong> M1–M4 (2.30–4.30) • <strong>Rehat 4.30–5.05</strong> • M5–M7 (5.05–6.35 ptg).</p>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-[10px] font-extrabold uppercase text-slate-700">
+                                    <th class="py-2 px-3">KUMPULAN MURID</th>
+                                    <th class="py-2 px-3">KURIKULUM</th>
+                                    <th class="py-2 px-3 text-center">BLOK DIPERLUKAN</th>
+                                    <th class="py-2 px-3">JADUAL BLOK</th>
+                                    <th class="py-2 px-3 text-center">BLOK DIBINA</th>
+                                    <th class="py-2 px-3 text-center">+/-</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="py-2 px-3 font-extrabold text-slate-900">Tahun 1 PETANG</td>
+                                    <td class="py-2 px-3"><span class="font-extrabold text-indigo-700">KP2027</span></td>
+                                    <td class="py-2 px-3 text-center font-bold">46.5</td>
+                                    <td class="py-2 px-3 text-slate-600">Sesi Petang – Tahun 1</td>
+                                    <td class="py-2 px-3 text-center font-extrabold">46.5</td>
+                                    <td class="py-2 px-3 text-center font-extrabold text-emerald-600">+0</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-extrabold text-slate-900">Tahun 2–3 PETANG</td>
+                                    <td class="py-2 px-3"><span class="font-extrabold text-emerald-700">KSSR</span></td>
+                                    <td class="py-2 px-3 text-center font-bold">44</td>
+                                    <td class="py-2 px-3 text-slate-600">Sesi Petang – Tahun 2–3</td>
+                                    <td class="py-2 px-3 text-center font-extrabold">44</td>
+                                    <td class="py-2 px-3 text-center font-extrabold text-emerald-600">+0</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-extrabold text-slate-900">Tahun 4–6 PAGI</td>
+                                    <td class="py-2 px-3"><span class="font-extrabold text-emerald-700">KSSR</span></td>
+                                    <td class="py-2 px-3 text-center font-bold">52</td>
+                                    <td class="py-2 px-3 text-slate-600">Sesi Pagi – Tahun 4–6</td>
+                                    <td class="py-2 px-3 text-center font-extrabold">52</td>
+                                    <td class="py-2 px-3 text-center font-extrabold text-emerald-600">+0</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-1.5">
-                        <h4 class="font-extrabold text-amber-950 text-sm">Tahun 4–6 PAGI (KSSR • 52 Blok)</h4>
-                        <p><strong>Isnin–Khamis (11 blok):</strong> M1–M5 (7.30–10.00) • <strong>Rehat 10.00–10.20</strong> • M6–M11 (10.20–1.20 ptg).</p>
-                        <p><strong>Jumaat (8 blok):</strong> M1–M5 (7.30–10.00) • <strong>Rehat 10.00–10.20</strong> • M6–M8 (10.20–11.50 pg).</p>
-                        <p><strong>Aktiviti Tetap:</strong> Perhimpunan (Isnin M1) • <strong>1M1S (Selasa M1–M2)</strong> • <strong>KOKO (Rabu M1–M2)</strong>.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-1.5">
+                            <h4 class="font-extrabold text-indigo-950 text-sm">Tahun 1 PETANG (KP2027 • 46.5 Blok)</h4>
+                            <p><strong>Isnin (10.5 blok):</strong> Per 1.00–1.30 • M2–M4 (1.30–3.00) • <strong>PK 3.00–3.15</strong> • <strong>Rehat 3.15–3.35</strong> • M5–M10 (3.35–6.35 ptg).</p>
+                            <p><strong>Selasa–Khamis (9.5 blok):</strong> M1–M4 (1.30–3.30) • <strong>PK 3.30–3.45</strong> • <strong>Rehat 3.45–4.05</strong> • M5–M9 (4.05–6.35 ptg).</p>
+                            <p><strong>Jumaat (7.5 blok):</strong> M1–M4 (2.30–4.30) • <strong>PK 4.30–4.45</strong> • <strong>Rehat 4.45–5.05</strong> • M5–M7 (5.05–6.35 ptg).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-1.5">
+                            <h4 class="font-extrabold text-emerald-950 text-sm">Tahun 2–3 PETANG (KSSR • 44 Blok)</h4>
+                            <p><strong>Isnin (10 blok):</strong> Per 1.00–1.30 • M2–M4 (1.30–3.00) • <strong>Rehat 3.00–3.35</strong> • M5–M10 (3.35–6.35 ptg).</p>
+                            <p><strong>Selasa–Khamis (9 blok):</strong> M1–M4 (1.30–3.30) • <strong>Rehat 3.30–4.05</strong> • M5–M9 (4.05–6.35 ptg).</p>
+                            <p><strong>Jumaat (7 blok):</strong> M1–M4 (2.30–4.30) • <strong>Rehat 4.30–5.05</strong> • M5–M7 (5.05–6.35 ptg).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-1.5">
+                            <h4 class="font-extrabold text-amber-950 text-sm">Tahun 4–6 PAGI (KSSR • 52 Blok)</h4>
+                            <p><strong>Isnin–Khamis (11 blok):</strong> M1–M5 (7.30–10.00) • <strong>Rehat 10.00–10.20</strong> • M6–M11 (10.20–1.20 ptg).</p>
+                            <p><strong>Jumaat (8 blok):</strong> M1–M5 (7.30–10.00) • <strong>Rehat 10.00–10.20</strong> • M6–M8 (10.20–11.50 pg).</p>
+                            <p><strong>Aktiviti Tetap:</strong> Perhimpunan (Isnin M1) • <strong>1M1S (Selasa M1–M2)</strong> • <strong>KOKO (Rabu M1–M2)</strong>.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1508,7 +1591,6 @@
                 const appleIcon = document.getElementById('pwa-apple-icon');
                 if (appleIcon) appleIcon.href = iconUrl;
 
-                // Cipta Web App Manifest dinamik supaya boleh dipasang sebagai aplikasi standalone pada PC & telefon
                 const manifestObj = {
                     name: 'SCHEDULIX — Sistem Pengurusan Jadual Waktu Sekolah',
                     short_name: 'SCHEDULIX',
@@ -1522,7 +1604,6 @@
                 const manifestLink = document.getElementById('pwa-manifest-link');
                 if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
 
-                // Minta kebenaran Storan Kekal (Persistent Storage) supaya data tidak terpadam selepas dipasang
                 if (navigator.storage && typeof navigator.storage.persist === 'function') {
                     navigator.storage.persist().catch(() => {});
                 }
@@ -1861,7 +1942,7 @@
                     curriculumBadge: 'KP2027',
                     curriculumType: 'KP2027',
                     subjectSetName: 'KP2027 – SK Tahap I (Tahun 1)',
-                    jadualBlokName: 'Sesi Pagi – Tahun 1',
+                    jadualBlokName: 'Sesi Petang – Tahun 1',
                     schedulesPerYear: 1,
                     rows: [
                         { mode: 'Dikira', name: 'Bahasa Melayu', spiHours: null, blocks: 12 },
@@ -1880,7 +1961,7 @@
                     curriculumBadge: 'KSSR',
                     curriculumType: 'KSSR',
                     subjectSetName: 'KSSR Tahap I – SK (Tahun 2–3)',
-                    jadualBlokName: 'Sesi Pagi – Tahun 2–3',
+                    jadualBlokName: 'Sesi Petang – Tahun 2–3',
                     schedulesPerYear: 1,
                     rows: [
                         { mode: 'Dikira', name: 'Bahasa Melayu', spiHours: 192, blocks: 10 },
@@ -1974,7 +2055,6 @@
                     appState = getInitialData();
                 }
 
-                // Normalisasi GB & peraturan PSV
                 if (appState.settings && (!appState.settings.principalName || appState.settings.principalName.includes('RAZAK'))) {
                     appState.settings.principalName = 'EN. ZAINAL BIN MOHTAR';
                 }
@@ -2610,7 +2690,6 @@
                         }
 
                         const cell = appState.schedule?.[cls.id]?.[day]?.[meta.idx] || null;
-                        // Semak gabungan 2 masa berturut-turut (1 Jam)
                         let colspan = 1;
                         if (cell && i + 1 < slots.length && !slots[i + 1].isRecess && !slots[i + 1].isPK && isSlotActiveForClass(cls.level, day, slots[i + 1].idx)) {
                             const nextCell = appState.schedule?.[cls.id]?.[day]?.[slots[i + 1].idx] || null;
@@ -2798,19 +2877,99 @@
                 if (badgeEl) badgeEl.textContent = `Penggunaan: ${roomCount} Waktu/Minggu`;
             } else if (timetableViewMode === 'analysis') {
                 const weeks = Number(s.acadManualWeeks || 38);
-                const blockHrs = (Number(s.blockMinutes || 30)) / 60;
-                if (titleEl) titleEl.textContent = `ANALISIS JAM & BEBAN MENGAJAR (${weeks} MINGGU AKADEMIK)`;
-                if (subEl) subEl.textContent = `${schoolHeader} • 1 Blok = ${s.blockMinutes || 30} Minit`;
+                const blockMins = Number(s.blockMinutes || 30);
+                const blockHrs = blockMins / 60;
+                if (titleEl) titleEl.textContent = `ANALISIS BEBAN MENGAJAR GURU & JAM MATA PELAJARAN (${weeks} MINGGU AKADEMIK)`;
+                if (subEl) subEl.textContent = `${schoolHeader} • 1 Blok = ${blockMins} Minit`;
 
+                // 1. ANALISIS BEBAN MENGAJAR SETIAP GURU
+                let totalTeacherPeriods = 0;
+                let totalTeacherMax = 0;
+                let html = `<thead>
+                    <tr class="bg-[#0b2447] text-white text-[11px] font-extrabold uppercase">
+                        <th colspan="8" class="py-2.5 px-3 text-left tracking-wider">1. ANALISIS BEBAN MENGAJAR SETIAP GURU (${appState.teachers.length} ORANG GURU)</th>
+                    </tr>
+                    <tr class="bg-slate-800 text-white text-[10px] font-extrabold uppercase">
+                        <th class="py-2.5 px-3 text-left">BIL</th>
+                        <th class="py-2.5 px-3 text-left">NAMA GURU &amp; JAWATAN</th>
+                        <th class="py-2.5 px-3 text-left">PECAHAN SUBJEK &amp; KELAS DIAJAR</th>
+                        <th class="py-2.5 px-3 text-center">WAKTU / MGG</th>
+                        <th class="py-2.5 px-3 text-center">HAD MASA</th>
+                        <th class="py-2.5 px-3 text-center">JAM / MGG</th>
+                        <th class="py-2.5 px-3 text-center">JAM SETAHUN</th>
+                        <th class="py-2.5 px-3 text-center">STATUS BEBAN</th>
+                    </tr>
+                </thead><tbody class="divide-y divide-slate-200 text-xs">`;
+
+                appState.teachers.forEach((t, idx) => {
+                    let tPeriods = 0;
+                    const breakdown = [];
+                    appState.classes.forEach(cls => {
+                        (cls.allocations || []).forEach(al => {
+                            if (al.teacherId === t.id || al.teacher2Id === t.id) {
+                                const p = Number(al.periods || 0);
+                                tPeriods += p;
+                                const sub = appState.subjects.find(x => x.id === al.subjectId);
+                                const roleTag = al.teacher2Id === t.id && al.teacherId !== t.id ? ' [G2]' : '';
+                                breakdown.push(`${sub?.code || '?'}: ${cls.name}(${p})${roleTag}`);
+                            }
+                        });
+                    });
+
+                    const maxP = Number(t.maxPeriods || 27);
+                    totalTeacherPeriods += tPeriods;
+                    totalTeacherMax += maxP;
+                    const hrsWeek = (tPeriods * blockHrs).toFixed(1);
+                    const hrsYear = Math.round(tPeriods * blockHrs * weeks);
+                    const diff = maxP - tPeriods;
+
+                    let statusBadge = `<span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">Seimbang (${diff === 0 ? 'Tepat' : '-' + diff + 'w'})</span>`;
+                    if (tPeriods > maxP) {
+                        statusBadge = `<span class="bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">Melebihi Had (+${tPeriods - maxP}w)</span>`;
+                    } else if (tPeriods === 0) {
+                        statusBadge = `<span class="bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full text-[10px] font-bold">Tiada Agihan</span>`;
+                    } else if (diff >= 6) {
+                        statusBadge = `<span class="bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">Baki ${diff}w</span>`;
+                    }
+
+                    html += `<tr>
+                        <td class="py-2.5 px-3 text-slate-500 font-bold">${idx + 1}</td>
+                        <td class="py-2.5 px-3 text-left">
+                            <div class="font-extrabold text-slate-900">${t.shortName} <span class="font-normal text-slate-500">(${t.name})</span></div>
+                            <div class="text-[10px] text-slate-500">${t.role || 'Guru Akademik'}</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-left text-[11px] text-slate-700">${breakdown.join(' • ') || '<span class="text-slate-400 italic">Belum diagihkan</span>'}</td>
+                        <td class="py-2.5 px-3 text-center font-extrabold ${tPeriods > maxP ? 'text-rose-700' : 'text-blue-800'}">${tPeriods}w</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-slate-600">${maxP}w</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-slate-800">${hrsWeek} jam</td>
+                        <td class="py-2.5 px-3 text-center font-extrabold text-emerald-700">${hrsYear} jam</td>
+                        <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+                    </tr>`;
+                });
+
+                html += `<tr class="bg-slate-100 font-extrabold text-slate-900 border-b-4 border-slate-300">
+                    <td colspan="3" class="py-2.5 px-3 text-right">JUMLAH BEBAN MENGAJAR KESELURUHAN GURU (TERMASUK CO-TEACHING):</td>
+                    <td class="py-2.5 px-3 text-center text-blue-900">${totalTeacherPeriods}w</td>
+                    <td class="py-2.5 px-3 text-center text-slate-700">${totalTeacherMax}w</td>
+                    <td class="py-2.5 px-3 text-center">${(totalTeacherPeriods * blockHrs).toFixed(1)} jam</td>
+                    <td class="py-2.5 px-3 text-center text-emerald-800">${Math.round(totalTeacherPeriods * blockHrs * weeks)} jam</td>
+                    <td class="py-2.5 px-3 text-center text-[10px] text-slate-600">Purata: ${appState.teachers.length ? (totalTeacherPeriods / appState.teachers.length).toFixed(1) : '0.0'}w/guru</td>
+                </tr>`;
+
+                // 2. ANALISIS JAM & WAKTU SETIAP MATA PELAJARAN
                 let totalSubPeriods = 0;
-                let html = `<thead><tr class="bg-slate-900 text-white text-[10px] font-extrabold uppercase">
-                    <th class="py-2.5 px-3 text-left">BIL</th>
-                    <th class="py-2.5 px-3 text-left">MATA PELAJARAN</th>
-                    <th class="py-2.5 px-3 text-left">AGIHAN KELAS</th>
-                    <th class="py-2.5 px-3 text-center">BLOK / MGG</th>
-                    <th class="py-2.5 px-3 text-center">JAM / MGG</th>
-                    <th class="py-2.5 px-3 text-center">JUMLAH JAM SETAHUN</th>
-                </tr></thead><tbody class="divide-y divide-slate-200 text-xs">`;
+                html += `
+                    <tr class="bg-[#0b2447] text-white text-[11px] font-extrabold uppercase">
+                        <th colspan="8" class="py-2.5 px-3 text-left tracking-wider">2. ANALISIS JAM &amp; WAKTU SETIAP MATA PELAJARAN (${weeks} MINGGU AKADEMIK)</th>
+                    </tr>
+                    <tr class="bg-slate-800 text-white text-[10px] font-extrabold uppercase">
+                        <th class="py-2.5 px-3 text-left">BIL</th>
+                        <th colspan="2" class="py-2.5 px-3 text-left">MATA PELAJARAN</th>
+                        <th colspan="2" class="py-2.5 px-3 text-left">AGIHAN KELAS</th>
+                        <th class="py-2.5 px-3 text-center">WAKTU / MGG</th>
+                        <th class="py-2.5 px-3 text-center">JAM / MGG</th>
+                        <th class="py-2.5 px-3 text-center">JUMLAH JAM SETAHUN</th>
+                    </tr>`;
 
                 appState.subjects.forEach((sub, idx) => {
                     let w = 0;
@@ -2827,8 +2986,8 @@
                     const hrsYear = Math.round(w * blockHrs * weeks);
                     html += `<tr>
                         <td class="py-2.5 px-3 text-slate-500 font-bold">${idx + 1}</td>
-                        <td class="py-2.5 px-3 text-left font-extrabold text-slate-900">${sub.code} — ${sub.name}</td>
-                        <td class="py-2.5 px-3 text-left text-[11px] text-slate-600">${clsList.join(', ') || '-'}</td>
+                        <td colspan="2" class="py-2.5 px-3 text-left font-extrabold text-slate-900">${sub.code} — ${sub.name}</td>
+                        <td colspan="2" class="py-2.5 px-3 text-left text-[11px] text-slate-600">${clsList.join(', ') || '-'}</td>
                         <td class="py-2.5 px-3 text-center font-extrabold text-blue-800">${w}w</td>
                         <td class="py-2.5 px-3 text-center font-bold text-slate-800">${hrsWeek} jam</td>
                         <td class="py-2.5 px-3 text-center font-extrabold text-emerald-700">${hrsYear} jam</td>
@@ -2836,13 +2995,13 @@
                 });
 
                 html += `<tr class="bg-slate-100 font-extrabold text-slate-900">
-                    <td colspan="3" class="py-2.5 px-3 text-right">JUMLAH KESELURUHAN PdP AKADEMIK:</td>
+                    <td colspan="5" class="py-2.5 px-3 text-right">JUMLAH KESELURUHAN PdP AKADEMIK:</td>
                     <td class="py-2.5 px-3 text-center text-blue-900">${totalSubPeriods}w</td>
                     <td class="py-2.5 px-3 text-center">${(totalSubPeriods * blockHrs).toFixed(1)} jam</td>
                     <td class="py-2.5 px-3 text-center text-emerald-800">${Math.round(totalSubPeriods * blockHrs * weeks)} jam</td>
                 </tr></tbody>`;
                 table.innerHTML = html;
-                if (badgeEl) badgeEl.textContent = `Jumlah PdP: ${totalSubPeriods} Blok/Minggu`;
+                if (badgeEl) badgeEl.textContent = `Guru: ${totalTeacherPeriods}w • PdP Kelas: ${totalSubPeriods}w`;
             }
         }
 
@@ -2984,7 +3143,6 @@
             const teacherDailyCount = {};
             const teacherTotalTarget = {};
 
-            // Kira jumlah waktu sasaran seminggu setiap guru untuk kawalan keseimbangan harian
             appState.classes.forEach(cls => {
                 (cls.allocations || []).forEach(al => {
                     const p = Number(al.periods || 0);
@@ -3007,7 +3165,6 @@
                 if (room) roomBusy[`${room}_${day}_${idx}`] = true;
             };
 
-            // Elakkan guru mengajar >= 4 masa berturut-turut (maksimum 3 masa bersambung)
             const wouldExceedConsecutive = (tid, day, newIndices) => {
                 if (!tid) return false;
                 let streak = 0;
@@ -3033,11 +3190,9 @@
                 const t2Obj = t2 ? appState.teachers.find(t => t.id === t2) : null;
                 if (t2Obj && (t2Obj.blocks || []).some(b => b.day === day && Number(b.slot) === idx)) return false;
 
-                // Had keras: elak 4 masa bersambung untuk satu guru
                 if (wouldExceedConsecutive(t1, day, spanIndices)) return false;
                 if (wouldExceedConsecutive(t2, day, spanIndices)) return false;
 
-                // Kawalan keseimbangan beban harian sepanjang minggu
                 if (enforceDailyCap) {
                     const addLen = spanIndices.length;
                     if (t1) {
@@ -3087,7 +3242,6 @@
                     const baseDays = sub?.rule === 'before_recess' ? ['SELASA', 'RABU', 'KHAMIS'] : [...DAYS];
                     if (seedIndex % 3 === 1) baseDays.reverse();
 
-                    // Susun hari mengikut hari yang paling kurang beban mengajar guru tersebut (seimbang seminggu)
                     const getBalancedDays = (daysArr) => {
                         return [...daysArr].sort((dA, dB) => {
                             const loadA = getDayCount(al.teacherId, dA) + getDayCount(al.teacher2Id, dA);
@@ -3096,7 +3250,6 @@
                         });
                     };
 
-                    // Pasangkan blok 2 masa (1 jam) dahulu
                     while (rem >= 2) {
                         let placedPair = false;
                         for (const enforceCap of [true, false]) {
@@ -3127,7 +3280,6 @@
                         if (!placedPair) break;
                     }
 
-                    // Baki slot tunggal
                     while (rem > 0) {
                         let placedSingle = false;
                         for (const enforceCap of [true, false]) {
@@ -3152,7 +3304,6 @@
                 });
             });
 
-            // Penalti skor jika ada guru >= 4 masa bersambung atau jurang harian besar
             let fatiguePenalty = 0;
             let imbalancePenalty = 0;
             appState.teachers.forEach(t => {
@@ -4135,6 +4286,15 @@
             setVal('setting-recess-t46-start', '10:00');
             setVal('setting-recess-t46-end', is2 ? '10:20' : '10:30');
             showToast('Masa rehat standard diselaraskan. Klik Simpan Tetapan untuk mengesahkan.', 'info');
+        }
+
+        function applyOneSessionReferenceTemplate() {
+            const sel = document.getElementById('setting-session-count');
+            if (sel) sel.value = '1';
+            resetDefaultRecessTimes();
+            saveSettings();
+            runSmartGenerator();
+            switchTab('timetable');
         }
 
         function applyTwoSessionReferenceTemplate() {
