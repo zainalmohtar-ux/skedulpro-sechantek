@@ -443,7 +443,7 @@
                     </button>
                     <button onclick="runSmartGenerator()" class="admin-only-btn hidden inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
                         <i data-lucide="wand-2" class="w-4 h-4"></i>
-                        <span>Jana Automatik (6x Optimum)</span>
+                        <span>Jana Automatik</span>
                     </button>
                     <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
                         <i data-lucide="printer" class="w-4 h-4"></i>
@@ -572,6 +572,9 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Bekas Cetakan Rasmi PDF Slip Guru Ganti Harian -->
+            <div id="relief-official-print-sheet" class="hidden print:block bg-white p-6 border border-slate-300 space-y-4"></div>
 
             <!-- Analisis Bulanan Penerimaan Guru Ganti -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4 print-area">
@@ -758,7 +761,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Mod Sesi Sekolah</label>
-                        <select id="setting-session-count" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold text-blue-900">
+                        <select id="setting-session-count" onchange="onSessionModeChange(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold text-blue-900">
                             <option value="1">1 Sesi (Semua Pagi • Thn 1–6)</option>
                             <option value="2">2 Sesi (Thn 4–6 Pagi • Thn 1–3 Petang)</option>
                         </select>
@@ -769,8 +772,11 @@
                 <div class="pt-4 border-t border-slate-100">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div>
-                            <h3 class="text-sm font-extrabold text-slate-900">Penetapan Waktu Rehat Mengikut Kumpulan Murid</h3>
-                            <p class="text-[11px] text-slate-500">Tetapkan masa rehat rasmi bagi setiap tahap. Masa slot selepas rehat akan diselaraskan secara automatik pada semua jadual.</p>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-sm font-extrabold text-slate-900">Penetapan Waktu Rehat Mengikut Kumpulan Murid</h3>
+                                <span id="recess-session-mode-badge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300">Mod 2 Sesi (Pagi &amp; Petang)</span>
+                            </div>
+                            <p id="recess-session-mode-desc" class="text-[11px] text-slate-500 mt-0.5">Tetapkan masa rehat rasmi bagi setiap tahap. Masa slot selepas rehat akan diselaraskan secara automatik pada semua jadual.</p>
                         </div>
                         <button type="button" onclick="resetDefaultRecessTimes()" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
                             Set Semula Masa Rehat Standard
@@ -779,8 +785,8 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div class="p-3.5 rounded-xl bg-indigo-50/40 border border-indigo-200 space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-extrabold text-indigo-950">Tahun 1 (KP2027)</span>
-                                <span class="text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">Selepas PK 15m</span>
+                                <span id="recess-t1-title" class="text-xs font-extrabold text-indigo-950">Tahun 1 PETANG (KP2027)</span>
+                                <span id="recess-t1-badge" class="text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">Selepas M4 &amp; PK 15m</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
@@ -792,12 +798,12 @@
                                     <input type="text" id="setting-recess-t1-end" placeholder="cth: 3:35 / 9:30" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold">
                                 </div>
                             </div>
-                            <p class="text-[10px] text-slate-500">Mod 2 Sesi (Sel–Khamis: +30m, Jumaat: +1j30m dari Isnin).</p>
+                            <p id="recess-t1-note" class="text-[10px] text-slate-500">Isnin: 3:15–3:35 (Sel–Khamis: +30m, Jumaat: +1j30m).</p>
                         </div>
 
                         <div class="p-3.5 rounded-xl bg-emerald-50/40 border border-emerald-200 space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-extrabold text-emerald-950">Tahun 2 – 3 (KSSR Tahap I)</span>
+                                <span id="recess-t23-title" class="text-xs font-extrabold text-emerald-950">Tahun 2 – 3 PETANG (KSSR)</span>
                                 <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Selepas M4</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
@@ -810,12 +816,12 @@
                                     <input type="text" id="setting-recess-t23-end" placeholder="cth: 3:35 / 10:00" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold">
                                 </div>
                             </div>
-                            <p class="text-[10px] text-slate-500">Mod 2 Sesi (Sel–Khamis: +30m, Jumaat: +1j30m dari Isnin).</p>
+                            <p id="recess-t23-note" class="text-[10px] text-slate-500">Isnin: 3:00–3:35 (Sel–Khamis: +30m, Jumaat: +1j30m).</p>
                         </div>
 
                         <div class="p-3.5 rounded-xl bg-amber-50/40 border border-amber-200 space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-extrabold text-amber-950">Tahun 4 – 6 (KSSR Tahap II)</span>
+                                <span id="recess-t46-title" class="text-xs font-extrabold text-amber-950">Tahun 4 – 6 PAGI (KSSR)</span>
                                 <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">Selepas M5</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
@@ -828,7 +834,7 @@
                                     <input type="text" id="setting-recess-t46-end" placeholder="cth: 10:20 / 10:30" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold">
                                 </div>
                             </div>
-                            <p class="text-[10px] text-slate-500">Sesi Pagi Isnin–Jumaat (lalai 2 Sesi: 10:00–10:20).</p>
+                            <p id="recess-t46-note" class="text-[10px] text-slate-500">Sesi Pagi Isnin–Jumaat (2 Sesi: 10:00–10:20 • 1 Sesi: 10:00–10:30).</p>
                         </div>
                     </div>
                 </div>
@@ -1562,6 +1568,7 @@
         let editingCellContext = null;
         let selectedStudentGroupId = 'grp_t1';
         let deferredInstallPrompt = null;
+        let generatorRunCycle = 0;
 
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
@@ -2811,12 +2818,16 @@
                         if (!cell) {
                             html += `<td class="border-r border-slate-200 p-1 text-slate-300 text-xs">-</td>`;
                         } else if (cell.fixed) {
-                            html += `<td class="bg-blue-100 text-blue-950 border-r border-slate-200 p-1 text-[10px] font-extrabold">${cell.label}</td>`;
+                            const isKoku = cell.label === '1M1S' || cell.label === 'KOKO';
+                            const bgCls = isKoku ? 'bg-emerald-100 text-emerald-950' : 'bg-blue-100 text-blue-950';
+                            html += `<td class="${bgCls} border-r border-slate-200 p-1 text-[10px] font-extrabold">${cell.label}</td>`;
                         } else {
                             const sub = appState.subjects.find(x => x.id === cell.subjectId);
                             const t1 = appState.teachers.find(x => x.id === cell.teacherId);
                             const pal = COLOR_PALETTE[sub?.color || 'blue'] || COLOR_PALETTE.blue;
-                            html += `<td class="${pal.bg} ${pal.text} border-r border-slate-200 p-1">
+                            const clickAttr = isAdminMode ? `onclick="openCellEditModal('${cls.id}', '${day}', ${idx})"` : '';
+                            const hoverCls = isAdminMode ? 'cursor-pointer cell-hover' : '';
+                            html += `<td ${clickAttr} class="${hoverCls} ${pal.bg} ${pal.text} border-r border-slate-200 p-1">
                                 <div class="font-extrabold text-[11px]">${sub?.code || '-'}</div>
                                 <div class="text-[9px] font-semibold truncate">${t1?.shortName || '-'}</div>
                             </td>`;
@@ -3143,6 +3154,21 @@
             const teacherDailyCount = {};
             const teacherTotalTarget = {};
 
+            // Penjana rawak berpandukan seed supaya setiap klik Jana Automatik menghasilkan variasi susunan yang berbeza
+            let sVal = ((seedIndex + 1) * 9301 + 49297) % 233280;
+            const nextRand = () => {
+                sVal = (sVal * 9301 + 49297) % 233280;
+                return sVal / 233280;
+            };
+            const shuffleArray = (arr) => {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(nextRand() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            };
+
             appState.classes.forEach(cls => {
                 (cls.allocations || []).forEach(al => {
                     const p = Number(al.periods || 0);
@@ -3179,7 +3205,7 @@
                 return false;
             };
 
-            const isFree = (cls, day, idx, t1, t2, room, spanIndices = [idx], enforceDailyCap = true) => {
+            const isFree = (cls, day, idx, t1, t2, room, spanIndices = [idx], enforceDailyCap = true, enforceConsecutive = true) => {
                 if (!isSlotActiveForClass(cls.level, day, idx)) return false;
                 if (cand[cls.id][day][idx] !== null) return false;
                 if (t1 && teacherBusy[`${t1}_${day}_${idx}`]) return false;
@@ -3190,8 +3216,10 @@
                 const t2Obj = t2 ? appState.teachers.find(t => t.id === t2) : null;
                 if (t2Obj && (t2Obj.blocks || []).some(b => b.day === day && Number(b.slot) === idx)) return false;
 
-                if (wouldExceedConsecutive(t1, day, spanIndices)) return false;
-                if (wouldExceedConsecutive(t2, day, spanIndices)) return false;
+                if (enforceConsecutive) {
+                    if (wouldExceedConsecutive(t1, day, spanIndices)) return false;
+                    if (wouldExceedConsecutive(t2, day, spanIndices)) return false;
+                }
 
                 if (enforceDailyCap) {
                     const addLen = spanIndices.length;
@@ -3212,7 +3240,7 @@
                 DAYS.forEach(d => {
                     cand[cls.id][d] = Array(11).fill(null);
                 });
-                cand[cls.id]['ISNIN'][0] = { fixed: true, label: 'PERHIMPUNAN' };
+                cand[cls.id]['ISNIN'][0] = { fixed: true, label: 'PER' };
                 if (cls.level === 'tahap2') {
                     cand[cls.id]['SELASA'][0] = { fixed: true, label: '1M1S' };
                     cand[cls.id]['SELASA'][1] = { fixed: true, label: '1M1S' };
@@ -3221,18 +3249,13 @@
                 }
             });
 
-            const classOrder = [...appState.classes];
-            if (seedIndex % 2 === 1) classOrder.reverse();
-            if (seedIndex >= 2) {
-                const shift = seedIndex % classOrder.length;
-                classOrder.push(...classOrder.splice(0, shift));
-            }
+            const classOrder = shuffleArray(appState.classes);
 
             let placedCount = 0;
             let totalNeeded = 0;
 
             classOrder.forEach(cls => {
-                const allocs = [...(cls.allocations || [])].sort((a, b) => b.periods - a.periods);
+                const allocs = shuffleArray(cls.allocations || []).sort((a, b) => b.periods - a.periods);
                 allocs.forEach(al => {
                     const sub = appState.subjects.find(s => s.id === al.subjectId);
                     const room = sub?.room || '';
@@ -3240,10 +3263,9 @@
                     totalNeeded += rem;
 
                     const baseDays = sub?.rule === 'before_recess' ? ['SELASA', 'RABU', 'KHAMIS'] : [...DAYS];
-                    if (seedIndex % 3 === 1) baseDays.reverse();
 
                     const getBalancedDays = (daysArr) => {
-                        return [...daysArr].sort((dA, dB) => {
+                        return shuffleArray(daysArr).sort((dA, dB) => {
                             const loadA = getDayCount(al.teacherId, dA) + getDayCount(al.teacher2Id, dA);
                             const loadB = getDayCount(al.teacherId, dB) + getDayCount(al.teacher2Id, dB);
                             return loadA - loadB;
@@ -3257,7 +3279,8 @@
                             for (const d of dayList) {
                                 const maxSlot = cls.level === 'tahap2' ? 10 : 9;
                                 const recessBoundary = cls.level === 'tahun1' ? 3 : (cls.level === 'tahap1' ? 3 : 4);
-                                for (let idx = 0; idx < maxSlot; idx++) {
+                                const slotOrder = shuffleArray(Array.from({ length: maxSlot }, (_, i) => i));
+                                for (const idx of slotOrder) {
                                     if (idx === recessBoundary) continue;
                                     if (sub?.rule === 'before_recess' && idx >= recessBoundary) continue;
                                     const pairSpan = [idx, idx + 1];
@@ -3285,7 +3308,8 @@
                         for (const enforceCap of [true, false]) {
                             const fallbackDays = getBalancedDays(DAYS);
                             for (const d of fallbackDays) {
-                                for (let idx = 0; idx < 11; idx++) {
+                                const slotOrder = shuffleArray(Array.from({ length: 11 }, (_, i) => i));
+                                for (const idx of slotOrder) {
                                     if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room, [idx], enforceCap)) {
                                         cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
                                         markBusy(d, idx, al.teacherId, al.teacher2Id, room);
@@ -3300,6 +3324,121 @@
                             if (placedSingle) break;
                         }
                         if (!placedSingle) break;
+                    }
+                });
+            });
+
+            // Pusingan Ke-2 & Ke-3 (Backfill & Chain Swap): Penuhkan 100% semua subjek yang masih kurang
+            for (let pass = 0; pass < 4; pass++) {
+                const strictConsec = pass < 2;
+                let anyFilledInPass = false;
+
+                appState.classes.forEach(cls => {
+                    (cls.allocations || []).forEach(al => {
+                        const sub = appState.subjects.find(s => s.id === al.subjectId);
+                        const room = sub?.room || '';
+                        let currentCount = 0;
+                        DAYS.forEach(d => {
+                            cand[cls.id][d].forEach(c => {
+                                if (c && !c.fixed && c.subjectId === al.subjectId) currentCount++;
+                            });
+                        });
+                        let deficit = Number(al.periods || 0) - currentCount;
+                        while (deficit > 0) {
+                            let filled = false;
+                            // 1) Cuba slot kosong terus dalam kelas yang sama
+                            for (const d of shuffleArray(DAYS)) {
+                                for (let idx = 0; idx < 11; idx++) {
+                                    if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room, [idx], false, strictConsec)) {
+                                        cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
+                                        markBusy(d, idx, al.teacherId, al.teacher2Id, room);
+                                        deficit--;
+                                        placedCount++;
+                                        filled = true;
+                                        anyFilledInPass = true;
+                                        break;
+                                    }
+                                }
+                                if (filled) break;
+                            }
+                            // 2) Cuba tukaran 1-langkah (1-Hop Swap) dalam kelas yang sama
+                            if (!filled) {
+                                for (const d of shuffleArray(DAYS)) {
+                                    for (let idx = 0; idx < 11; idx++) {
+                                        const existing = cand[cls.id][d][idx];
+                                        if (!existing || existing.fixed || existing.subjectId === al.subjectId) continue;
+                                        const exSub = appState.subjects.find(s => s.id === existing.subjectId);
+                                        const exRoom = exSub?.room || '';
+                                        if (existing.teacherId) {
+                                            delete teacherBusy[`${existing.teacherId}_${d}_${idx}`];
+                                            teacherDailyCount[`${existing.teacherId}_${d}`] = Math.max(0, getDayCount(existing.teacherId, d) - 1);
+                                        }
+                                        if (existing.teacher2Id) {
+                                            delete teacherBusy[`${existing.teacher2Id}_${d}_${idx}`];
+                                            teacherDailyCount[`${existing.teacher2Id}_${d}`] = Math.max(0, getDayCount(existing.teacher2Id, d) - 1);
+                                        }
+                                        if (exRoom) delete roomBusy[`${exRoom}_${d}_${idx}`];
+                                        cand[cls.id][d][idx] = null;
+
+                                        if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room, [idx], false, strictConsec)) {
+                                            let relocated = false;
+                                            for (const d2 of shuffleArray(DAYS)) {
+                                                for (let idx2 = 0; idx2 < 11; idx2++) {
+                                                    if (isFree(cls, d2, idx2, existing.teacherId, existing.teacher2Id, exRoom, [idx2], false, strictConsec)) {
+                                                        cand[cls.id][d2][idx2] = existing;
+                                                        markBusy(d2, idx2, existing.teacherId, existing.teacher2Id, exRoom);
+                                                        cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
+                                                        markBusy(d, idx, al.teacherId, al.teacher2Id, room);
+                                                        relocated = true;
+                                                        filled = true;
+                                                        anyFilledInPass = true;
+                                                        deficit--;
+                                                        placedCount++;
+                                                        break;
+                                                    }
+                                                }
+                                                if (relocated) break;
+                                            }
+                                            if (relocated) break;
+                                        }
+                                        cand[cls.id][d][idx] = existing;
+                                        markBusy(d, idx, existing.teacherId, existing.teacher2Id, exRoom);
+                                    }
+                                    if (filled) break;
+                                }
+                            }
+                            if (!filled) break;
+                        }
+                    });
+                });
+                if (!anyFilledInPass && pass >= 2) break;
+            }
+
+            // Pemadatan slot awal supaya tiada ruang kosong di tengah hari
+            appState.classes.forEach(cls => {
+                DAYS.forEach(d => {
+                    const maxP = getLevelTimeSlots(cls.level, d).filter(s => s.idx >= 0).length;
+                    for (let target = 0; target < maxP; target++) {
+                        if (cand[cls.id][d][target] !== null) continue;
+                        for (let src = target + 1; src < maxP; src++) {
+                            const item = cand[cls.id][d][src];
+                            if (!item || item.fixed) continue;
+                            const sub = appState.subjects.find(s => s.id === item.subjectId);
+                            const room = sub?.room || '';
+                            if (item.teacherId) delete teacherBusy[`${item.teacherId}_${d}_${src}`];
+                            if (item.teacher2Id) delete teacherBusy[`${item.teacher2Id}_${d}_${src}`];
+                            if (room) delete roomBusy[`${room}_${d}_${src}`];
+                            cand[cls.id][d][src] = null;
+
+                            if (isFree(cls, d, target, item.teacherId, item.teacher2Id, room, [target], false)) {
+                                cand[cls.id][d][target] = item;
+                                markBusy(d, target, item.teacherId, item.teacher2Id, room);
+                                break;
+                            } else {
+                                cand[cls.id][d][src] = item;
+                                markBusy(d, src, item.teacherId, item.teacher2Id, room);
+                            }
+                        }
                     }
                 });
             });
@@ -3337,9 +3476,11 @@
                 openAdminLoginModal();
                 return;
             }
+            generatorRunCycle++;
+            const baseSeed = generatorRunCycle * 100 + Math.floor(Math.random() * 97);
             let best = null;
-            for (let attempt = 0; attempt < 6; attempt++) {
-                const res = buildCandidateSchedule(attempt);
+            for (let attempt = 0; attempt < 12; attempt++) {
+                const res = buildCandidateSchedule(baseSeed + attempt);
                 if (!best || res.score > best.score) {
                     best = res;
                 }
@@ -3349,7 +3490,7 @@
                 saveState(true);
                 renderTimetable();
                 updateDashboardStats();
-                showToast('Penjanaan Automatik (6x Optimum) selesai diterapkan!', 'success');
+                showToast(`Jadual waktu penuh (Pilihan #${generatorRunCycle}) berjaya dijana mengikut semua agihan!`, 'success');
             }
         }
 
@@ -3631,6 +3772,83 @@
         }
 
         function printReliefPDF() {
+            const sheet = document.getElementById('relief-official-print-sheet');
+            const s = appState?.settings || {};
+            const day = document.getElementById('relief-day-select')?.value || 'ISNIN';
+            const dateStr = document.getElementById('relief-date-input')?.value || new Date().toISOString().slice(0, 10);
+            const absentItems = appState?.absentTeachers || [];
+            const absentIds = absentItems.map(a => a.teacherId);
+
+            if (sheet) {
+                const absRows = absentItems.length
+                    ? absentItems.map((a, i) => {
+                        const t = appState.teachers.find(x => x.id === a.teacherId);
+                        return `<tr><td class="border border-slate-400 px-2.5 py-1.5 text-center">${i + 1}</td><td class="border border-slate-400 px-2.5 py-1.5 font-bold">${t?.name || a.teacherId} (${t?.shortName || '-'})</td><td class="border border-slate-400 px-2.5 py-1.5">${a.reason}</td></tr>`;
+                    }).join('')
+                    : `<tr><td colspan="3" class="border border-slate-400 px-2.5 py-2 text-center italic">Tiada guru tidak hadir direkodkan.</td></tr>`;
+
+                const slotRows = [];
+                appState.classes.forEach(cls => {
+                    const arr = appState.schedule?.[cls.id]?.[day] || [];
+                    const slots = getLevelTimeSlots(cls.level, day);
+                    arr.forEach((cell, idx) => {
+                        if (!cell || cell.fixed) return;
+                        if (absentIds.includes(cell.teacherId)) {
+                            const key = `${day}_${cls.id}_${idx}`;
+                            const relTid = appState.reliefAssignments?.[key];
+                            const relT = appState.teachers.find(x => x.id === relTid);
+                            const origT = appState.teachers.find(x => x.id === cell.teacherId);
+                            const sub = appState.subjects.find(x => x.id === cell.subjectId);
+                            const slotMeta = slots.find(x => x.idx === idx);
+                            slotRows.push(`<tr>
+                                <td class="border border-slate-400 px-2.5 py-1.5 font-bold">${slotMeta?.label || 'M' + (idx + 1)} (${slotMeta?.time || '-'})</td>
+                                <td class="border border-slate-400 px-2.5 py-1.5 font-extrabold">${cls.name}</td>
+                                <td class="border border-slate-400 px-2.5 py-1.5">${sub?.code || '-'} — ${sub?.name || '-'}</td>
+                                <td class="border border-slate-400 px-2.5 py-1.5">${origT?.shortName || '-'}</td>
+                                <td class="border border-slate-400 px-2.5 py-1.5 font-extrabold">${relT ? `${relT.shortName} (${relT.name})` : 'BELUM DILANTIK'}</td>
+                            </tr>`);
+                        }
+                    });
+                });
+
+                sheet.innerHTML = `
+                    <div class="border-b-2 border-slate-900 pb-3 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold uppercase text-slate-600">${s.schoolJPN || 'JPN Johor'} • ${s.schoolPPD || 'PPD Batu Pahat'}</div>
+                            <h1 class="text-lg font-extrabold uppercase text-slate-950">${s.schoolName || 'SK Seri Chantek'} (${s.schoolCode || 'JBA0010'})</h1>
+                            <div class="text-sm font-extrabold text-blue-950 mt-0.5">SLIP RASMI JADUAL GURU GANTI HARIAN</div>
+                        </div>
+                        <div class="text-right text-xs font-bold">
+                            <div>TARIKH: <span class="underline">${dateStr}</span></div>
+                            <div>HARI: <span class="underline">${day}</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold uppercase mb-1.5">A. Senarai Guru Tidak Hadir</h3>
+                        <table class="w-full border-collapse text-xs">
+                            <thead><tr class="bg-slate-200 font-extrabold"><th class="border border-slate-400 px-2.5 py-1 w-12">BIL</th><th class="border border-slate-400 px-2.5 py-1 text-left">NAMA GURU</th><th class="border border-slate-400 px-2.5 py-1 text-left">SEBAB / CATATAN</th></tr></thead>
+                            <tbody>${absRows}</tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold uppercase mb-1.5">B. Jadual Lantikan Guru Ganti</h3>
+                        <table class="w-full border-collapse text-xs">
+                            <thead><tr class="bg-slate-200 font-extrabold"><th class="border border-slate-400 px-2.5 py-1 text-left">MASA</th><th class="border border-slate-400 px-2.5 py-1 text-left">KELAS</th><th class="border border-slate-400 px-2.5 py-1 text-left">MATA PELAJARAN</th><th class="border border-slate-400 px-2.5 py-1 text-left">GURU ASAL</th><th class="border border-slate-400 px-2.5 py-1 text-left">GURU GANTI DILANTIK</th></tr></thead>
+                            <tbody>${slotRows.length ? slotRows.join('') : '<tr><td colspan="5" class="border border-slate-400 px-2.5 py-2 text-center italic">Tiada slot guru ganti diperlukan.</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                    <div class="pt-6 grid grid-cols-2 gap-8 text-xs">
+                        <div>
+                            <div class="font-bold">Disediakan oleh:</div>
+                            <div class="mt-10 border-t border-slate-600 w-56 pt-1 font-semibold">Penyelaras Jadual Waktu / GPK Pentadbiran</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold">Disahkan oleh:</div>
+                            <div class="mt-10 border-t border-slate-600 w-56 ml-auto pt-1 font-semibold">${s.principalName || 'Guru Besar'}</div>
+                        </div>
+                    </div>
+                `;
+            }
             window.print();
         }
 
@@ -4267,6 +4485,7 @@
             setVal('setting-recess-t23-end', s.recessT23End || '3:35');
             setVal('setting-recess-t46-start', s.recessT46Start || '10:00');
             setVal('setting-recess-t46-end', s.recessT46End || '10:20');
+            updateSessionRecessUI(s.sessionCount || '2');
 
             setVal('acad-cal-days', s.acadCalDays || 220);
             setVal('acad-public-holidays', s.acadPublicHolidays || 18);
@@ -4274,6 +4493,55 @@
             setVal('acad-exam-days', s.acadExamDays || 10);
             setVal('acad-rounding', s.acadRounding || 'floor');
             setVal('acad-manual-weeks', s.acadManualWeeks || 38);
+        }
+
+        function updateSessionRecessUI(sessionMode) {
+            const is2 = String(sessionMode) === '2';
+            const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            const badge = document.getElementById('recess-session-mode-badge');
+            if (badge) {
+                badge.textContent = is2 ? 'Mod 2 Sesi (Pagi & Petang)' : 'Mod 1 Sesi (Semua Sesi Pagi)';
+                badge.className = is2
+                    ? 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300'
+                    : 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-950 border border-blue-300';
+            }
+            setText('recess-session-mode-desc', is2
+                ? 'Konfigurasi 2 Sesi: Tahun 4–6 pada Sesi Pagi (7:30 pg) manakala Tahun 1 & Tahun 2–3 pada Sesi Petang (1:00 / 1:30 / 2:30 ptg).'
+                : 'Konfigurasi 1 Sesi: Semua murid Tahun 1 hingga Tahun 6 bersekolah pada Sesi Pagi bermula jam 7:30 pagi.');
+
+            setText('recess-t1-title', is2 ? 'Tahun 1 PETANG (KP2027)' : 'Tahun 1 PAGI (KP2027)');
+            setText('recess-t1-badge', is2 ? 'Selepas M4 & PK 15m' : 'Selepas M3 & PK 15m');
+            setText('recess-t1-note', is2
+                ? 'Sesi Petang — Isnin: 3:15–3:35 (Sel–Khamis: +30m, Jumaat: +1j30m).'
+                : 'Sesi Pagi — Isnin hingga Jumaat: 9:15–9:30 pagi (selepas PK 9:00–9:15).');
+
+            setText('recess-t23-title', is2 ? 'Tahun 2 – 3 PETANG (KSSR)' : 'Tahun 2 – 3 PAGI (KSSR)');
+            setText('recess-t23-note', is2
+                ? 'Sesi Petang — Isnin: 3:00–3:35 (Sel–Khamis: +30m, Jumaat: +1j30m).'
+                : 'Sesi Pagi — Isnin hingga Jumaat: 9:30–10:00 pagi (30 minit).');
+
+            setText('recess-t46-title', 'Tahun 4 – 6 PAGI (KSSR)');
+            setText('recess-t46-note', is2
+                ? 'Sesi Pagi — Isnin hingga Jumaat: 10:00–10:20 pagi (20 minit).'
+                : 'Sesi Pagi — Isnin hingga Jumaat: 10:00–10:30 pagi (30 minit).');
+        }
+
+        function onSessionModeChange(val) {
+            const is2 = String(val) === '2';
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            setVal('setting-recess-t1-start', is2 ? '3:15' : '9:15');
+            setVal('setting-recess-t1-end', is2 ? '3:35' : '9:30');
+            setVal('setting-recess-t23-start', is2 ? '3:00' : '9:30');
+            setVal('setting-recess-t23-end', is2 ? '3:35' : '10:00');
+            setVal('setting-recess-t46-start', '10:00');
+            setVal('setting-recess-t46-end', is2 ? '10:20' : '10:30');
+            updateSessionRecessUI(val);
+            showToast(`Pilihan waktu rehat ditukar kepada Mod ${is2 ? '2 Sesi' : '1 Sesi'}. Klik Simpan Tetapan untuk menerapkan.`, 'info');
+        }
+
+        function resetDefaultRecessTimes() {
+            const val = document.getElementById('setting-session-count')?.value || appState?.settings?.sessionCount || '2';
+            onSessionModeChange(val);
         }
 
         function resetDefaultRecessTimes() {
@@ -4338,7 +4606,13 @@
             s.acadEventHolidays = Number(document.getElementById('acad-event-holidays')?.value || 2);
             s.acadExamDays = Number(document.getElementById('acad-exam-days')?.value || 10);
             s.acadRounding = document.getElementById('acad-rounding')?.value || 'floor';
-            s.acadManualWeeks = Number(document.getElementById('acad-manual-weeks')?.value || 38);
+            const manualRaw = document.getElementById('acad-manual-weeks')?.value?.trim();
+            if (manualRaw) {
+                s.acadManualWeeks = Number(manualRaw);
+            } else {
+                const effDays = Math.max(5, s.acadCalDays - s.acadPublicHolidays - s.acadEventHolidays - s.acadExamDays);
+                s.acadManualWeeks = s.acadRounding === 'ceil' ? Math.ceil(effDays / 5) : Math.floor(effDays / 5);
+            }
 
             saveState(true);
             updateHeaderSubtitle();
