@@ -3191,6 +3191,18 @@
                 if (room) roomBusy[`${room}_${day}_${idx}`] = true;
             };
 
+            const unmarkBusy = (day, idx, t1, t2, room) => {
+                if (t1) {
+                    delete teacherBusy[`${t1}_${day}_${idx}`];
+                    teacherDailyCount[`${t1}_${day}`] = Math.max(0, getDayCount(t1, day) - 1);
+                }
+                if (t2) {
+                    delete teacherBusy[`${t2}_${day}_${idx}`];
+                    teacherDailyCount[`${t2}_${day}`] = Math.max(0, getDayCount(t2, day) - 1);
+                }
+                if (room) delete roomBusy[`${room}_${day}_${idx}`];
+            };
+
             const wouldExceedConsecutive = (tid, day, newIndices) => {
                 if (!tid) return false;
                 let streak = 0;
@@ -3203,6 +3215,11 @@
                     }
                 }
                 return false;
+            };
+
+            const isDoubleSub = (subId) => {
+                const sub = appState.subjects.find(s => s.id === subId);
+                return sub?.rule === 'double_period';
             };
 
             const isFree = (cls, day, idx, t1, t2, room, spanIndices = [idx], enforceDailyCap = true, enforceConsecutive = true) => {
@@ -3255,10 +3272,18 @@
             let totalNeeded = 0;
 
             classOrder.forEach(cls => {
-                const allocs = shuffleArray(cls.allocations || []).sort((a, b) => b.periods - a.periods);
+                // Utamakan subjek berkembar (double_period) dahulu supaya sentiasa mendapat slot 2 masa bersebelahan
+                const allocs = shuffleArray(cls.allocations || []).sort((a, b) => {
+                    const dA = isDoubleSub(a.subjectId) ? 1 : 0;
+                    const dB = isDoubleSub(b.subjectId) ? 1 : 0;
+                    if (dA !== dB) return dB - dA;
+                    return b.periods - a.periods;
+                });
+
                 allocs.forEach(al => {
                     const sub = appState.subjects.find(s => s.id === al.subjectId);
                     const room = sub?.room || '';
+                    const mustStayPaired = sub?.rule === 'double_period';
                     let rem = Number(al.periods || 0);
                     totalNeeded += rem;
 
@@ -3284,8 +3309,8 @@
                                     if (idx === recessBoundary) continue;
                                     if (sub?.rule === 'before_recess' && idx >= recessBoundary) continue;
                                     const pairSpan = [idx, idx + 1];
-                                    if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room, pairSpan, enforceCap) &&
-                                        isFree(cls, d, idx + 1, al.teacherId, al.teacher2Id, room, pairSpan, enforceCap)) {
+                                    if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room, pairSpan, enforceCap, !mustStayPaired) &&
+                                        isFree(cls, d, idx + 1, al.teacherId, al.teacher2Id, room, pairSpan, enforceCap, !mustStayPaired)) {
                                         cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
                                         cand[cls.id][d][idx + 1] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
                                         markBusy(d, idx, al.teacherId, al.teacher2Id, room);
@@ -3303,7 +3328,8 @@
                         if (!placedPair) break;
                     }
 
-                    while (rem > 0) {
+                    // Jika subjek wajib berkembar (cth: PSV 2w), jangan pecahkan baki 2w menjadi 1+1w
+                    while (rem > 0 && !(mustStayPaired && rem >= 2)) {
                         let placedSingle = false;
                         for (const enforceCap of [true, false]) {
                             const fallbackDays = getBalancedDays(DAYS);
@@ -3328,15 +3354,19 @@
                 });
             });
 
-            // Pusingan Ke-2 & Ke-3 (Backfill & Chain Swap): Penuhkan 100% semua subjek yang masih kurang
+            // Pusingan Ke-2 & Ke-3 (Backfill & Chain Swap): Penuhkan 100% subjek tanpa memisahkan subjek berkembar
             for (let pass = 0; pass < 4; pass++) {
                 const strictConsec = pass < 2;
                 let anyFilledInPass = false;
 
                 appState.classes.forEach(cls => {
+                    const recessBoundary = cls.level === 'tahun1' ? 3 : (cls.level === 'tahap1' ? 3 : 4);
+                    const maxPairSlot = cls.level === 'tahap2' ? 10 : 9;
+
                     (cls.allocations || []).forEach(al => {
                         const sub = appState.subjects.find(s => s.id === al.subjectId);
                         const room = sub?.room || '';
+                        const mustStayPaired = sub?.rule === 'double_period';
                         let currentCount = 0;
                         DAYS.forEach(d => {
                             cand[cls.id][d].forEach(c => {
@@ -3344,7 +3374,106 @@
                             });
                         });
                         let deficit = Number(al.periods || 0) - currentCount;
-                        while (deficit > 0) {
+
+                        // Jika subjek wajib berkembar (double_period) masih kurang >= 2 masa, isi sebagai pasangan 2 masa serentak
+                        while (mustStayPaired && deficit >= 2) {
+                            let filledPair = false;
+                            for (const d of shuffleArray(DAYS)) {
+                                for (let idx = 0; idx < maxPairSlot; idx++) {
+                                    if (idx === recessBoundary) continue;
+                                    if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room, [idx, idx + 1], false, strictConsec) &&
+                                        isFree(cls, d, idx + 1, al.teacherId, al.teacher2Id, room, [idx, idx + 1], false, strictConsec)) {
+                                        cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
+                                        cand[cls.id][d][idx + 1] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
+                                        markBusy(d, idx, al.teacherId, al.teacher2Id, room);
+                                        markBusy(d, idx + 1, al.teacherId, al.teacher2Id, room);
+                                        deficit -= 2;
+                                        placedCount += 2;
+                                        filledPair = true;
+                                        anyFilledInPass = true;
+                                        break;
+                                    }
+                                }
+                                if (filledPair) break;
+                            }
+                            if (!filledPair) {
+                                // Cuba tukar 2 slot subjek tunggal ke hari lain bagi membuka ruang 2 masa bersebelahan
+                                for (const d of shuffleArray(DAYS)) {
+                                    for (let idx = 0; idx < maxPairSlot; idx++) {
+                                        if (idx === recessBoundary) continue;
+                                        const c1 = cand[cls.id][d][idx];
+                                        const c2 = cand[cls.id][d][idx + 1];
+                                        if ((c1 && (c1.fixed || isDoubleSub(c1.subjectId))) || (c2 && (c2.fixed || isDoubleSub(c2.subjectId)))) continue;
+                                        if (!c1 && !c2) continue;
+
+                                        const r1 = c1 ? (appState.subjects.find(s => s.id === c1.subjectId)?.room || '') : '';
+                                        const r2 = c2 ? (appState.subjects.find(s => s.id === c2.subjectId)?.room || '') : '';
+                                        if (c1) { unmarkBusy(d, idx, c1.teacherId, c1.teacher2Id, r1); cand[cls.id][d][idx] = null; }
+                                        if (c2) { unmarkBusy(d, idx + 1, c2.teacherId, c2.teacher2Id, r2); cand[cls.id][d][idx + 1] = null; }
+
+                                        if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room, [idx, idx + 1], false, strictConsec) &&
+                                            isFree(cls, d, idx + 1, al.teacherId, al.teacher2Id, room, [idx, idx + 1], false, strictConsec)) {
+                                            cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
+                                            cand[cls.id][d][idx + 1] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
+                                            markBusy(d, idx, al.teacherId, al.teacher2Id, room);
+                                            markBusy(d, idx + 1, al.teacherId, al.teacher2Id, room);
+
+                                            let ok1 = !c1;
+                                            let pos1 = null;
+                                            if (c1) {
+                                                for (const dA of shuffleArray(DAYS)) {
+                                                    for (let iA = 0; iA < 11; iA++) {
+                                                        if (isFree(cls, dA, iA, c1.teacherId, c1.teacher2Id, r1, [iA], false, false)) {
+                                                            cand[cls.id][dA][iA] = c1;
+                                                            markBusy(dA, iA, c1.teacherId, c1.teacher2Id, r1);
+                                                            pos1 = { dA, iA };
+                                                            ok1 = true;
+                                                            break;
+                                                        }
+                                                    }
+                                                    if (ok1) break;
+                                                }
+                                            }
+                                            let ok2 = !c2;
+                                            if (ok1 && c2) {
+                                                for (const dB of shuffleArray(DAYS)) {
+                                                    for (let iB = 0; iB < 11; iB++) {
+                                                        if (isFree(cls, dB, iB, c2.teacherId, c2.teacher2Id, r2, [iB], false, false)) {
+                                                            cand[cls.id][dB][iB] = c2;
+                                                            markBusy(dB, iB, c2.teacherId, c2.teacher2Id, r2);
+                                                            ok2 = true;
+                                                            break;
+                                                        }
+                                                    }
+                                                    if (ok2) break;
+                                                }
+                                            }
+                                            if (ok1 && ok2) {
+                                                deficit -= 2;
+                                                placedCount += 2;
+                                                filledPair = true;
+                                                anyFilledInPass = true;
+                                                break;
+                                            }
+                                            if (pos1) {
+                                                cand[cls.id][pos1.dA][pos1.iA] = null;
+                                                unmarkBusy(pos1.dA, pos1.iA, c1.teacherId, c1.teacher2Id, r1);
+                                            }
+                                            cand[cls.id][d][idx] = null;
+                                            cand[cls.id][d][idx + 1] = null;
+                                            unmarkBusy(d, idx, al.teacherId, al.teacher2Id, room);
+                                            unmarkBusy(d, idx + 1, al.teacherId, al.teacher2Id, room);
+                                        }
+                                        if (c1) { cand[cls.id][d][idx] = c1; markBusy(d, idx, c1.teacherId, c1.teacher2Id, r1); }
+                                        if (c2) { cand[cls.id][d][idx + 1] = c2; markBusy(d, idx + 1, c2.teacherId, c2.teacher2Id, r2); }
+                                    }
+                                    if (filledPair) break;
+                                }
+                            }
+                            if (!filledPair) break;
+                        }
+
+                        while (deficit > 0 && !mustStayPaired) {
                             let filled = false;
                             // 1) Cuba slot kosong terus dalam kelas yang sama
                             for (const d of shuffleArray(DAYS)) {
@@ -3361,23 +3490,15 @@
                                 }
                                 if (filled) break;
                             }
-                            // 2) Cuba tukaran 1-langkah (1-Hop Swap) dalam kelas yang sama
+                            // 2) Cuba tukaran 1-langkah (1-Hop Swap) tanpa memecahkan subjek berkembar
                             if (!filled) {
                                 for (const d of shuffleArray(DAYS)) {
                                     for (let idx = 0; idx < 11; idx++) {
                                         const existing = cand[cls.id][d][idx];
-                                        if (!existing || existing.fixed || existing.subjectId === al.subjectId) continue;
+                                        if (!existing || existing.fixed || existing.subjectId === al.subjectId || isDoubleSub(existing.subjectId)) continue;
                                         const exSub = appState.subjects.find(s => s.id === existing.subjectId);
                                         const exRoom = exSub?.room || '';
-                                        if (existing.teacherId) {
-                                            delete teacherBusy[`${existing.teacherId}_${d}_${idx}`];
-                                            teacherDailyCount[`${existing.teacherId}_${d}`] = Math.max(0, getDayCount(existing.teacherId, d) - 1);
-                                        }
-                                        if (existing.teacher2Id) {
-                                            delete teacherBusy[`${existing.teacher2Id}_${d}_${idx}`];
-                                            teacherDailyCount[`${existing.teacher2Id}_${d}`] = Math.max(0, getDayCount(existing.teacher2Id, d) - 1);
-                                        }
-                                        if (exRoom) delete roomBusy[`${exRoom}_${d}_${idx}`];
+                                        unmarkBusy(d, idx, existing.teacherId, existing.teacher2Id, exRoom);
                                         cand[cls.id][d][idx] = null;
 
                                         if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room, [idx], false, strictConsec)) {
@@ -3414,8 +3535,9 @@
                 if (!anyFilledInPass && pass >= 2) break;
             }
 
-            // Pemadatan slot awal supaya tiada ruang kosong di tengah hari
+            // Pemadatan slot awal tanpa memecahkan pasangan subjek berkembar (double_period)
             appState.classes.forEach(cls => {
+                const recessBoundary = cls.level === 'tahun1' ? 3 : (cls.level === 'tahap1' ? 3 : 4);
                 DAYS.forEach(d => {
                     const maxP = getLevelTimeSlots(cls.level, d).filter(s => s.idx >= 0).length;
                     for (let target = 0; target < maxP; target++) {
@@ -3425,18 +3547,46 @@
                             if (!item || item.fixed) continue;
                             const sub = appState.subjects.find(s => s.id === item.subjectId);
                             const room = sub?.room || '';
-                            if (item.teacherId) delete teacherBusy[`${item.teacherId}_${d}_${src}`];
-                            if (item.teacher2Id) delete teacherBusy[`${item.teacher2Id}_${d}_${src}`];
-                            if (room) delete roomBusy[`${room}_${d}_${src}`];
-                            cand[cls.id][d][src] = null;
+                            const isPairStart = sub?.rule === 'double_period' &&
+                                src + 1 < maxP &&
+                                cand[cls.id][d][src + 1] &&
+                                cand[cls.id][d][src + 1].subjectId === item.subjectId;
+                            const isPairSecond = sub?.rule === 'double_period' &&
+                                src - 1 >= 0 &&
+                                cand[cls.id][d][src - 1] &&
+                                cand[cls.id][d][src - 1].subjectId === item.subjectId;
 
-                            if (isFree(cls, d, target, item.teacherId, item.teacher2Id, room, [target], false)) {
-                                cand[cls.id][d][target] = item;
-                                markBusy(d, target, item.teacherId, item.teacher2Id, room);
-                                break;
+                            if (isPairSecond) continue;
+                            if (isPairStart) {
+                                if (target === recessBoundary || target + 1 >= maxP || cand[cls.id][d][target + 1] !== null) continue;
+                                unmarkBusy(d, src, item.teacherId, item.teacher2Id, room);
+                                unmarkBusy(d, src + 1, item.teacherId, item.teacher2Id, room);
+                                cand[cls.id][d][src] = null;
+                                cand[cls.id][d][src + 1] = null;
+                                if (isFree(cls, d, target, item.teacherId, item.teacher2Id, room, [target, target + 1], false) &&
+                                    isFree(cls, d, target + 1, item.teacherId, item.teacher2Id, room, [target, target + 1], false)) {
+                                    cand[cls.id][d][target] = item;
+                                    cand[cls.id][d][target + 1] = { ...item };
+                                    markBusy(d, target, item.teacherId, item.teacher2Id, room);
+                                    markBusy(d, target + 1, item.teacherId, item.teacher2Id, room);
+                                    break;
+                                } else {
+                                    cand[cls.id][d][src] = item;
+                                    cand[cls.id][d][src + 1] = { ...item };
+                                    markBusy(d, src, item.teacherId, item.teacher2Id, room);
+                                    markBusy(d, src + 1, item.teacherId, item.teacher2Id, room);
+                                }
                             } else {
-                                cand[cls.id][d][src] = item;
-                                markBusy(d, src, item.teacherId, item.teacher2Id, room);
+                                unmarkBusy(d, src, item.teacherId, item.teacher2Id, room);
+                                cand[cls.id][d][src] = null;
+                                if (isFree(cls, d, target, item.teacherId, item.teacher2Id, room, [target], false)) {
+                                    cand[cls.id][d][target] = item;
+                                    markBusy(d, target, item.teacherId, item.teacher2Id, room);
+                                    break;
+                                } else {
+                                    cand[cls.id][d][src] = item;
+                                    markBusy(d, src, item.teacherId, item.teacher2Id, room);
+                                }
                             }
                         }
                     }
